@@ -5,7 +5,7 @@
   import { currentUser } from '$lib/stores/auth';
   import { onMount, onDestroy } from 'svelte';
   import { goto } from '$app/navigation';
-  import { isAlgoP1LockedFor, ALGO_P1_OPEN, ALGO_P1_CLOSE } from '$lib/guards/examLock';
+  import { isAlgoP1LockedFor, isAlgoP1Open, getStudentOverride, ALGO_P1_OPEN, ALGO_P1_CLOSE } from '$lib/guards/examLock';
 
   // Bloqueo temporal: Parcial 1 de Algoritmos habilitado del lunes 19 al miércoles 28/10 (o admin).
   let examLocked = $derived(isAlgoP1LockedFor($currentUser));
@@ -267,13 +267,19 @@
     }
 
     const now = new Date();
-    const inWindow = now >= ALGO_P1_OPEN && now <= ALGO_P1_CLOSE;
+    const inWindow = isAlgoP1Open($currentUser, now);
+    const override = getStudentOverride($currentUser);
+    let windowLabel = inWindow
+      ? (override?.algoP1Close
+          ? 'Habilitación especial: hasta el domingo 22 de noviembre (medianoche)'
+          : 'Habilitado: lunes 19 al miércoles 28/10 (hasta medianoche)')
+      : 'Fuera de la ventana del parcial';
     return {
       total: MAX_ATTEMPTS,
       used,
       remaining: Math.max(0, MAX_ATTEMPTS - used),
-      windowLabel: inWindow ? 'Habilitado: lunes 19 al miércoles 28/10 (hasta medianoche)' : 'Fuera de la ventana del parcial',
-      enabled: used < MAX_ATTEMPTS
+      windowLabel,
+      enabled: inWindow && used < MAX_ATTEMPTS
     };
   }
 
@@ -938,7 +944,11 @@
           </div>
           {#if !isUnlimited}
           <div class="window-info">
-            <strong>📅 Ventana única (Intentos 1-2):</strong> Del lunes 19 al miércoles 28 de octubre, hasta medianoche<br>
+            {#if getStudentOverride($currentUser)?.algoP1Close}
+              <strong>📅 Habilitación especial (Intentos 1-2):</strong> Del sábado 14 al domingo 22 de noviembre de 2026, hasta medianoche<br>
+            {#else}
+              <strong>📅 Ventana única (Intentos 1-2):</strong> Del lunes 19 al miércoles 28 de octubre, hasta medianoche<br>
+            {/if}
             <strong>📝 20 preguntas:</strong> 15 teóricas (5 por nivel) + 5 ejercicios prácticos DFD · <strong>⏱ Sin límite de tiempo</strong>
           </div>
           {/if}

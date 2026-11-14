@@ -22,16 +22,57 @@ export const TALLER_ALGO_CLOSE = new Date('2026-10-07T23:59:59-05:00');
 export const ALGO_P1_OPEN = new Date('2026-10-19T00:00:00-05:00');
 export const ALGO_P1_CLOSE = new Date('2026-10-28T23:59:59-05:00');
 
-/** Verifica si el Parcial 1 de Algoritmos está habilitado por fecha */
-export function isAlgoP1Open() {
-  const now = new Date();
+// Extensiones por estudiante (email -> config).
+// Andrés Ojeda (Algoritmos Parcial 1): del sábado 14 al domingo 22 de noviembre de 2026 a medianoche (hora Colombia).
+// Harold Quiroz (Desarrollo Web 2 Parcial 1): del sábado 14 al domingo 22 de noviembre de 2026 a medianoche (hora Colombia).
+export const STUDENT_EXAM_OVERRIDES = {
+  'g.ojeda@cinar.edu.co': {
+    algoP1Open: new Date('2026-11-14T00:00:00-05:00'),
+    algoP1Close: new Date('2026-11-22T23:59:59-05:00'),
+    algoP1MaxAttempts: 2
+  },
+  'h.quiroz@cinar.edu.co': {
+    dw2P1Open: new Date('2026-11-14T00:00:00-05:00'),
+    dw2P1Close: new Date('2026-11-22T23:59:59-05:00'),
+    dw2P1MaxAttempts: 4
+  }
+};
+
+/**
+ * Obtiene la configuración de excepción para un estudiante si existe.
+ * @param {{ email?: string; username?: string } | null | undefined} user
+ */
+export function getStudentOverride(user) {
+  if (!user) return null;
+  const email = (user.email || '').toLowerCase();
+  const username = (user.username || '').toLowerCase();
+  if (email === 'g.ojeda@cinar.edu.co' || username === 'ao15@lgc26') {
+    return STUDENT_EXAM_OVERRIDES['g.ojeda@cinar.edu.co'];
+  }
+  if (email === 'h.quiroz@cinar.edu.co' || username === 'h.quiroz') {
+    return STUDENT_EXAM_OVERRIDES['h.quiroz@cinar.edu.co'];
+  }
+  return STUDENT_EXAM_OVERRIDES[email] || null;
+}
+
+/**
+ * Verifica si el Parcial 1 de Algoritmos está habilitado por fecha.
+ * Soporta excepciones por estudiante (ej. Andrés Ojeda).
+ * @param {{ email?: string; username?: string } | null | undefined} [user]
+ * @param {Date} [now]
+ */
+export function isAlgoP1Open(user = null, now = new Date()) {
+  const override = getStudentOverride(user);
+  if (override?.algoP1Open && override?.algoP1Close) {
+    return now >= override.algoP1Open && now <= override.algoP1Close;
+  }
   return now >= ALGO_P1_OPEN && now <= ALGO_P1_CLOSE;
 }
 
-/** @param {{ role?: string } | null | undefined} user */
+/** @param {{ role?: string; email?: string; username?: string } | null | undefined} user */
 export function isAlgoP1LockedFor(user) {
   if (isStrictAdmin(user)) return false;
-  return !isAlgoP1Open();
+  return !isAlgoP1Open(user);
 }
 
 // Parcial 1 DW2: preparación (histórica) hasta el 13/10 23:59 + evaluación habilitada
@@ -42,16 +83,24 @@ export const DW2P1_PREP_CLOSE = new Date('2026-10-13T23:59:59-05:00');
 export const DW2P1_OPEN = new Date('2026-10-19T00:00:00-05:00');
 export const DW2P1_CLOSE = new Date('2026-10-21T23:59:59-05:00');
 
-/** Verifica si el Parcial 1 de DW2 está habilitado por fecha (preparación o evaluación) */
-export function isDW2P1Open() {
-  const now = new Date();
+/**
+ * Verifica si el Parcial 1 de DW2 está habilitado por fecha (preparación o evaluación).
+ * Soporta excepciones por estudiante (ej. Harold Quiroz).
+ * @param {{ email?: string; username?: string } | null | undefined} [user]
+ * @param {Date} [now]
+ */
+export function isDW2P1Open(user = null, now = new Date()) {
+  const override = getStudentOverride(user);
+  if (override?.dw2P1Open && override?.dw2P1Close) {
+    return now >= override.dw2P1Open && now <= override.dw2P1Close;
+  }
   return now >= DW2P1_PREP_OPEN && now <= DW2P1_CLOSE;
 }
 
-/** @param {{ role?: string } | null | undefined} user */
+/** @param {{ role?: string; email?: string; username?: string } | null | undefined} user */
 export function isDW2P1LockedFor(user) {
   if (isStrictAdmin(user)) return false;
-  return !isDW2P1Open();
+  return !isDW2P1Open(user);
 }
 
 export const EXAM_LOCK_ACTIVE = true;

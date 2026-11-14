@@ -147,3 +147,42 @@ describe('isExamLockedFor / isStrictAdmin', () => {
     expect(isStrictAdmin(undefined)).toBe(false);
   });
 });
+
+describe('Habilitaciones especiales de estudiantes (Andrés Ojeda y Harold Quiroz)', () => {
+  const ANDRES = { role: 'student', email: 'g.ojeda@cinar.edu.co', username: 'AO15@LgC26' };
+  const HAROLD = { role: 'student', email: 'h.quiroz@cinar.edu.co', username: 'h.quiroz' };
+
+  it('Andrés Ojeda: habilitado en Parcial 1 de Algoritmos del 14/11 al 22/11 23:59:59', () => {
+    setTime('2026-11-13T23:59:59-05:00');
+    expect(isAlgoP1LockedFor(ANDRES)).toBe(true);
+
+    setTime('2026-11-14T00:00:00-05:00');
+    expect(isAlgoP1LockedFor(ANDRES)).toBe(false);
+
+    setTime('2026-11-18T12:00:00-05:00');
+    expect(isAlgoP1LockedFor(ANDRES)).toBe(false);
+
+    setTime('2026-11-22T23:59:59-05:00');
+    expect(isAlgoP1LockedFor(ANDRES)).toBe(false);
+
+    setTime('2026-11-23T00:00:00-05:00');
+    expect(isAlgoP1LockedFor(ANDRES)).toBe(true);
+  });
+
+  it('Harold Quiroz: habilitado en Parcial 1 de DW2 del 14/11 al 22/11 23:59:59', () => {
+    setTime('2026-11-13T23:59:59-05:00');
+    expect(isDW2P1LockedFor(HAROLD)).toBe(true);
+
+    setTime('2026-11-14T00:00:00-05:00');
+    expect(isDW2P1LockedFor(HAROLD)).toBe(false);
+
+    setTime('2026-11-18T12:00:00-05:00');
+    expect(isDW2P1LockedFor(HAROLD)).toBe(false);
+
+    setTime('2026-11-22T23:59:59-05:00');
+    expect(isDW2P1LockedFor(HAROLD)).toBe(false);
+
+    setTime('2026-11-23T00:00:00-05:00');
+    expect(isDW2P1LockedFor(HAROLD)).toBe(true);
+  });
+});

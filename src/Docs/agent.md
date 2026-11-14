@@ -592,3 +592,25 @@ Cinar/
   - Extrae exactamente 20 preguntas por intento (5 `arq-mc`, 5 `svelte-mc`, 5 `arq-open`, 5 `svelte-open`).
   - Orden amigable: primero las 10 preguntas de selección múltiple y posteriormente las 10 preguntas abiertas.
   - 100% de verificaciones de integridad superadas exitosamente.
+
+### 45. Habilitación especial de Parcial 1 para Andrés Ojeda (Algoritmos) y Harold Quiroz (DW2) (14/11/2026)
+- **Motivo**: Activación solicitada por el docente para que el nuevo estudiante de Algoritmos (Andrés Ojeda) y el estudiante de Desarrollo Web 2 (Harold Esteban Quiroz Álvarez) presenten su respectivo Parcial 1.
+- **Ventana configurada**: Desde el sábado 14 de noviembre de 2026 hasta el domingo 22 de noviembre de 2026 a medianoche (`2026-11-22T23:59:59-05:00` hora Colombia).
+- **Estudiantes habilitados**:
+  1. **Andrés Ojeda** (`g.ojeda@cinar.edu.co` / `AO15@LgC26` / CC `1004235398`):
+     - Curso: `algoritmos` (`canPresent: true`).
+     - Examen: `Algoritmos - Parcial 1` (2 intentos, 20 preguntas: 15 teóricas + 5 prácticas DFD, sin límite de tiempo).
+  2. **Harold Esteban Quiroz Álvarez** (`h.quiroz@cinar.edu.co` / `@cc3504`):
+     - Curso: `desarrollo-web-2` (`canPresent: true`).
+     - Examen: `Desarrollo Web 2 - Parcial 1` (hasta 4 intentos, 20 preguntas: 10 TrueX + 10 Svelte).
+- **Backend (`testcinar26bknd`)**:
+  - `src/config/schedule.js`: Se incorporaron las excepciones en `STUDENT_OVERRIDES` con fechas `2026-11-14T00:00:00-05:00` a `2026-11-22T23:59:59-05:00`, y helpers `getAlgoP1Override()` y `getDW2P1Override()`. `isAlgoP1Open` e `isDW2P1Open` ahora admiten `userEmail`. En `isSubmissionAllowed`, se valida la ventana extendida específica por correo de estudiante.
+  - `src/controllers/gradeController.js`: `examLockError` propaga el email del usuario para verificar las excepciones de Algoritmos P1 y DW2 P1. En `updateMyGrade` se recupera el usuario para no rechazar guardados de reintentos o DFDs.
+  - `src/routes/exams.js`: Rutas de borradores en la nube (`/algo-p1/draft` y `/dw2-p1/draft`) verifican si el estudiante autenticado tiene ventana abierta por override antes de bloquear nuevas creaciones de borrador.
+  - `src/seed.js`: Idempotencia garantizada para Harold Quiroz en `desarrollo-web-2` con `canPresent: true`, asegurando que reinicios del servidor en producción conserven sus permisos.
+  - Tests backend: 43/43 tests PASS (`schedule.test.js` y `gradeController.test.js`), 0 fallos. ESLint verificado con 0 errores y 0 warnings.
+- **Frontend (`testcinar26`)**:
+  - `src/lib/guards/examLock.js`: Se definieron `STUDENT_EXAM_OVERRIDES` y `getStudentOverride(user)` vinculando a `g.ojeda@cinar.edu.co` y `h.quiroz@cinar.edu.co`. `isAlgoP1Open(user)` e `isDW2P1Open(user)` resuelven las fechas de override. `isAlgoP1LockedFor(user)` e `isDW2P1LockedFor(user)` desbloquean la navegación y quitan los candados en las tarjetas del curso.
+  - `src/routes/algoritmos/parcial-1/+page.svelte`: `getAvailableSlots()` detecta el override de Andrés Ojeda, habilita los intentos y muestra el banner con el texto: *"Habilitación especial (Intentos 1-2): Del sábado 14 al domingo 22 de noviembre de 2026, hasta medianoche"*.
+  - `src/routes/desarrollo-web-2/parcial-1/+page.svelte`: `getAvailableSlots()`, `inOverride` e `inEvalWindow` detectan el override de Harold Quiroz, habilitan las tarjetas de intento y muestran el mensaje de habilitación especial hasta el 22 de noviembre.
+  - `src/lib/guards/__tests__/examLock.test.js`: Suite actualizada con pruebas de border-time para ambos estudiantes.

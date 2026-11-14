@@ -4,7 +4,7 @@
   import { currentUser } from '$lib/stores/auth';
   import { onMount, onDestroy } from 'svelte';
   import { goto } from '$app/navigation';
-  import { isDW2P1LockedFor } from '$lib/guards/examLock';
+  import { isDW2P1LockedFor, getStudentOverride } from '$lib/guards/examLock';
   import { mergeDraftWithLocal, isResumableDraft } from '$lib/examDraft';
 
   // Parcial 1 DW2: evaluación habilitada del lunes 19/10 al miércoles 21/10 a medianoche (admin siempre entra).
@@ -136,8 +136,17 @@
     const n = new Date();
     return n >= DW2P1_PREP_OPEN && n <= DW2P1_PREP_CLOSE;
   });
+  let inOverride = $derived.by(() => {
+    const n = new Date();
+    const o = getStudentOverride($currentUser);
+    return !!(o?.dw2P1Open && o?.dw2P1Close && n >= o.dw2P1Open && n <= o.dw2P1Close);
+  });
   let inEvalWindow = $derived.by(() => {
     const n = new Date();
+    const o = getStudentOverride($currentUser);
+    if (o?.dw2P1Open && o?.dw2P1Close) {
+      return n >= o.dw2P1Open && n <= o.dw2P1Close;
+    }
     return n >= DW2P1_OPEN && n <= DW2P1_CLOSE;
   });
 
@@ -147,6 +156,19 @@
 
     if (isUnlimited) {
       return { total: Infinity, used, remaining: Infinity, windowLabel: 'Intentos ilimitados (coordinador)', enabled: true };
+    }
+
+    const override = getStudentOverride($currentUser);
+    if (override?.dw2P1Open && override?.dw2P1Close) {
+      if (now >= override.dw2P1Open && now <= override.dw2P1Close) {
+        return {
+          total: 4,
+          used,
+          remaining: Math.max(0, 4 - used),
+          windowLabel: 'Habilitación especial: hasta el domingo 22 de noviembre (medianoche)',
+          enabled: used < 4
+        };
+      }
     }
 
     // Parcial 1 DW2: 2 de Preparación (histórica, hasta el 13/10 23:59) + 2 de Evaluación
@@ -842,12 +864,14 @@
           <p class="attempts-info">
             {#if isUnlimited}
               Dispones de <strong>intentos ilimitados</strong> como coordinador.
+            {:else if getStudentOverride($currentUser)?.dw2P1Close}
+              Dispones de <strong>habilitación especial</strong> hasta el domingo 22 de noviembre a medianoche (máximo 4 intentos).
             {:else}
               Dispones de <strong>4 intentos</strong> en total: <strong>2 de Preparación</strong> (hasta el 13/10) y <strong>2 de Evaluación</strong> (del 19 al 21/10, hasta medianoche).
             {/if}
           </p>
           <div class="attempts-grid">
-            <div class="attempt-card {isUnlimited || (inPrepWindow && getAttemptCount() < 1) ? 'available' : (getAttemptCount() >= 1 ? 'used' : 'blocked')}">
+            <div class="attempt-card {isUnlimited || ((inPrepWindow || inOverride) && getAttemptCount() < 1) ? 'available' : (getAttemptCount() >= 1 ? 'used' : 'blocked')}">
               <div class="attempt-number">{getAttemptLabel(1)}</div>
               <div class="attempt-type-badge prep">Preparación</div>
               <div class="attempt-status">
@@ -855,14 +879,14 @@
                   <span class="ready-badge">Disponible</span>
                 {:else if getAttemptCount() >= 1}
                   <span class="used-badge">✓ Utilizado</span>
-                {:else if inPrepWindow}
+                {:else if inPrepWindow || inOverride}
                   <span class="ready-badge">Disponible</span>
                 {:else}
                   <span class="blocked-badge">—</span>
                 {/if}
               </div>
             </div>
-            <div class="attempt-card {isUnlimited || (inPrepWindow && getAttemptCount() < 2) ? 'available' : (getAttemptCount() >= 2 ? 'used' : 'blocked')}">
+            <div class="attempt-card {isUnlimited || ((inPrepWindow || inOverride) && getAttemptCount() < 2) ? 'available' : (getAttemptCount() >= 2 ? 'used' : 'blocked')}">
               <div class="attempt-number">{getAttemptLabel(2)}</div>
               <div class="attempt-type-badge prep">Preparación</div>
               <div class="attempt-status">
@@ -870,7 +894,7 @@
                   <span class="ready-badge">Disponible</span>
                 {:else if getAttemptCount() >= 2}
                   <span class="used-badge">✓ Utilizado</span>
-                {:else if inPrepWindow}
+                {:else if inPrepWindow || inOverride}
                   <span class="ready-badge">Disponible</span>
                 {:else}
                   <span class="blocked-badge">—</span>
@@ -910,8 +934,12 @@
           </div>
           {#if !isUnlimited}
           <div class="window-info">
-            <strong>📅 Preparación (Intentos 1-2):</strong> Hasta el martes 13/10, 23:59 (finalizada)<br>
-            <strong>📅 Evaluación (Intentos 3-4):</strong> Del lunes 19/10 al miércoles 21/10, hasta medianoche<br>
+            {#if getStudentOverride($currentUser)?.dw2P1Close}
+              <strong>📅 Habilitación especial:</strong> Del sábado 14 al domingo 22 de noviembre de 2026, hasta medianoche<br>
+            {:else}
+              <strong>📅 Preparación (Intentos 1-2):</strong> Hasta el martes 13/10, 23:59 (finalizada)<br>
+              <strong>📅 Evaluación (Intentos 3-4):</strong> Del lunes 19/10 al miércoles 21/10, hasta medianoche<br>
+            {/if}
             <strong>📝 20 preguntas:</strong> 10 de Arquitectura TrueX + 10 de Svelte (Clases 1–5) · 10 abiertas + 10 selección múltiple
           </div>
           {/if}

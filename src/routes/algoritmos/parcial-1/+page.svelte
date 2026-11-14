@@ -946,7 +946,7 @@
           <div class="window-info">
             {#if getStudentOverride($currentUser)?.algoP1Close}
               <strong>📅 Habilitación especial (Intentos 1-2):</strong> Del sábado 14 al domingo 22 de noviembre de 2026, hasta medianoche<br>
-            {#else}
+            {:else}
               <strong>📅 Ventana única (Intentos 1-2):</strong> Del lunes 19 al miércoles 28 de octubre, hasta medianoche<br>
             {/if}
             <strong>📝 20 preguntas:</strong> 15 teóricas (5 por nivel) + 5 ejercicios prácticos DFD · <strong>⏱ Sin límite de tiempo</strong>

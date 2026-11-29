@@ -2,7 +2,7 @@
   import { isAuthenticated, currentUser } from '$lib/stores/auth';
   import { goto } from '$app/navigation';
   import { preloadedMyEnrollments } from '$lib/stores/preloaded';
-  import { isStrictAdmin, EXAM_LOCK_ACTIVE, EXAM_LOCK_MESSAGE, isDW2P1LockedFor } from '$lib/guards/examLock';
+  import { isStrictAdmin, EXAM_LOCK_ACTIVE, EXAM_LOCK_MESSAGE, isDW2P1LockedFor, isP2LockedFor } from '$lib/guards/examLock';
 
   $effect(() => {
     if (!$isAuthenticated) { goto('/login'); return; }
@@ -31,11 +31,15 @@
     links.map((l) => {
       const isExam = l.href !== null && /parcial|taller/i.test(l.href);
       if (!isExam) return l;
-      // Parcial 1 tiene ventana propia del 19/10 al 21/10 (hasta medianoche); el resto sigue el bloqueo global.
-      const locked = l.href !== null && l.href.includes('parcial-1')
+      // Parcial 1 y Parcial 2 tienen ventanas propias; el taller sigue el bloqueo global.
+      const isParcial1 = l.href !== null && l.href.includes('parcial-1');
+      const isParcial2 = l.href !== null && l.href.includes('parcial-2');
+      const locked = isParcial1
         ? isDW2P1LockedFor($currentUser)
-        : examsLocked;
-      if (locked) return { ...l, href: null, disabled: true, lockLabel: '🔒 Bloqueado' };
+        : isParcial2
+          ? isP2LockedFor('dw2', $currentUser)
+          : examsLocked;
+      if (locked) return { ...l, href: null, disabled: true, lockLabel: isParcial2 ? '🔒 Abre 02/12' : '🔒 Bloqueado' };
       return l;
     })
   );

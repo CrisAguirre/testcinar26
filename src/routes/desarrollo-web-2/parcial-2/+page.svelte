@@ -4,16 +4,25 @@
   import { currentUser } from '$lib/stores/auth';
   import { onMount, onDestroy } from 'svelte';
   import { goto } from '$app/navigation';
-  import { isStrictAdmin, EXAM_LOCK_ACTIVE } from '$lib/guards/examLock';
+  import { isP2LockedFor, getP2Window } from '$lib/guards/examLock';
+  import {
+    P2_CONFIG, formatTimeP2, getAttemptLabelP2, getAttemptTypeP2, isAnsweredP2,
+    scoreExamP2, buildP2ExamData, getLocalAttemptsP2, getSyncQueueP2,
+    addToSyncQueueP2, removeFromSyncQueueP2, saveAnswersSnapshotP2,
+    getSavedAnswersP2, clearSavedAnswersP2, setHealthCheckOkP2, isHealthCheckRecentP2
+  } from '$lib/examP2';
+  import { preloadedMyGrades, preloadingStatus, wakeUpStatus } from '$lib/stores/preloaded';
 
-  // Bloqueo temporal: parciales y taller solo para admin (aún no son las fechas).
-  let examLocked = $derived(EXAM_LOCK_ACTIVE && !isStrictAdmin($currentUser));
+  const cfg = P2_CONFIG.dw2;
+  const STORAGE_KEY = cfg.storageKey;
+  const DETAIL_KEY = cfg.detailKey;
+
+  // Ventana propia: simulacro 02/12 08:00 → 18:30, evaluación 03/12 18:30-20:30.
+  let examLocked = $derived(isP2LockedFor('dw2', $currentUser));
   $effect(() => {
     if (!$currentUser) { goto('/login'); return; }
     if (examLocked) goto('/desarrollo-web-2');
   });
-  import { STORAGE_KEY, DETAIL_KEY, SIMULACRO_END, EVAL_START, EVAL_END, MAX_SIMULACROS, MAX_EVALUACIONES, TOTAL_QUESTIONS, TOTAL_TIME, TIME_PER_MC, TIME_PER_OPEN, calculateTotalTime, formatTime, getAttemptLabel, getAttemptType, calculateScore, buildExamData, SYNC_QUEUE_KEY, getSyncQueue, addToSyncQueue, removeFromSyncQueue, setHealthCheckOk, isHealthCheckRecent, SAVED_ANSWERS_KEY, saveAnswersSnapshot, clearSavedAnswers } from '$lib/exam2';
-  import { preloadedMyGrades, preloadingStatus, wakeUpStatus } from '$lib/stores/preloaded';
 
   let { data } = $props();
 
@@ -23,12 +32,12 @@
   let answers = $state<Record<number, any>>({});
   let currentIndex = $state(0);
 
-  let timeLeft = $state(45 * 60);
+  let timeLeft = $state(cfg.duration);
   let timerInterval: ReturnType<typeof setInterval> | null = null;
   let tabSwitchCount = $state(0);
-  let mcScore = $state(0);
+  let mcScore = $state(0); // puntaje automático (30 preguntas teóricas)
   let mcTotal = $state(0);
-  let pendingOpen = $state(0);
+  let pendingOpen = $state(0); // preguntas de revisión manual (abiertas)
   let results = $state<Record<number, { correct: boolean; userAnswer: any; correctAnswer: any }>>({});
 
   let currentAttemptNumber = $state(0);
@@ -45,10 +54,11 @@
   let pendingSyncCount = $state(0);
   let syncingInProgress = $state(false);
 
-  const totalQuestions = 20;
-  let totalTime = $state(45 * 60);
+  const totalQuestions = cfg.totalQuestions;
+  let totalTime = $state(cfg.duration);
   let isUnlimited = $derived($currentUser?.email === 'coordinacion@cinarsistemas.edu.co');
   let serverTimeOffset = $state(0);
+  let srvWindowKind = $state<string | null>(null);
   let srvEvalStart = $state<number | null>(null);
   let srvEvalEnd = $state<number | null>(null);
   let hasParcial2Override = $state(false);
@@ -63,20 +73,18 @@
       if (sched?.serverNow) {
         serverTimeOffset = sched.serverNow - Date.now();
       }
-      const w = sched?.parcial2?.window;
-      if (w?.evalStart && w?.evalEnd) {
+      const w = sched?.dw2P2?.window;
+      if (w) {
+        srvWindowKind = w.kind;
         srvEvalStart = w.evalStart;
         srvEvalEnd = w.evalEnd;
-        hasParcial2Override = !!sched.parcial2.override;
+        hasParcial2Override = !!sched.dw2P2.override;
       }
     } catch {}
   }
 
   function getLocalAttempts(): any[] {
-    try {
-      const data = localStorage.getItem(STORAGE_KEY);
-      return data ? JSON.parse(data) : [];
-    } catch { return []; }
+    return getLocalAttemptsP2(STORAGE_KEY);
   }
 
   function getAttemptCount(): number {
@@ -107,34 +115,34 @@
   }
 
   function getAvailableSlots(): { total: number; used: number; remaining: number; windowLabel: string; enabled: boolean } {
-    const now = getNow();
     const used = getAttemptCount();
-
     if (isUnlimited) {
       return { total: Infinity, used, remaining: Infinity, windowLabel: 'Intentos ilimitados (coordinador)', enabled: true };
     }
 
-    const simEndMs = srvEvalStart ?? SIMULACRO_END.getTime();
-    const evalStartMs = srvEvalStart ?? EVAL_START.getTime();
-    const evalEndMs = srvEvalEnd ?? EVAL_END.getTime();
+    const window = srvWindowKind
+      ? { kind: srvWindowKind }
+      : getP2Window('dw2', $currentUser, getNow());
 
-    if (now.getTime() < simEndMs) {
-      return { total: MAX_SIMULACROS, used: Math.min(used, MAX_SIMULACROS), remaining: Math.max(0, MAX_SIMULACROS - used), windowLabel: 'Simulacros (hasta 18:45)', enabled: used < MAX_SIMULACROS };
-    } else if (now.getTime() >= evalStartMs && now.getTime() < evalEndMs) {
-      const usedInEval = Math.max(0, used - MAX_SIMULACROS);
-      return { total: MAX_EVALUACIONES, used: usedInEval, remaining: Math.max(0, MAX_EVALUACIONES - usedInEval), windowLabel: hasParcial2Override ? 'Habilitación especial activa' : 'Evaluación (18:45 - 20:00)', enabled: used < MAX_SIMULACROS + MAX_EVALUACIONES };
-    } else {
-      return { total: MAX_SIMULACROS + MAX_EVALUACIONES, used, remaining: 0, windowLabel: 'Fuera de la ventana de examen', enabled: false };
+    if (window.kind === 'preparacion') {
+      return {
+        total: 1, used: Math.min(used, 1), remaining: Math.max(0, 1 - used),
+        windowLabel: 'Simulacro (02/12 08:00 → 18:30)', enabled: used < 1
+      };
     }
+    if (window.kind === 'evaluacion') {
+      const usedInEval = Math.max(0, used - 1);
+      return {
+        total: 1, used: usedInEval, remaining: Math.max(0, 1 - usedInEval),
+        windowLabel: 'Evaluación (03/12, 18:30 - 20:30)', enabled: used < 2
+      };
+    }
+    return { total: 2, used, remaining: 0, windowLabel: 'Fuera de la ventana de examen', enabled: false };
   }
 
   let slots = $derived.by(() => getAvailableSlots());
 
-  $effect(() => {
-    if (timeLeft <= 0 && started && !finished) {
-      handleSubmit();
-    }
-  });
+  // Sin envío automático por tiempo: el docente controla la ventana de 120 minutos.
 
   onMount(() => {
     loadServerAttempts();
@@ -158,12 +166,7 @@
       if (!proceed) return;
     }
 
-    const saved = (() => {
-      try {
-        const raw = localStorage.getItem(SAVED_ANSWERS_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch { return null; }
-    })();
+    const saved = getSavedAnswersP2(cfg);
 
     if (saved && saved.questions && saved.answers && Object.keys(saved.answers).length > 0) {
       const resume = confirm(`Tienes un examen en progreso guardado (${Object.keys(saved.answers).length} preguntas respondidas). ¿Deseas continuar?`);
@@ -171,7 +174,7 @@
         questions = saved.questions;
         answers = saved.answers;
         currentIndex = saved.currentIndex || 0;
-        timeLeft = saved.timeLeft || calculateTotalTime(saved.questions);
+        timeLeft = saved.timeLeft || cfg.duration;
         tabSwitchCount = saved.tabSwitchCount || 0;
         totalTime = timeLeft;
         started = true;
@@ -182,16 +185,15 @@
         return;
       }
     }
-    clearSavedAnswers();
+    clearSavedAnswersP2(cfg);
 
     questions = selectRandomQuestions(totalQuestions);
-    const dynamicTime = calculateTotalTime(questions);
-    totalTime = dynamicTime;
+    totalTime = cfg.duration;
     started = true;
     finished = false;
     answers = {};
     currentIndex = 0;
-    timeLeft = dynamicTime;
+    timeLeft = cfg.duration;
     tabSwitchCount = 0;
 
     currentAttemptNumber = getAttemptCount() + 1;
@@ -211,7 +213,7 @@
 
   function goToQuestion(index: number) {
     if (index >= 0 && index < totalQuestions) {
-      if (index > currentIndex && !isQuestionAnswered(questions[currentIndex]?.id)) return;
+      if (index > currentIndex && !isAnsweredP2(questions[currentIndex], answers[questions[currentIndex]?.id])) return;
       currentIndex = index;
     }
   }
@@ -221,17 +223,30 @@
     autoSaveAnswers();
   }
 
+  function toggleMultiple(id: number, index: number) {
+    const current = Array.isArray(answers[id]) ? [...answers[id]] : [];
+    const next = current.includes(index) ? current.filter((i: number) => i !== index) : [...current, index];
+    handleAnswer(next);
+  }
+
+  function setAssociation(id: number, leftIndex: number, rightIndex: number) {
+    const current = Array.isArray(answers[id]) ? [...answers[id]] : [];
+    while (current.length <= leftIndex) current.push(undefined);
+    current[leftIndex] = rightIndex;
+    handleAnswer(current);
+  }
+
   function isQuestionAnswered(qId: number): boolean {
     return answers[qId] !== undefined && answers[qId] !== '';
   }
 
   function autoSaveAnswers() {
     if (!started || finished) return;
-    saveAnswersSnapshot(questions, answers, timeLeft, currentIndex, tabSwitchCount);
+    saveAnswersSnapshotP2(cfg, questions, answers, timeLeft, currentIndex, tabSwitchCount);
   }
 
   async function checkBackendHealth(): Promise<boolean> {
-    if (isHealthCheckRecent()) {
+    if (isHealthCheckRecentP2(cfg)) {
       // Chequeo reciente: el servidor está OK; marcar explícitamente para no
       // dejar encendido el aviso de "No se pudo verificar el servidor".
       serverCheckOk = true;
@@ -247,7 +262,7 @@
           const timeout = setTimeout(() => controller.abort(), 25000);
           await fetch(baseUrl, { signal: controller.signal, mode: 'cors' });
           clearTimeout(timeout);
-          setHealthCheckOk();
+          setHealthCheckOkP2(cfg);
           serverCheckOk = true;
           return true;
         } catch {
@@ -263,7 +278,7 @@
 
   async function processSyncQueue() {
     if (syncingInProgress) return;
-    const queue = getSyncQueue();
+    const queue = getSyncQueueP2(cfg.syncQueueKey);
     if (queue.length === 0) return;
     syncingInProgress = true;
     pendingSyncCount = queue.length;
@@ -275,7 +290,7 @@
           subject: 'Desarrollo Web 2 - Parcial 2',
           score: entry.score,
           max_score: entry.maxScore,
-          period: '2026-1',
+          period: '2026-4',
           comments: entry.comments,
           submittedAt: entry.createdAt || Date.now()
         });
@@ -283,14 +298,14 @@
         if (grade && grade._id && entry.examData) {
           await gradesApi.updateMine(grade._id, { examData: entry.examData });
         }
-        removeFromSyncQueue(entry.createdAt);
+        removeFromSyncQueueP2(cfg.syncQueueKey, entry.createdAt);
         pendingSyncCount--;
       } catch {
         break;
       }
     }
     syncingInProgress = false;
-    pendingSyncCount = getSyncQueue().length;
+    pendingSyncCount = getSyncQueueP2(cfg.syncQueueKey).length;
     if (pendingSyncCount > 0) loadServerAttempts();
   }
 
@@ -303,8 +318,8 @@
           subject: 'Desarrollo Web 2 - Parcial 2',
           score: mcScore,
           max_score: mcTotal,
-          period: '2026-1',
-          comments: `${getAttemptLabel(attemptNumLocal)} | MC: ${mcScore}/${mcTotal} | Abiertas: ${pendingOpen} | Cambios: ${tabSwitchCount} | Tiempo: ${formatTime(totalTime - timeLeft)}`,
+          period: '2026-4',
+          comments: `${getAttemptLabelP2(attemptNumLocal)} | Teoría: ${mcScore}/${mcTotal} | Revisión manual: ${pendingOpen} | Cambios: ${tabSwitchCount} | Tiempo: ${formatTimeP2(totalTime - timeLeft)}`,
           submittedAt: Date.now()
         });
         const grade = res.grade || res;
@@ -315,15 +330,7 @@
               tabSwitches: tabSwitchCount,
               timeUsed: totalTime - timeLeft,
               mcScore, mcTotal,
-              questions: questions.map(q => ({
-                id: q.id, tema: q.tema, type: q.type, question: q.question,
-                options: q.type === 'mc' ? q.options : undefined,
-                correctAnswer: q.type === 'mc' ? q.answer : undefined,
-                studentAnswer: answers[q.id],
-                isCorrect: q.type === 'mc' ? answers[q.id] === q.answer : undefined,
-                openScore: null, openMaxScore: q.type === 'open' ? 5 : undefined,
-                rubric: q.rubric, area: q.area
-              }))
+              questions: buildP2ExamData(questions, answers)
             };
             await gradesApi.updateMine(grade._id, { examData: JSON.stringify(examDataForServer) });
           } catch {}
@@ -367,27 +374,15 @@
       timerInterval = null;
     }
 
-    let score = 0;
-    let totalMc = 0;
-    let openCount = 0;
-    const res: Record<number, { correct: boolean; userAnswer: any; correctAnswer: any }> = {};
-
-    for (const q of questions) {
-      if (q.type === 'mc') {
-        totalMc++;
-        const userAnswer = answers[q.id];
-        const isCorrect = userAnswer === q.answer;
-        if (isCorrect) score++;
-        res[q.id] = { correct: isCorrect, userAnswer, correctAnswer: q.answer };
-      } else {
-        openCount++;
-      }
-    }
+    const scored = scoreExamP2(questions, answers);
+    const score = scored.score;
+    const totalMc = scored.maxScore;
+    const openCount = scored.manualCount;
 
     mcScore = score;
     mcTotal = totalMc;
     pendingOpen = openCount;
-    results = res;
+    results = scored.details as any;
     finished = true;
 
     const attemptNum = getAttemptCount() + 1;
@@ -399,20 +394,7 @@
       timeUsed: totalTime - timeLeft,
       mcScore: score,
       mcTotal: totalMc,
-      questions: questions.map(q => ({
-        id: q.id,
-        tema: q.tema,
-        type: q.type,
-        question: q.question,
-        options: q.type === 'mc' ? q.options : undefined,
-        correctAnswer: q.type === 'mc' ? q.answer : undefined,
-        studentAnswer: answers[q.id],
-        isCorrect: q.type === 'mc' ? answers[q.id] === q.answer : undefined,
-        openScore: null,
-        openMaxScore: q.type === 'open' ? 5 : undefined,
-        rubric: q.rubric,
-        area: q.area
-      }))
+      questions: buildP2ExamData(questions, answers)
     };
 
     let gradeId: string | undefined;
@@ -426,9 +408,9 @@
         saveSuccess = true;
       } else {
         saveError = `No se pudo guardar en el servidor: ${result.error}. Las respuestas están guardadas localmente. Se reintentará automáticamente.`;
-        addToSyncQueue({
+        addToSyncQueueP2(cfg.syncQueueKey, {
           score, maxScore: totalMc, openCount,
-          comments: `${getAttemptLabel(attemptNum)} | MC: ${score}/${totalMc} | Abiertas: ${openCount} | Cambios: ${tabSwitchCount} | Tiempo: ${formatTime(totalTime - timeLeft)}`,
+          comments: `${getAttemptLabelP2(attemptNum)} | Teoría: ${score}/${totalMc} | Revisión manual: ${openCount} | Cambios: ${tabSwitchCount} | Tiempo: ${formatTimeP2(totalTime - timeLeft)}`,
           examData: JSON.stringify(examData)
         });
       }
@@ -439,7 +421,7 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(localList));
     if (gradeId) await loadServerAttempts();
 
-    clearSavedAnswers();
+    clearSavedAnswersP2(cfg);
   }
 
   onDestroy(() => {
@@ -474,64 +456,34 @@
             {#if isUnlimited}
               Dispones de <strong>intentos ilimitados</strong> como coordinador.
             {:else}
-              Dispones de <strong>4 intentos</strong> en total: <strong>3 Simulacros</strong> (antes del examen) y <strong>1 Evaluación</strong> (durante el examen).
+              Dispones de <strong>2 intentos</strong>: <strong>1 Simulacro</strong> (02/12 desde las 8:00 a. m. hasta las 6:30 p. m.) y <strong>1 Evaluación</strong> (03/12 de 6:30 a 8:30 p. m.).
             {/if}
           </p>
           <div class="attempts-grid">
-            <div class="attempt-card {isUnlimited || (slots.remaining > 0 && slots.used < 3) ? 'available' : 'used'}">
-              <div class="attempt-number">{getAttemptLabel(1)}</div>
+            <div class="attempt-card {isUnlimited || slots.enabled ? 'available' : (getAttemptCount() >= 1 ? 'used' : 'blocked')}">
+              <div class="attempt-number">{getAttemptLabelP2(1)}</div>
               <div class="attempt-type-badge prep">Simulacro</div>
               <div class="attempt-status">
                 {#if isUnlimited}
                   <span class="ready-badge">Disponible</span>
                 {:else if getAttemptCount() >= 1}
                   <span class="used-badge">✓ Utilizado</span>
-                {:else if slots.remaining > 0 && slots.used < 3}
+                {:else if slots.enabled && slots.windowLabel.includes('Simulacro')}
                   <span class="ready-badge">Disponible</span>
                 {:else}
                   <span class="blocked-badge">—</span>
                 {/if}
               </div>
             </div>
-            <div class="attempt-card {isUnlimited || (slots.remaining > 0 && slots.used < 3) ? 'available' : 'used'}">
-              <div class="attempt-number">{getAttemptLabel(2)}</div>
-              <div class="attempt-type-badge prep">Simulacro</div>
+            <div class="attempt-card {isUnlimited || (slots.enabled && slots.windowLabel.includes('Evaluación')) ? 'available' : (getAttemptCount() >= 2 ? 'used' : 'blocked')}">
+              <div class="attempt-number">{getAttemptLabelP2(2)}</div>
+              <div class="attempt-type-badge eval">Evaluación</div>
               <div class="attempt-status">
                 {#if isUnlimited}
                   <span class="ready-badge">Disponible</span>
                 {:else if getAttemptCount() >= 2}
                   <span class="used-badge">✓ Utilizado</span>
-                {:else if slots.remaining > 0 && slots.used < 3}
-                  <span class="ready-badge">Disponible</span>
-                {:else}
-                  <span class="blocked-badge">—</span>
-                {/if}
-              </div>
-            </div>
-            <div class="attempt-card {isUnlimited || (slots.remaining > 0 && slots.used < 3) ? 'available' : 'used'}">
-              <div class="attempt-number">{getAttemptLabel(3)}</div>
-              <div class="attempt-type-badge prep">Simulacro</div>
-              <div class="attempt-status">
-                {#if isUnlimited}
-                  <span class="ready-badge">Disponible</span>
-                {:else if getAttemptCount() >= 3}
-                  <span class="used-badge">✓ Utilizado</span>
-                {:else if slots.remaining > 0 && slots.used < 3}
-                  <span class="ready-badge">Disponible</span>
-                {:else}
-                  <span class="blocked-badge">—</span>
-                {/if}
-              </div>
-            </div>
-            <div class="attempt-card {isUnlimited || (slots.enabled && slots.used >= 3) ? 'available' : (getAttemptCount() >= 4 ? 'used' : 'blocked')}">
-              <div class="attempt-number">{getAttemptLabel(4)}</div>
-              <div class="attempt-type-badge eval">Evaluación</div>
-              <div class="attempt-status">
-                {#if isUnlimited}
-                  <span class="ready-badge">Disponible</span>
-                {:else if getAttemptCount() >= 4}
-                  <span class="used-badge">✓ Utilizado</span>
-                {:else if slots.enabled && slots.used >= 3}
+                {:else if slots.enabled && slots.windowLabel.includes('Evaluación')}
                   <span class="ready-badge">Disponible</span>
                 {:else}
                   <span class="blocked-badge">Bloqueado</span>
@@ -541,12 +493,8 @@
           </div>
           {#if !isUnlimited}
           <div class="window-info">
-            {#if hasParcial2Override}
-              <strong>📅 Habilitación especial:</strong> El Parcial 2 está abierto para ti hasta el jueves 27 de agosto de 2026, 11:59 p.m. (hora Colombia).
-            {:else}
-              <strong>📅 Simulacros (Intentos 1-3):</strong> Hasta el 19 de agosto, 18:45<br>
-              <strong>📅 Evaluación (Intento 4):</strong> 19 de agosto, 18:45 - 20:00
-            {/if}
+            <strong>📅 Simulacro:</strong> 02/12 de 8:00 a. m. a 6:30 p. m.<br>
+            <strong>📅 Evaluación:</strong> 03/12 de 6:30 a 8:30 p. m. (hora Colombia)
           </div>
           {/if}
         </div>
@@ -556,7 +504,7 @@
             <h2>📊 Intentos anteriores</h2>
             {#each serverGrades as g, i}
               <div class="attempt-history-item">
-                <span class="attempt-label">{getAttemptLabel(i + 1)}</span>
+                <span class="attempt-label">{getAttemptLabelP2(i + 1)}</span>
                 <span class="attempt-meta">{new Date(g.createdAt || g.date).toLocaleString('es-CO')}</span>
                 <span class="attempt-meta">Puntaje: {g.score}/{g.max_score}</span>
                 <span class="attempt-meta">{(g.comments || '').split('|')[0] || ''}</span>
@@ -593,21 +541,17 @@
             <h2>📌 Recomendaciones importantes</h2>
             <ul>
               <li>
-                <strong>⏱ Tiempo límite:</strong> Dispondrás de aproximadamente <strong>1 hora</strong> para completar las 20 preguntas.
-                El tiempo por pregunta es de <strong>{Math.floor(TIME_PER_MC / 60)} min</strong> para selección múltiple y <strong>{Math.floor(TIME_PER_OPEN / 60)} min</strong> para abiertas.
-                El examen se enviará automáticamente al cumplirse el tiempo.
+                <strong>⏱ Duración: 120 minutos</strong> para completar las 30 preguntas. El examen no se envía automáticamente.
               </li>
               <li>
-                <strong>📝 Tipos de preguntas:</strong> El examen incluye preguntas de <strong>selección múltiple</strong>
-                (con una única respuesta correcta) y preguntas <strong>abiertas</strong> (respuesta escrita).
+                <strong>📝 Tipos de preguntas:</strong> <strong>selección única</strong> (10), <strong>selección múltiple</strong> (8),
+                <strong>respuesta abierta</strong> (6) y <strong>asociación de 5 elementos con 5</strong> (6). Sin ejercicios prácticos.
               </li>
               <li>
-                <strong>✅ Corrección automática (selección múltiple):</strong> Al finalizar el examen, las preguntas
-                de selección múltiple se calificarán automáticamente y verás tu resultado de inmediato.
+                <strong>✅ Corrección automática:</strong> selección única, selección múltiple y asociación se califican al finalizar.
               </li>
               <li>
-                <strong>⏳ Revisión manual (abiertas):</strong> Las preguntas abiertas serán revisadas y calificadas
-                posteriormente por el administrador del sitio.
+                <strong>⏳ Revisión manual:</strong> las respuestas abiertas serán revisadas y calificadas posteriormente por el docente.
               </li>
               <li>
                 <strong>🚫 Sin consultas externas:</strong> No está permitido cambiar de pestaña o ventana para consultar
@@ -643,7 +587,7 @@
           {/if}
 
           <button onclick={startExam} class="start-btn" disabled={checkingServer}>
-            {checkingServer ? 'Verificando...' : (getAttemptCount() === 0 ? 'Comenzar Examen' : `Iniciar ${getAttemptLabel(getAttemptCount() + 1)}`)}
+            {checkingServer ? 'Verificando...' : (getAttemptCount() === 0 ? 'Comenzar Examen' : `Iniciar ${getAttemptLabelP2(getAttemptCount() + 1)}`)}
           </button>
         {:else}
           <div class="no-attempts">
@@ -658,7 +602,7 @@
     <div class="finish-screen">
       <div class="finish-card">
         <div class="finish-icon">✅</div>
-        <h1>{getAttemptLabel(currentAttemptNumber)} — Finalizado</h1>
+        <h1>{getAttemptLabelP2(currentAttemptNumber)} — Finalizado</h1>
         {#if tabSwitchCount > 0}
           <p class="tab-warning">
             ⚠ Se detectaron {tabSwitchCount} cambio(s) de pestaña durante el examen.
@@ -696,7 +640,7 @@
           </div>
           <div class="summary-item">
             <span class="summary-label">Tiempo utilizado</span>
-            <span class="summary-value">{formatTime(totalTime - timeLeft)}</span>
+            <span class="summary-value">{formatTimeP2(totalTime - timeLeft)}</span>
           </div>
           <div class="summary-item">
             <span class="summary-label">Intentos restantes</span>
@@ -709,7 +653,7 @@
           {#each questions as q, i}
             <div class="review-item">
               <span class="review-num">Pregunta {i + 1}</span>
-              {#if q.type === 'mc'}
+              {#if results[q.id]}
                 {#if results[q.id]?.correct}
                   <span class="review-status correct">✓ Correcta</span>
                 {:else if isQuestionAnswered(q.id)}
@@ -730,7 +674,7 @@
 
         {#if slots.remaining > 0}
           <button onclick={() => { finished = false; }} class="start-btn" style="margin-bottom:0.75rem">
-            {slots.remaining > 0 ? `Realizar ${getAttemptLabel(getAttemptCount() + 1)}` : ''}
+            {slots.remaining > 0 ? `Realizar ${getAttemptLabelP2(getAttemptCount() + 1)}` : ''}
           </button>
         {/if}
         <a href="/" class="back-btn">Volver al Inicio</a>
@@ -741,7 +685,7 @@
     <div class="exam-screen">
       <div class="exam-header">
         <div class="exam-header-left">
-          <h1>{getAttemptLabel(currentAttemptNumber)}</h1>
+          <h1>{getAttemptLabelP2(currentAttemptNumber)}</h1>
           <span class="question-counter">Pregunta {currentIndex + 1} de {totalQuestions}</span>
         </div>
         <div class="exam-header-right">
@@ -750,7 +694,7 @@
           {/if}
           <div class="timer {timeLeft <= 300 ? 'timer-warning' : ''}">
             <span class="timer-icon">⏱</span>
-            <span class="timer-text">{formatTime(timeLeft)}</span>
+            <span class="timer-text">{formatTimeP2(timeLeft)}</span>
           </div>
         </div>
       </div>
@@ -762,8 +706,10 @@
       <div class="exam-body">
   <div class="question-card">
           <div class="question-header">
-            <span class="question-type-badge {questions[currentIndex]?.type === 'mc' ? 'mc' : 'open'}">
-              {questions[currentIndex]?.type === 'mc' ? 'Selección Múltiple' : 'Pregunta Abierta'}
+            <span class="question-type-badge {questions[currentIndex]?.type === 'open' ? 'open' : 'mc'}">
+              {questions[currentIndex]?.type === 'mc' ? 'Selección única'
+                : questions[currentIndex]?.type === 'multiple' ? 'Selección múltiple'
+                : questions[currentIndex]?.type === 'association' ? 'Asociación' : 'Respuesta abierta'}
             </span>
             <span class="question-tema">Tema {questions[currentIndex]?.tema}</span>
           </div>
@@ -783,6 +729,38 @@
                   />
                   <span class="option-text">{option}</span>
                 </label>
+              {/each}
+            </div>
+          {:else if questions[currentIndex]?.type === 'multiple'}
+            <p class="option-hint">Selecciona todas las opciones que correspondan.</p>
+            <div class="options">
+              {#each questions[currentIndex].options as option, optIndex}
+                <label class="option-label {Array.isArray(answers[questions[currentIndex]?.id]) && answers[questions[currentIndex].id].includes(optIndex) ? 'selected' : ''}">
+                  <input
+                    type="checkbox"
+                    checked={Array.isArray(answers[questions[currentIndex]?.id]) && answers[questions[currentIndex].id].includes(optIndex)}
+                    onchange={() => toggleMultiple(questions[currentIndex].id, optIndex)}
+                  />
+                  <span class="option-text">{option}</span>
+                </label>
+              {/each}
+            </div>
+          {:else if questions[currentIndex]?.type === 'association'}
+            <div class="association-grid">
+              {#each questions[currentIndex].left as leftItem, leftIndex}
+                <div class="association-row">
+                  <span class="association-left">{leftIndex + 1}. {leftItem}</span>
+                  <select
+                    class="association-select"
+                    value={answers[questions[currentIndex]?.id]?.[leftIndex] ?? ''}
+                    onchange={(e) => setAssociation(questions[currentIndex].id, leftIndex, Number((e.target as HTMLSelectElement).value))}
+                  >
+                    <option value="" disabled>Selecciona…</option>
+                    {#each questions[currentIndex].right as rightItem, rightIndex}
+                      <option value={rightIndex}>{rightItem}</option>
+                    {/each}
+                  </select>
+                </div>
               {/each}
             </div>
           {:else}
@@ -808,13 +786,13 @@
             <button
               class="nav-btn"
               onclick={() => goToQuestion(currentIndex + 1)}
-              disabled={!isQuestionAnswered(questions[currentIndex]?.id)}
+              disabled={!isAnsweredP2(questions[currentIndex], answers[questions[currentIndex]?.id])}
             >
               Siguiente →
             </button>
           {:else}
             <button class="submit-btn" onclick={handleSubmit}>
-              Finalizar {getAttemptType(currentAttemptNumber)}
+              Finalizar {getAttemptTypeP2(currentAttemptNumber)}
             </button>
           {/if}
         </div>
@@ -1773,4 +1751,13 @@
   .retry-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
   .start-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  /* Parcial 2 — nuevos tipos de pregunta */
+  .option-hint { font-size: 0.9rem; color: #4b5563; margin: 0.25rem 0 0.75rem; }
+  .association-grid { display: grid; gap: 0.6rem; margin-top: 0.5rem; }
+  .association-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: center; }
+  .association-left { font-weight: 600; color: #1f2937; }
+  .association-select { width: 100%; padding: 0.6rem 0.7rem; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; color: #111827; }
+  @media (max-width: 640px) {
+    .association-row { grid-template-columns: 1fr; gap: 0.3rem; }
+  }
 </style>

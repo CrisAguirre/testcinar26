@@ -614,3 +614,21 @@ Cinar/
   - `src/routes/algoritmos/parcial-1/+page.svelte`: `getAvailableSlots()` detecta el override de Andrés Ojeda, habilita los intentos y muestra el banner con el texto: *"Habilitación especial (Intentos 1-2): Del sábado 14 al domingo 22 de noviembre de 2026, hasta medianoche"*.
   - `src/routes/desarrollo-web-2/parcial-1/+page.svelte`: `getAvailableSlots()`, `inOverride` e `inEvalWindow` detectan el override de Harold Quiroz, habilitan las tarjetas de intento y muestran el mensaje de habilitación especial hasta el 22 de noviembre.
   - `src/lib/guards/__tests__/examLock.test.js`: Suite actualizada con pruebas de border-time para ambos estudiantes.
+
+## Configuración del Parcial 2 — Algoritmos y Desarrollo Web 2 (29/11/2026)
+
+### Ventanas (hora Colombia, UTC-5)
+- **Algoritmos**: simulacro 01/12 08:00 → 02/12 18:30; evaluación **02/12 18:30-20:30** (120 min).
+- **DW2**: simulacro 02/12 08:00 → 18:30; evaluación **03/12 18:30-20:30** (120 min).
+- Esquema de **2 intentos** por curso: 1 simulacro + 1 evaluación. `period: '2026-4'`.
+- **Habilitación anticipada**: Jairo Granja (`algo5@cinar.edu.co`) y David Felipe Narváez (`algo10@cinar.edu.co`) tienen simulacro de Algoritmos **desde el 29/11/2026**; solo ellos, la evaluación queda en la ventana general.
+
+### Formato de examen
+- **Algoritmos**: 20 preguntas = 19 teóricas (6 selección única + 5 selección múltiple + 4 respuesta abierta + 4 asociación 5×5) + **pregunta 20: ejercicio práctico DFD** (`.dfd`). Banco de **101 preguntas** (temas 3-6: ciclos, funciones, arreglos, matrices) en `src/lib/data/parcial2_algo.js`.
+- **DW2**: **30 preguntas teóricas** (10 única + 8 múltiple + 6 abierta + 6 asociación), sin ejercicio práctico. Banco ampliado a **85 preguntas** en `src/lib/data/parcial2_dw2.js`.
+- Corrección automática para única/múltiple/asociación; revisión docente para abiertas y DFD.
+
+### Cambios por capa
+- **Backend**: `schedule.js` incorpora `ALGO_P2_SUBJECT` y `DW2P2_SUBJECT`, ventanas, `getP2Window()` y el gate de envío en `isSubmissionAllowed`; `gradeController.examLockError` y `scheduleController` exponen las nuevas ventanas y overrides.
+- **Frontend**: `examLock.js` con `isP2LockedFor()` y `getP2Window()` (espejo del backend); menús de Algoritmos y DW2 desbloquean Parcial 2 por fecha; nuevo módulo `$lib/examP2.js` con claves de almacenamiento propias por curso, puntajes por tipo y persistencia; páginas de P2 adaptadas a los 4 tipos de pregunta y a la subida de `.dfd` en Algoritmos.
+- **Tests**: backend 47/47; frontend nuevos 29/29 (`parcial2_algo`, `parcial2_dw2`, `examP2`, `examP2Lock`) y `vite build` exitoso. Persisten los fallos preexistentes de entorno (`api.grades` contra backend vivo, `api.test.js` con `API_URL` local, `exam.test.js` y `parcial1_algo.test.js` con fechas viejas).

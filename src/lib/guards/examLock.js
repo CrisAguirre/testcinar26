@@ -35,7 +35,10 @@ export const STUDENT_EXAM_OVERRIDES = {
     dw2P1Open: new Date('2026-11-14T00:00:00-05:00'),
     dw2P1Close: new Date('2026-11-22T23:59:59-05:00'),
     dw2P1MaxAttempts: 4
-  }
+  },
+  // Simulacro anticipado del Parcial 2 de Algoritmos (desde 29/11/2026).
+  'algo5@cinar.edu.co': { algoP2PrepOpen: new Date('2026-11-29T00:00:00-05:00') },
+  'algo10@cinar.edu.co': { algoP2PrepOpen: new Date('2026-11-29T00:00:00-05:00') }
 };
 
 /**
@@ -101,6 +104,49 @@ export function isDW2P1Open(user = null, now = new Date()) {
 export function isDW2P1LockedFor(user) {
   if (isStrictAdmin(user)) return false;
   return !isDW2P1Open(user);
+}
+
+// Parcial 2 — Algoritmos: simulacro 01/12 08:00 → 02/12 18:30; evaluación 02/12 18:30-20:30.
+export const ALGO_P2_PREP_OPEN = new Date('2026-12-01T08:00:00-05:00');
+export const ALGO_P2_PREP_CLOSE = new Date('2026-12-02T18:30:00-05:00');
+export const ALGO_P2_EVAL_START = new Date('2026-12-02T18:30:00-05:00');
+export const ALGO_P2_EVAL_END = new Date('2026-12-02T20:30:00-05:00');
+
+// Parcial 2 — DW2: simulacro 02/12 08:00 → 02/12 18:30; evaluación 03/12 18:30-20:30.
+export const DW2P2_PREP_OPEN = new Date('2026-12-02T08:00:00-05:00');
+export const DW2P2_PREP_CLOSE = new Date('2026-12-02T18:30:00-05:00');
+export const DW2P2_EVAL_START = new Date('2026-12-03T18:30:00-05:00');
+export const DW2P2_EVAL_END = new Date('2026-12-03T20:30:00-05:00');
+
+/**
+ * @param {'algo'|'dw2'} course
+ * @param {{ email?: string; username?: string } | null | undefined} [user]
+ * @param {Date} [now]
+ */
+export function getP2Window(course, user = null, now = new Date()) {
+  const override = getStudentOverride(user);
+  const isAlgo = course === 'algo';
+  const prepOpen = isAlgo
+    ? (override?.algoP2PrepOpen ?? ALGO_P2_PREP_OPEN)
+    : (override?.dw2P2PrepOpen ?? DW2P2_PREP_OPEN);
+  const prepClose = isAlgo ? ALGO_P2_PREP_CLOSE : DW2P2_PREP_CLOSE;
+  const evalStart = isAlgo ? ALGO_P2_EVAL_START : DW2P2_EVAL_START;
+  const evalEnd = isAlgo ? ALGO_P2_EVAL_END : DW2P2_EVAL_END;
+  const ms = now.getTime();
+
+  if (ms >= prepOpen.getTime() && ms < prepClose.getTime()) {
+    return { kind: 'preparacion', label: override && isAlgo ? 'Simulacro (habilitación anticipada)' : 'Simulacro' };
+  }
+  if (ms >= evalStart.getTime() && ms <= evalEnd.getTime()) {
+    return { kind: 'evaluacion', label: 'Evaluación (18:30 - 20:30)' };
+  }
+  return { kind: 'closed', label: 'Fuera de la ventana de examen' };
+}
+
+/** @param {'algo'|'dw2'} course @param {{ role?: string; email?: string; username?: string } | null | undefined} user */
+export function isP2LockedFor(course, user) {
+  if (isStrictAdmin(user)) return false;
+  return getP2Window(course, user).kind === 'closed';
 }
 
 export const EXAM_LOCK_ACTIVE = true;

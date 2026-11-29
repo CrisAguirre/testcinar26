@@ -2,23 +2,24 @@ import { describe, it, expect } from 'vitest';
 import { questionBank, examConfig, selectRandomQuestions, getBucketCounts } from '../parcial2_dw2.js';
 
 describe('banco parcial 2 DW2', () => {
-  it('tiene 50 preguntas con ids únicos 1-50', () => {
-    expect(questionBank.length).toBe(50);
+  it('tiene 85 preguntas con ids únicos 1-85', () => {
+    expect(questionBank.length).toBe(85);
     const ids = questionBank.map((q) => q.id).sort((a, b) => a - b);
-    expect(ids).toEqual(Array.from({ length: 50 }, (_, i) => i + 1));
+    expect(ids).toEqual(Array.from({ length: 85 }, (_, i) => i + 1));
   });
 
-  it('25 abiertas + 25 MC, 25 arquitectura + 25 svelte', () => {
-    expect(questionBank.filter((q) => q.type === 'open').length).toBe(25);
-    expect(questionBank.filter((q) => q.type === 'mc').length).toBe(25);
-    expect(questionBank.filter((q) => q.area === 'arq').length).toBe(25);
-    expect(questionBank.filter((q) => q.area === 'svelte').length).toBe(25);
+  it('25 MC + 25 abiertas + 20 múltiple + 15 asociación', () => {
+    const byType = (t) => questionBank.filter((q) => q.type === t).length;
+    expect(byType('mc')).toBe(25);
+    expect(byType('open')).toBe(25);
+    expect(byType('multiple')).toBe(20);
+    expect(byType('association')).toBe(15);
   });
 
-  it('cada grupo temática×tipo tiene al menos 10 (para no repetir entre estudiantes)', () => {
+  it('los 8 buckets temática×tipo tienen suficientes preguntas', () => {
     for (const area of ['arq', 'svelte']) {
-      for (const type of ['mc', 'open']) {
-        expect(questionBank.filter((q) => q.area === area && q.type === type).length).toBeGreaterThanOrEqual(10);
+      for (const type of ['mc', 'open', 'multiple', 'association']) {
+        expect(questionBank.filter((q) => q.area === area && q.type === type).length).toBeGreaterThanOrEqual(6);
       }
     }
   });
@@ -32,6 +33,27 @@ describe('banco parcial 2 DW2', () => {
     }
   });
 
+  it('toda múltiple tiene 2 o 3 respuestas válidas dentro de las opciones', () => {
+    for (const q of questionBank.filter((q) => q.type === 'multiple')) {
+      expect(q.options.length).toBeGreaterThanOrEqual(4);
+      expect(Array.isArray(q.answer)).toBe(true);
+      expect(q.answer.length).toBeGreaterThanOrEqual(2);
+      expect(q.answer.length).toBeLessThanOrEqual(3);
+      for (const i of q.answer) {
+        expect(i).toBeGreaterThanOrEqual(0);
+        expect(i).toBeLessThan(q.options.length);
+      }
+    }
+  });
+
+  it('toda asociación tiene 5×5 y respuesta es permutación de 0..4', () => {
+    for (const q of questionBank.filter((q) => q.type === 'association')) {
+      expect(q.left.length).toBe(5);
+      expect(q.right.length).toBe(5);
+      expect([...q.answer].sort((a, b) => a - b)).toEqual([0, 1, 2, 3, 4]);
+    }
+  });
+
   it('toda abierta trae rúbrica de calificación', () => {
     for (const q of questionBank.filter((q) => q.type === 'open')) {
       expect(q.rubric).toBeTruthy();
@@ -42,22 +64,35 @@ describe('banco parcial 2 DW2', () => {
     const clases = new Set(questionBank.filter((q) => q.area === 'svelte').map((q) => q.clase));
     expect([...clases].sort((a, b) => a - b)).toEqual([6, 7, 8, 9, 10]);
   });
+
+  it('examConfig refleja 30 preguntas y 120 minutos', () => {
+    expect(examConfig.totalQuestions).toBe(30);
+    expect(examConfig.duration).toBe(120 * 60);
+    expect(examConfig.maxScore).toBe(30);
+    expect(examConfig.distribution).toEqual({ mc: 10, multiple: 8, open: 6, association: 6 });
+  });
 });
 
-describe('selectRandomQuestions DW2 Parcial 2 (examen de 20)', () => {
-  it('devuelve 5 por grupo: arq-mc, arq-open, svelte-mc, svelte-open', () => {
+describe('selectRandomQuestions DW2 Parcial 2 (examen de 30)', () => {
+  it('devuelve 10 MC + 8 múltiple + 6 abiertas + 6 asociación equilibradas por área', () => {
     for (let i = 0; i < 10; i++) {
       const qs = selectRandomQuestions();
-      expect(qs.length).toBe(20);
-      expect(getBucketCounts(qs)).toEqual({ 'arq-mc': 5, 'arq-open': 5, 'svelte-mc': 5, 'svelte-open': 5 });
+      expect(qs.length).toBe(30);
+      expect(getBucketCounts(qs)).toEqual({
+        'arq-mc': 5, 'svelte-mc': 5,
+        'arq-multiple': 4, 'svelte-multiple': 4,
+        'arq-open': 3, 'svelte-open': 3,
+        'arq-association': 3, 'svelte-association': 3
+      });
     }
   });
 
-  it('MC primero y abiertas después, sin ids repetidos', () => {
+  it('orden por tipo (MC, múltiple, abiertas, asociación) sin ids repetidos', () => {
     const qs = selectRandomQuestions();
     expect(qs.slice(0, 10).every((q) => q.type === 'mc')).toBe(true);
-    expect(qs.slice(10).every((q) => q.type === 'open')).toBe(true);
-    expect(new Set(qs.map((q) => q.id)).size).toBe(20);
+    expect(qs.slice(10, 18).every((q) => q.type === 'multiple')).toBe(true);
+    expect(qs.slice(18, 24).every((q) => q.type === 'open')).toBe(true);
+    expect(qs.slice(24).every((q) => q.type === 'association')).toBe(true);
+    expect(new Set(qs.map((q) => q.id)).size).toBe(30);
   });
 });
-

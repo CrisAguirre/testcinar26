@@ -34,8 +34,21 @@
   let currentIndex = $state(0);
 
   let timeLeft = $state(cfg.duration);
+  // 19 teóricas × 4 min = 76 min; el resto del tiempo (120 - 76 = 44 min)
+  // corresponde al ejercicio DFD (pregunta 20). Al vencer el tiempo de una
+  // pregunta se deja SIN responder y avanza automáticamente (no anula).
+  const timePerTheoryQuestion = 4 * 60;
+  const theoryQuestionCount = 19;
+  const timeForDfdQuestion = cfg.duration - theoryQuestionCount * timePerTheoryQuestion;
+  const timeForQuestion = (index: number) => index < theoryQuestionCount ? timePerTheoryQuestion : timeForDfdQuestion;
+  let questionTimeLeft = $state(timeForQuestion(0));
+  let questionInterval: ReturnType<typeof setInterval> | null = null;
+  let autoSkipped = $state(0);
   let timerInterval: ReturnType<typeof setInterval> | null = null;
   let tabSwitchCount = $state(0);
+  let annulled = $state(false);
+  let annulReason = $state('');
+  let submitting = $state(false);
   let mcScore = $state(0); // puntaje automático (teoría)
   let mcTotal = $state(0); // máximo automático
   let pendingOpen = $state(0); // preguntas de revisión manual (abiertas + DFD)
@@ -181,6 +194,8 @@
         answers = saved.answers;
         currentIndex = saved.currentIndex || 0;
         timeLeft = saved.timeLeft || cfg.duration;
+        questionTimeLeft = saved.questionTimeLeft || timeForQuestion(saved.currentIndex || 0);
+        autoSkipped = saved.autoSkipped || 0;
         tabSwitchCount = saved.tabSwitchCount || 0;
         totalTime = timeLeft;
         started = true;
@@ -193,14 +208,22 @@
     }
     clearSavedAnswersP2(cfg);
 
-    questions = selectRandomQuestions(totalQuestions);
+    // El ejercicio práctico (pregunta 20) se reparte por estudiante: mitad «Número mágico»,
+    // mitad «Torres de Hanoi». El seed es estable para que un reintento no cambie el juego.
+    questions = selectRandomQuestions(totalQuestions, $currentUser?.email || $currentUser?.username || $currentUser?.id || '');
     totalTime = cfg.duration;
     started = true;
     finished = false;
     answers = {};
     currentIndex = 0;
     timeLeft = cfg.duration;
+    questionTimeLeft = timeForQuestion(0);
+    autoSkipped = 0;
+    if (questionInterval) { clearInterval(questionInterval); questionInterval = null; }
     tabSwitchCount = 0;
+    annulled = false;
+    annulReason = '';
+    submitting = false;
     dfdFile = null;
     dfdFileName = '';
     dfdUploadStatus = 'idle';
@@ -208,16 +231,33 @@
 
     currentAttemptNumber = getAttemptCount() + 1;
 
+    questionTimeLeft = timeForQuestion(0);
     timerInterval = setInterval(() => {
+      if (annulled || finished) return;
       timeLeft--;
+      if (timeLeft <= 0) {
+        // Agotado el tiempo total: entrega normal (NO anulación).
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        void handleSubmit();
+      }
+    }, 1000);
+    questionInterval = setInterval(() => {
+      if (annulled || finished) return;
+      questionTimeLeft--;
+      if (questionTimeLeft <= 0) handleQuestionTimeout();
     }, 1000);
 
     document.addEventListener('visibilitychange', handleVisibility);
   }
 
   function handleVisibility() {
-    if (document.hidden && started && !finished) {
-      tabSwitchCount++;
+    if (!document.hidden || !started || finished || annulled) return;
+    tabSwitchCount++;
+    if (tabSwitchCount >= 3) {
+      annulled = true;
+      annulReason = 'ANULADO por 3 cambios de pestaña';
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      void handleSubmit(annulReason);
     }
   }
 
@@ -225,10 +265,24 @@
     if (index >= 0 && index < totalQuestions) {
       if (index > currentIndex && !isAnsweredP2(questions[currentIndex], answers[questions[currentIndex]?.id])) return;
       currentIndex = index;
+      questionTimeLeft = timeForQuestion(index);
+    }
+  }
+
+  function handleQuestionTimeout() {
+    if (annulled || finished) return;
+    if (currentIndex < totalQuestions - 1) {
+      autoSkipped++;
+      currentIndex++;
+      questionTimeLeft = timeForQuestion(currentIndex);
+    } else {
+      // Última pregunta sin responder: se entrega el examen normalmente.
+      void handleSubmit();
     }
   }
 
   function handleAnswer(value: any) {
+    if (annulled || finished) return;
     answers[questions[currentIndex].id] = value;
     autoSaveAnswers();
   }
@@ -289,7 +343,7 @@
 
   function autoSaveAnswers() {
     if (!started || finished) return;
-    saveAnswersSnapshotP2(cfg, questions, answers, timeLeft, currentIndex, tabSwitchCount);
+    saveAnswersSnapshotP2(cfg, questions, answers, timeLeft, currentIndex, tabSwitchCount, { questionTimeLeft, autoSkipped });
   }
 
   async function checkBackendHealth(): Promise<boolean> {
@@ -356,7 +410,7 @@
     if (pendingSyncCount > 0) loadServerAttempts();
   }
 
-  async function attemptSubmitWithRetry(maxRetries = 3): Promise<{ success: boolean; gradeId?: string; error?: string }> {
+  async function attemptSubmitWithRetry(maxRetries = 3, reason = ''): Promise<{ success: boolean; gradeId?: string; error?: string }> {
     const attemptNumLocal = getAttemptCount() + 1;
 
     for (let i = 0; i < maxRetries; i++) {
@@ -366,7 +420,7 @@
           score: mcScore,
           max_score: mcTotal,
           period: '2026-4',
-          comments: `${getAttemptLabelP2(attemptNumLocal)} | Teoría: ${mcScore}/${mcTotal} | Revisión manual: ${pendingOpen} | Cambios: ${tabSwitchCount} | Tiempo: ${formatTimeP2(totalTime - timeLeft)}`,
+          comments: `${getAttemptLabelP2(attemptNumLocal)} | Teoría: ${mcScore}/${mcTotal} | Revisión manual: ${pendingOpen} | Cambios: ${tabSwitchCount}/3 | Tiempo: ${formatTimeP2(totalTime - timeLeft)}${reason ? ` | ${reason}` : ''}`,
           submittedAt: Date.now()
         });
         const grade = res.grade || res;
@@ -378,6 +432,8 @@
               timeUsed: totalTime - timeLeft,
               mcScore, mcTotal,
               dfdFile: dfdFileName || null,
+              annulled,
+              annulReason,
               questions: buildP2ExamData(questions, answers)
             };
             await gradesApi.updateMine(grade._id, { examData: JSON.stringify(examDataForServer) });
@@ -415,11 +471,17 @@
     }
   }
 
-  async function handleSubmit() {
+  async function handleSubmit(reason = '') {
+    if (submitting || finished) return;
+    submitting = true;
     saveError = '';
     if (timerInterval) {
       clearInterval(timerInterval);
       timerInterval = null;
+    }
+    if (questionInterval) {
+      clearInterval(questionInterval);
+      questionInterval = null;
     }
 
     const scored = scoreExamP2(questions, answers);
@@ -443,13 +505,15 @@
       mcScore: score,
       mcTotal: totalMc,
       dfdFile: dfdFileName || null,
+      annulled,
+      annulReason,
       questions: buildP2ExamData(questions, answers)
     };
 
     let gradeId: string | undefined;
     if ($currentUser?.id) {
       isSaving = true;
-      const result = await attemptSubmitWithRetry(3);
+      const result = await attemptSubmitWithRetry(3, reason || annulReason);
       isSaving = false;
       if (result.success) {
         gradeId = result.gradeId;
@@ -459,7 +523,7 @@
         saveError = `No se pudo guardar en el servidor: ${result.error}. Las respuestas están guardadas localmente. Se reintentará automáticamente.`;
         addToSyncQueueP2(cfg.syncQueueKey, {
           score, maxScore: totalMc, openCount,
-          comments: `${getAttemptLabelP2(attemptNum)} | Teoría: ${score}/${totalMc} | Revisión manual: ${openCount} | DFD: ${dfdFileName || 'sin archivo'} | Cambios: ${tabSwitchCount} | Tiempo: ${formatTimeP2(totalTime - timeLeft)}`,
+          comments: `${getAttemptLabelP2(attemptNum)} | Teoría: ${score}/${totalMc} | Revisión manual: ${openCount} | DFD: ${dfdFileName || 'sin archivo'} | Cambios: ${tabSwitchCount}/3 | Tiempo: ${formatTimeP2(totalTime - timeLeft)}${reason ? ` | ${reason}` : ''}`,
           examData: JSON.stringify(examData)
         });
       }
@@ -471,12 +535,17 @@
     if (gradeId) await loadServerAttempts();
 
     clearSavedAnswersP2(cfg);
+    submitting = false;
   }
 
   onDestroy(() => {
     if (timerInterval) {
       clearInterval(timerInterval);
       timerInterval = null;
+    }
+    if (questionInterval) {
+      clearInterval(questionInterval);
+      questionInterval = null;
     }
     if (typeof document !== 'undefined') {
       document.removeEventListener('visibilitychange', handleVisibility);
@@ -568,32 +637,11 @@
         {#if loadingServer}
           <p class="loading-text">Cargando datos del servidor...</p>
         {:else if slots.remaining > 0}
-          <div class="downloads-section">
-            <p class="downloads-desc">📚 Antes de comenzar, descarga el material de apoyo del Parcial 2: la guía de estudio de SvelteKit y el banco de preguntas con respuestas, para que entiendas cómo funciona la plataforma y repases los conceptos del curso.</p>
-            <div class="downloads-grid">
-              <a href="/material-estudio-parcial2.pdf" download class="download-card">
-                <span class="download-icon">📘</span>
-                <span class="download-body">
-                  <span class="download-label">Material de estudio</span>
-                  <span class="download-sub">Guía de estudio SvelteKit</span>
-                </span>
-                <span class="download-arrow">⬇</span>
-              </a>
-              <a href="/banco-preguntas-parcial2.pdf" download class="download-card">
-                <span class="download-icon">📝</span>
-                <span class="download-body">
-                  <span class="download-label">Banco de preguntas</span>
-                  <span class="download-sub">40 preguntas con respuestas</span>
-                </span>
-                <span class="download-arrow">⬇</span>
-              </a>
-            </div>
-          </div>
           <div class="recommendations">
             <h2>📌 Recomendaciones importantes</h2>
             <ul>
               <li>
-                <strong>⏱ Duración: 120 minutos.</strong> El examen tiene 20 preguntas: 19 teóricas y 1 ejercicio práctico DFD.
+                <strong>⏱ Duración: 120 minutos.</strong> Las <strong>19 preguntas teóricas tienen 4 minutos cada una</strong> (76 min) y el <strong>ejercicio DFD (pregunta 20) dispone del tiempo restante: 44 minutos</strong>. Si se agota el tiempo de una pregunta, se deja sin responder y avanza automáticamente.
               </li>
               <li>
                 <strong>📝 Tipos de preguntas:</strong> <strong>selección única</strong> (6), <strong>selección múltiple</strong> (5),
@@ -606,8 +654,13 @@
                 <strong>⏳ Revisión manual:</strong> las respuestas abiertas y el archivo <code>.dfd</code> serán revisados por el docente.
               </li>
               <li>
-                <strong>🚫 Sin consultas externas:</strong> No está permitido cambiar de pestaña o ventana para consultar
-                en Google u otros recursos. El sistema detectará los cambios de pestaña.
+                <strong>🚫 Sin consultas externas:</strong> No está permitido cambiar de pestaña o ventana. Recibes
+                <strong>hasta 3 advertencias</strong>; en la tercera el examen se <strong>anula</strong> y se califica
+                solo lo respondido hasta ese momento.
+              </li>
+              <li>
+                <strong>⏳ Tiempo total:</strong> Al agotarse los 120 minutos el examen se entrega normalmente
+                (sin anulación), calificando lo respondido hasta ese punto.
               </li>
               <li>
                 <strong>✅ Navegación secuencial:</strong> Debes responder cada pregunta para poder avanzar a la siguiente.
@@ -653,8 +706,13 @@
   {:else if finished}
     <div class="finish-screen">
       <div class="finish-card">
-        <div class="finish-icon">✅</div>
-        <h1>{getAttemptLabelP2(currentAttemptNumber)} — Finalizado</h1>
+        <div class="finish-icon">{annulled ? '⛔' : '✅'}</div>
+        <h1>{getAttemptLabelP2(currentAttemptNumber)} — {annulled ? 'Anulado' : 'Finalizado'}</h1>
+        {#if annulled}
+          <div class="annul-banner" role="status">
+            ⛔ {annulReason}. Se calificó únicamente lo respondido hasta ese momento.
+          </div>
+        {/if}
         {#if tabSwitchCount > 0}
           <p class="tab-warning">
             ⚠ Se detectaron {tabSwitchCount} cambio(s) de pestaña durante el examen.
@@ -693,6 +751,10 @@
           <div class="summary-item">
             <span class="summary-label">Tiempo utilizado</span>
             <span class="summary-value">{formatTimeP2(totalTime - timeLeft)}</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Preguntas saltadas por tiempo</span>
+            <span class="summary-value">{autoSkipped}</span>
           </div>
           <div class="summary-item">
             <span class="summary-label">Intentos restantes</span>
@@ -741,8 +803,11 @@
           <span class="question-counter">Pregunta {currentIndex + 1} de {totalQuestions}</span>
         </div>
         <div class="exam-header-right">
+          <span class="question-timer" class:urgent={questionTimeLeft <= 30 && !annulled}>
+            ⏱ {formatTimeP2(questionTimeLeft)} / pregunta
+          </span>
           {#if tabSwitchCount > 0}
-            <span class="tab-warning-badge">⚠ {tabSwitchCount} cambio(s)</span>
+            <span class="tab-warning-badge">{annulled ? '⛔ Examen anulado' : `⚠ ${tabSwitchCount}/3 advertencias — al llegar a 3 se anula`}</span>
           {/if}
         </div>
       </div>
@@ -849,7 +914,7 @@
               Siguiente →
             </button>
           {:else}
-            <button class="submit-btn" onclick={handleSubmit}>
+            <button class="submit-btn" onclick={() => handleSubmit()}>
               Finalizar {getAttemptTypeP2(currentAttemptNumber)}
             </button>
           {/if}
@@ -1042,105 +1107,6 @@
     background: #fef2f2;
     border-radius: 10px;
     margin-bottom: 1rem;
-  }
-
-  .downloads-section {
-    background: linear-gradient(135deg, #ffffff, #f0f7ff);
-    border: 1px solid #dbeafe;
-    border-radius: 12px;
-    padding: 1.25rem 1.5rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .downloads-desc {
-    font-size: 0.9rem;
-    color: #475569;
-    margin: 0 0 1rem;
-    line-height: 1.5;
-  }
-
-  .downloads-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-
-  .download-card {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem 1rem;
-    border-radius: 10px;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    text-decoration: none;
-    color: var(--color-text-primary);
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.25s ease;
-  }
-
-  .download-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, transparent 40%, rgba(59, 130, 246, 0.08) 50%, transparent 60%);
-    background-size: 200% 200%;
-    background-position: 100% 100%;
-    transition: background-position 0.6s ease;
-    pointer-events: none;
-  }
-
-  .download-card:hover {
-    transform: translateY(-3px) scale(1.01);
-    border-color: var(--color-theme-1, #3b82f6);
-    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.18);
-  }
-
-  .download-card:hover::before {
-    background-position: 0% 0%;
-  }
-
-  .download-icon {
-    font-size: 1.5rem;
-    position: relative;
-    z-index: 1;
-    animation: downloadIconFloat 3s ease-in-out infinite;
-  }
-
-  @keyframes downloadIconFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
-  }
-
-  .download-body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    z-index: 1;
-  }
-
-  .download-label {
-    font-weight: 700;
-    font-size: 0.95rem;
-  }
-
-  .download-sub {
-    font-size: 0.78rem;
-    color: var(--color-text-secondary);
-  }
-
-  .download-arrow {
-    font-size: 1.1rem;
-    color: var(--color-theme-1, #3b82f6);
-    position: relative;
-    z-index: 1;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .download-card:hover .download-arrow {
-    transform: translateY(3px);
   }
 
   .recommendations {
@@ -1809,6 +1775,28 @@
   .retry-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
   .start-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .question-timer {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.85rem;
+  }
+  .question-timer.urgent { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
+
+  .annul-banner {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    margin: 0.75rem 0 1rem;
+    font-weight: 600;
+  }
+
   /* Parcial 2 — nuevos tipos de pregunta */
   .option-hint { font-size: 0.9rem; color: #4b5563; margin: 0.25rem 0 0.75rem; }
   .association-grid { display: grid; gap: 0.6rem; margin-top: 0.5rem; }

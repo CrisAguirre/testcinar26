@@ -28,7 +28,7 @@ export const P2_CONFIG = {
     totalQuestions: 30,
     theoryQuestions: 30,
     maxScore: 30,
-    duration: 120 * 60,
+    duration: 90 * 60,
     hasDfd: false,
     storageKey: 'dw2_p2_attempts',
     detailKey: 'dw2_p2_details',
@@ -175,7 +175,7 @@ export function removeFromSyncQueueP2(key, createdAt) {
   return queue.length;
 }
 
-export function saveAnswersSnapshotP2(cfg, questions, answers, timeLeft, currentIndex, tabSwitchCount) {
+export function saveAnswersSnapshotP2(cfg, questions, answers, timeLeft, currentIndex, tabSwitchCount, extra = {}) {
   try {
     localStorage.setItem(cfg.savedAnswersKey, JSON.stringify({
       questions,
@@ -183,6 +183,7 @@ export function saveAnswersSnapshotP2(cfg, questions, answers, timeLeft, current
       timeLeft,
       currentIndex,
       tabSwitchCount,
+      ...extra,
       savedAt: Date.now()
     }));
   } catch {}

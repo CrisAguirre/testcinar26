@@ -8,6 +8,7 @@
   import { DfdExecutor } from '$lib/dfd/executor';
   import { getNodeByPath, getParentList, resolvePaletteInsertion } from '$lib/dfd/editorOps';
   import { getExerciseStatement } from '$lib/data/dfdExercises';
+  import { tick } from 'svelte';
 
   $effect(() => {
     if (!$isAuthenticated) goto('/login');
@@ -25,6 +26,7 @@
   let editArmed = $state(false);
   // Mejoras UI/manejo: zoom, guía, ejecución paso a paso, validación
   let zoom = $state(1);
+  let canvasEl: HTMLDivElement | null = $state(null);
   let showGuide = $state(false);
   let executingPath = $state<(number | string)[] | null>(null);
   let liveVariables = $state<Record<string, string | number>>({});
@@ -84,6 +86,7 @@
         loadExercise(parsed.id, parsed.nivel);
       }
       isInitialLoad = false;
+      void fitAfterRender();
     }
   });
 
@@ -104,6 +107,7 @@
       executingPath = null;
       liveVariables = {};
       consoleOutput = [`--- ${label} cargado: revisa el pseudocódigo Legible y ejecútalo en Paso a paso ---`];
+      void fitAfterRender();
     } catch (err) {
       console.error(err);
       consoleOutput = ['--- Error al cargar el ejercicio: verifica Nivel 1 (1-16), Nivel 2 (1-22), Nivel 3 (1-12), Nivel 4 (1-10), Nivel 5 (1-10), Nivel 6 (1-8) o Nivel 7 (1-8) ---'];
@@ -706,6 +710,25 @@
     zoom = 1;
   }
 
+  /**
+   * Ajusta el lienzo al tamaño disponible. Los ejercicios de Nivel 6 (matrices)
+   * y Nivel 7 (menús) tienen diagramas muy anchos y se veían cortados.
+   * Se escala para CABER en ancho y alto; el usuario puede ampliar con +/zoom.
+   */
+  function fitDiagramToCanvas(data = renderData) {
+    if (!data || !canvasEl) return;
+    const availableWidth = canvasEl.clientWidth - 32;
+    const availableHeight = canvasEl.clientHeight - 64;
+    if (availableWidth <= 0 || availableHeight <= 0) return;
+    const scale = Math.min(1, availableWidth / data.width, availableHeight / data.height);
+    zoom = Math.max(0.35, Math.round(scale * 100) / 100);
+  }
+
+  async function fitAfterRender() {
+    await tick();
+    fitDiagramToCanvas();
+  }
+
   function handleGlobalKeydown(e) {
     const target = e.target as HTMLElement;
     const tag = (target?.tagName || '').toLowerCase();
@@ -741,7 +764,7 @@
   <title>Editor Visual DFD - Algoritmos</title>
 </svelte:head>
 
-<svelte:window onkeydown={handleGlobalKeydown} />
+<svelte:window onkeydown={handleGlobalKeydown} onresize={fitAfterRender} />
 
 <div class="page">
   <header class="toolbar" aria-label="Barra principal del editor DFD">
@@ -969,6 +992,7 @@
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div
       class="canvas-container"
+      bind:this={canvasEl}
       class:dragging={isDragging}
       ondragover={(e) => { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy'; }}
       ondrop={handleCanvasDrop}
@@ -1588,7 +1612,7 @@
   }
 
   .dfd-canvas {
-    min-width: 100%;
+    /* Sin min-width: el auto-fit puede encoger diagramas anchos (N6/N7) */
     min-height: 100%;
     display: block;
     margin: 0 auto;
@@ -1775,7 +1799,7 @@
     .sidebar { width: 210px; }
     .props-panel { width: 240px; }
     /* Lienzo ~30% más alto en desktop (la página crece y hace scroll si hace falta) */
-    .layout { min-height: 60vh; }
+    .layout { min-height: 72vh; }
   }
   /* Full HD (1920x1080): el lienzo ya es ancho, se mantiene el aire extra */
   @media (min-width: 1600px) {

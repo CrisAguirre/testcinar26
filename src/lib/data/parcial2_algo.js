@@ -1,1099 +1,714 @@
 // Banco de preguntas — Parcial 2 de Algoritmos
 // Niveles: 3 = Ciclos | 4 = Funciones | 5 = Arreglos/Vectores | 6 = Matrices 2D
-// 40 MC + 25 multiple + 20 open + 15 association + 1 dfd = 101 preguntas.
+// 60 preguntas teóricas (19 mc + 16 multiple + 13 open + 12 association) y 2 prácticas DFD.
 
 export const questionBank = [
   // ============================================================
-  // MC — Nivel 3: Ciclos (ids 1-10)
+  // MC — Nivel 3: Ciclos (ids 1-5)
   // ============================================================
   {
     id: 1, tema: 3, type: 'mc',
-    question: '¿Qué es un ciclo o bucle en algoritmia?',
+    question: 'Al ejecutar un ciclo Mientras, ¿en qué momento se comprueba la condición?',
     options: [
-      'Una estructura que repite un bloque de instrucciones mientras se cumpla una condición',
-      'Una instrucción que se ejecuta una sola vez y luego termina',
-      'Un tipo de variable que almacena varios valores a la vez',
-      'Una función que nunca devuelve un resultado'
+      'Antes de cada ejecución del cuerpo',
+      'Después de la última ejecución solamente',
+      'Una única vez, al finalizar el algoritmo',
+      'Solo cuando se trabaja con arreglos'
     ],
     answer: 0,
-    explanation: 'El ciclo permite repetir un conjunto de instrucciones sin escribirlas varias veces. La repetición se controla mediante una condición o un número conocido de iteraciones.'
+    explanation: 'En el ciclo Mientras la condición se evalúa al comienzo de cada vuelta. Si ya es falsa al inicio, el cuerpo no se ejecuta ni una sola vez.'
   },
   {
     id: 2, tema: 3, type: 'mc',
-    question: 'Si x comienza en 1 y se ejecuta "Mientras x < 5: x <- x + 1", ¿cuántas veces se ejecuta el cuerpo del ciclo?',
-    options: ['3 veces', '4 veces', '5 veces', '6 veces'],
+    question: 'Si c <- 3 y se ejecuta "Mientras c > 0 Hacer: c <- c - 1", ¿cuántas vueltas realiza el ciclo?',
+    options: ['2', '3', '4', '5'],
     answer: 1,
-    explanation: 'El cuerpo se ejecuta con x = 1, 2, 3 y 4 (4 veces). Cuando x llega a 5 la condición x < 5 es falsa y el ciclo termina.'
+    explanation: 'El cuerpo corre con c = 3, luego con c = 2 y luego con c = 1. Tras la tercera vuelta c queda en 0 y la condición c > 0 deja de cumplirse.'
   },
   {
     id: 3, tema: 3, type: 'mc',
-    question: '¿Qué indica un valor centinela en un ciclo que lee datos?',
-    options: [
-      'Que se ha leído un valor especial que marca el final de los datos',
-      'Que el contador debe llegar obligatoriamente a 100',
-      'Que el acumulador debe reiniciarse en cero',
-      'Que el número de iteraciones debe ser par'
-    ],
-    answer: 0,
-    explanation: 'El centinela es un valor convenido (por ejemplo 0 o -1) que no forma parte de los datos y se usa para saber cuándo detener la lectura.'
+    question: '¿Cuántos valores adopta la variable i en un ciclo "Para i <- 2 Hasta 8"?',
+    options: ['6', '7', '8', '9'],
+    answer: 1,
+    explanation: 'Se recorren todos los enteros desde 2 hasta 8 inclusive: 8 - 2 + 1 = 7 valores.'
   },
   {
     id: 4, tema: 3, type: 'mc',
-    question: '¿Cuál es la diferencia principal entre un ciclo Mientras (while) y uno Repetir-Hasta (do-while)?',
-    options: [
-      'El Repetir-Hasta ejecuta el cuerpo al menos una vez antes de evaluar la condición',
-      'El Mientras siempre ejecuta el cuerpo al menos una vez',
-      'Ambos son exactamente equivalentes en cualquier situación',
-      'El Repetir-Hasta solo se puede usar con arreglos'
-    ],
+    question: '¿Qué ciclo asegura que su cuerpo se ejecute al menos una vez aunque la condición sea falsa desde el principio?',
+    options: ['Repetir-Hasta (do-while)', 'Mientras (while)', 'Para (for) con paso cero', 'Un ciclo con centinela'],
     answer: 0,
-    explanation: 'En el while la condición se evalúa antes de entrar, por lo que el cuerpo puede no ejecutarse. En el do-while la condición se evalúa al final, garantizando al menos una ejecución.'
+    explanation: 'En Repetir-Hasta la condición se evalúa al final, por lo que el cuerpo ya se ejecutó una vez antes de la primera comprobación.'
   },
   {
     id: 5, tema: 3, type: 'mc',
-    question: 'En un ciclo "Para i <- 1 Hasta 10", ¿cuál es el valor de i en la última iteración?',
-    options: ['9', '10', '11', '0'],
-    answer: 1,
-    explanation: 'El ciclo Para recorre los valores desde 1 hasta 10 inclusive; por tanto la última iteración corresponde a i = 10.'
-  },
-  {
-    id: 6, tema: 3, type: 'mc',
-    question: '¿Qué es un acumulador en un algoritmo?',
+    question: 'En un ciclo que lee edades hasta encontrar -1, ¿qué papel cumple ese -1?',
     options: [
-      'Una variable que guarda una suma o resultado que se actualiza en cada iteración',
-      'Una variable que cuenta únicamente el número de vueltas',
-      'Una constante que no cambia durante la ejecución',
-      'Una matriz de dos dimensiones'
+      'Es el centinela: marca el fin de los datos y no se procesa',
+      'Es el primer dato que debe acumularse',
+      'Es el límite superior del contador',
+      'Es la variable que incrementa el ciclo'
     ],
     answer: 0,
-    explanation: 'El acumulador sigue el patrón acum <- acum + dato. Parte de un valor inicial (normalmente 0) y va guardando el resultado parcial de cada iteración.'
-  },
-  {
-    id: 7, tema: 3, type: 'mc',
-    question: '¿Qué instrucción permite abandonar anticipadamente un ciclo?',
-    options: ['Romper / Break', 'Continuar / Continue', 'Leer / Input', 'Escribir / Print'],
-    answer: 0,
-    explanation: 'Break sale del ciclo por completo. Continue, en cambio, solo salta el resto de la iteración actual y pasa a la siguiente.'
-  },
-  {
-    id: 8, tema: 3, type: 'mc',
-    question: 'Si suma <- 0 y se ejecuta "Para i <- 1 Hasta 4: suma <- suma + i", ¿cuál es el valor final de suma?',
-    options: ['6', '8', '10', '12'],
-    answer: 2,
-    explanation: 'Se suma 1 + 2 + 3 + 4 = 10. El acumulador empieza en 0 y en cada vuelta incorpora el valor de i.'
-  },
-  {
-    id: 9, tema: 3, type: 'mc',
-    question: '¿Qué ocurre si la condición de un ciclo Mientras es siempre verdadera y la variable de control nunca se modifica?',
-    options: [
-      'Se produce un ciclo infinito',
-      'El ciclo se ejecuta exactamente una vez',
-      'El algoritmo termina con un error de sintaxis',
-      'La variable se reinicia automáticamente'
-    ],
-    answer: 0,
-    explanation: 'Si la condición nunca se vuelve falsa, el programa queda atrapado repitiendo el cuerpo: es un ciclo infinito. Se evita actualizando la variable de control dentro del ciclo.'
-  },
-  {
-    id: 10, tema: 3, type: 'mc',
-    question: '¿Cuál es la estructura correcta para sumar números hasta leer 0 como centinela?',
-    options: [
-      'Leer x; Mientras x <> 0 Hacer: suma <- suma + x; Leer x; Fin Mientras',
-      'Mientras x <> 0 Hacer: Leer x; suma <- suma + x; Fin Mientras',
-      'Leer x; Mientras x = 0 Hacer: suma <- suma + x; Leer x; Fin Mientras',
-      'Para i <- 1 Hasta 0 Hacer: Leer x; suma <- suma + x; Fin Para'
-    ],
-    answer: 0,
-    explanation: 'Primero se lee un valor antes de entrar al ciclo y al final de cada iteración se lee el siguiente. Así el centinela se usa solo en la condición y nunca se suma.'
+    explanation: 'El centinela es un valor convenido que se prueba en la condición para decidir cuándo parar. Nunca se cuenta ni se suma como si fuera un dato real.'
   },
 
   // ============================================================
-  // MC — Nivel 4: Funciones (ids 11-20)
+  // MC — Nivel 4: Funciones (ids 6-10)
   // ============================================================
   {
-    id: 11, tema: 4, type: 'mc',
-    question: '¿Qué es un parámetro formal de una función?',
+    id: 6, tema: 4, type: 'mc',
+    question: '¿Qué se denomina argumento de una función?',
     options: [
-      'La variable declarada en la cabecera que recibe el valor enviado por el llamador',
-      'El valor que la función entrega al terminar',
+      'El valor concreto que se entrega al llamarla',
+      'La variable declarada en la cabecera',
       'El nombre asignado a la función',
-      'Una variable global obligatoria'
+      'El tipo de dato que devuelve'
     ],
     answer: 0,
-    explanation: 'El parámetro formal se declara junto al nombre de la función y actúa como una variable local que toma el valor del argumento en cada llamada.'
+    explanation: 'En la llamada area(3, 4) los números 3 y 4 son argumentos; las variables de la cabecera que los reciben son los parámetros.'
   },
   {
-    id: 12, tema: 4, type: 'mc',
-    question: '¿Cuál es la diferencia entre un parámetro y un argumento?',
+    id: 7, tema: 4, type: 'mc',
+    question: 'Si duplo(n) = n * 2, ¿cuánto vale duplo(5) + duplo(1)?',
+    options: ['10', '11', '12', '16'],
+    answer: 2,
+    explanation: 'Cada llamada se evalúa por separado: duplo(5) = 10 y duplo(1) = 2. Por tanto 10 + 2 = 12.'
+  },
+  {
+    id: 8, tema: 4, type: 'mc',
+    question: '¿Qué instrucción permite entregar un valor desde una función al lugar que la invocó?',
+    options: ['Retornar (return)', 'Leer (input)', 'Romper (break)', 'Declarar (var)'],
+    answer: 0,
+    explanation: 'Retornar finaliza la función y entrega su resultado al llamador. Break solo sale de un ciclo y Leer obtiene datos desde fuera.'
+  },
+  {
+    id: 9, tema: 4, type: 'mc',
+    question: 'Una variable declarada dentro de una función, ¿desde dónde puede consultarse?',
     options: [
-      'El parámetro se declara en la función; el argumento es el valor real pasado en la llamada',
-      'Ambos términos significan siempre lo mismo',
-      'El argumento se declara en la cabecera y el parámetro se pasa en la llamada',
-      'El parámetro es el resultado devuelto por la función'
+      'Solo desde esa función',
+      'Desde todo el programa sin restricciones',
+      'Solo desde una función diferente',
+      'Desde ningún lugar, porque se borra al declararla'
     ],
     answer: 0,
-    explanation: 'En "area(3, 4)", los valores 3 y 4 son argumentos; las variables "base" y "altura" declaradas en la función son los parámetros.'
+    explanation: 'Es una variable local: se crea al invocar la función y desaparece al terminar, por lo que otras funciones no pueden verla.'
   },
   {
-    id: 13, tema: 4, type: 'mc',
-    question: '¿Qué sucede con una función que ejecuta acciones pero no incluye una instrucción Retornar?',
-    options: [
-      'Realiza su acción y no entrega un valor al llamador',
-      'Devuelve 0 automáticamente en todos los lenguajes',
-      'Produce un error de compilación siempre',
-      'Devuelve el último valor calculado en su cuerpo'
-    ],
-    answer: 0,
-    explanation: 'Ese tipo de función se comporta como un procedimiento: se llama por sus efectos (por ejemplo imprimir o modificar datos) y no por un valor de retorno.'
-  },
-  {
-    id: 14, tema: 4, type: 'mc',
-    question: 'Si f(x) = x * 2, ¿cuánto vale f(3) + f(4)?',
-    options: ['12', '14', '7', '24'],
-    answer: 1,
-    explanation: 'f(3) = 6 y f(4) = 8; por tanto 6 + 8 = 14. Cada llamada evalúa la función con un argumento distinto.'
-  },
-  {
-    id: 15, tema: 4, type: 'mc',
-    question: '¿Qué es la recursión en algoritmia?',
-    options: [
-      'Una función que se llama a sí misma con datos cada vez más simples',
-      'Un ciclo Para dentro de otro ciclo Para',
-      'Una variable que se modifica dentro de un ciclo',
-      'Un arreglo que se ordena de menor a mayor'
-    ],
-    answer: 0,
-    explanation: 'La recursión resuelve un problema dividiéndolo en subproblemas del mismo tipo, usando llamadas a la propia función hasta llegar a un caso base.'
-  },
-  {
-    id: 16, tema: 4, type: 'mc',
+    id: 10, tema: 4, type: 'mc',
     question: '¿Qué es el caso base en una función recursiva?',
     options: [
-      'La condición que detiene las llamadas recursivas',
-      'El primer parámetro de la función',
-      'El valor que se retorna por defecto en cualquier función',
-      'La cantidad máxima de parámetros permitidos'
+      'La condición que resuelve el caso más simple y detiene las llamadas',
+      'El primer argumento de la llamada',
+      'El valor que se retorna por defecto en toda función',
+      'La cantidad máxima de parámetros admitidos'
     ],
     answer: 0,
-    explanation: 'Sin caso base la recursión nunca termina. El caso base resuelve directamente la instancia más pequeña del problema.'
-  },
-  {
-    id: 17, tema: 4, type: 'mc',
-    question: '¿Cuál es el alcance de una variable local declarada dentro de una función?',
-    options: [
-      'Solo es visible dentro de esa función',
-      'Es visible en todo el programa sin excepción',
-      'Solo es visible dentro del ciclo que la contiene',
-      'Solo es visible desde otra función diferente'
-    ],
-    answer: 0,
-    explanation: 'La variable local se crea cuando se llama a la función y se destruye al terminar; por eso dos funciones pueden usar el mismo nombre sin conflictos.'
-  },
-  {
-    id: 18, tema: 4, type: 'mc',
-    question: '¿Cuál es la principal ventaja de dividir un problema en funciones?',
-    options: [
-      'Permite reutilizar código y hace cada parte más fácil de entender',
-      'Hace que el programa sea necesariamente más largo',
-      'Elimina por completo la necesidad de usar variables',
-      'Evita tener que emplear ciclos'
-    ],
-    answer: 0,
-    explanation: 'La modularización mejora la legibilidad, facilita las pruebas de cada parte y permite llamar la misma función desde muchos lugares.'
-  },
-  {
-    id: 19, tema: 4, type: 'mc',
-    question: '¿Qué es un efecto secundario en una función?',
-    options: [
-      'Modificar un estado externo, como una variable global, además de calcular un resultado',
-      'Retornar más de un valor',
-      'Recibir parámetros en la cabecera',
-      'Tener un caso base en la recursión'
-    ],
-    answer: 0,
-    explanation: 'Un efecto secundario es cualquier cambio observable fuera de la función (escribir en pantalla, modificar una variable global, alterar un archivo). Conviene documentarlo.'
-  },
-  {
-    id: 20, tema: 4, type: 'mc',
-    question: 'Si F(a, b) = a + b y G(x) = x * 2, ¿cuánto vale G(F(2, 3))?',
-    options: ['7', '10', '8', '5'],
-    answer: 1,
-    explanation: 'Primero F(2, 3) = 5; luego G(5) = 10. La composición evalúa la función interna antes de usar su resultado como argumento de la externa.'
+    explanation: 'Sin caso base la función seguiría llamándose a sí misma sin límite. El caso base responde directamente a la instancia más pequeña del problema.'
   },
 
   // ============================================================
-  // MC — Nivel 5: Arreglos / Vectores (ids 21-30)
+  // MC — Nivel 5: Arreglos (ids 11-15)
   // ============================================================
   {
-    id: 21, tema: 5, type: 'mc',
-    question: 'En pseudocódigo tipo DFD, ¿cómo se accede al elemento de posición i del arreglo A?',
-    options: ['A(i)', 'A[i]', 'A{i}', 'i(A)'],
-    answer: 0,
-    explanation: 'DFD utiliza paréntesis: A(i). En lenguajes como JavaScript o C se usan corchetes: A[i]. En ambos casos i es el índice.'
+    id: 11, tema: 5, type: 'mc',
+    question: 'Un arreglo de 6 elementos con índice base 0, ¿qué índices son válidos?',
+    options: ['1 a 6', '0 a 5', '0 a 6', '1 a 5'],
+    answer: 1,
+    explanation: 'Con base 0 el primero es V(0) y el último es V(5), ya que se recorre desde cero hasta tamaño - 1.'
   },
   {
-    id: 22, tema: 5, type: 'mc',
-    question: 'Un arreglo de N elementos con índice base 1, ¿qué rango de índices válidos tiene?',
-    options: ['De 1 a N', 'De 0 a N', 'De 1 a N - 1', 'De 0 a N - 1'],
-    answer: 0,
-    explanation: 'Con base 1 el primero es A(1) y el último es A(N). Con base 0, en cambio, los índices irían de 0 a N - 1.'
-  },
-  {
-    id: 23, tema: 5, type: 'mc',
-    question: '¿Qué significa recorrer un arreglo?',
-    options: [
-      'Visitar cada uno de sus elementos, normalmente con un ciclo desde el primer hasta el último índice',
-      'Borrar todos sus elementos',
-      'Cambiar el tipo de dato de cada elemento',
-      'Crear una copia exacta del arreglo'
-    ],
-    answer: 0,
-    explanation: 'El recorrido es la operación base para sumar, buscar, contar o encontrar el mayor: se usa un ciclo Para desde 1 hasta N (o desde 0 hasta N-1).'
-  },
-  {
-    id: 24, tema: 5, type: 'mc',
-    question: 'Dado el arreglo A = [4, 7, 2, 9], ¿cuál es su elemento mayor?',
-    options: ['4', '7', '2', '9'],
-    answer: 3,
-    explanation: 'Comparando los cuatro valores, el mayor es 9, que ocupa la cuarta posición del arreglo.'
-  },
-  {
-    id: 25, tema: 5, type: 'mc',
-    question: 'Si A = [3, 5, 8] y s <- 0, ¿cuál es el valor de s tras ejecutar "Para i <- 1 Hasta 3: s <- s + A(i)"?',
-    options: ['13', '15', '16', '8'],
+    id: 12, tema: 5, type: 'mc',
+    question: 'Dado V = [2, 6, 1, 9] con índice base 1, ¿qué valor guarda V(3)?',
+    options: ['2', '6', '1', '9'],
     answer: 2,
-    explanation: 's = 0 + 3 + 5 + 8 = 16. El acumulador va incorporando cada elemento del arreglo en una vuelta del ciclo.'
+    explanation: 'Con base 1: V(1) = 2, V(2) = 6, V(3) = 1 y V(4) = 9. La tercera posición contiene 1.'
   },
   {
-    id: 26, tema: 5, type: 'mc',
-    question: '¿Qué es una búsqueda secuencial en un arreglo?',
+    id: 13, tema: 5, type: 'mc',
+    question: '¿Qué efecto tiene "Para i <- 1 Hasta n Hacer: V(i) <- V(i) + 1" sobre el arreglo V?',
     options: [
-      'Comparar el valor buscado con cada elemento desde el inicio hasta encontrarlo o agotar el arreglo',
-      'Dividir el arreglo por la mitad en cada paso sin importar el orden',
-      'Ordenar el arreglo antes de mirar el último elemento',
-      'Restar todos los elementos para obtener el buscado'
+      'Incrementa en uno cada elemento de V',
+      'Duplica la cantidad de elementos de V',
+      'Copia V en otra variable',
+      'Pone todos los elementos de V en cero'
     ],
     answer: 0,
-    explanation: 'La búsqueda secuencial no requiere que el arreglo esté ordenado: recorre las posiciones en orden y se detiene al encontrar una coincidencia.'
+    explanation: 'El ciclo visita cada posición y le suma 1 a su contenido. El tamaño del arreglo no cambia.'
   },
   {
-    id: 27, tema: 5, type: 'mc',
-    question: 'En una búsqueda secuencial, ¿qué indica que el valor buscado no está en el arreglo?',
+    id: 14, tema: 5, type: 'mc',
+    question: '¿Cuál es la secuencia correcta para intercambiar los valores de V(i) y V(j)?',
     options: [
-      'Haber recorrido todas las posiciones sin encontrar coincidencia',
-      'Encontrar el primer elemento del arreglo',
-      'Que el arreglo esté ordenado de mayor a menor',
-      'Que el índice recorrido sea par'
+      't <- V(i); V(i) <- V(j); V(j) <- t',
+      'V(i) <- V(j); V(j) <- V(i)',
+      't <- V(j); V(i) <- V(j); V(j) <- t',
+      'V(i) <- V(j); t <- V(i); V(j) <- t'
     ],
     answer: 0,
-    explanation: 'Solo se puede afirmar que el dato no existe después de compararlo con todos los elementos del arreglo.'
+    explanation: 'La variable temporal guarda V(i) antes de que se sobrescriba. Sin esa copia, el valor original se pierde y ambas posiciones quedan iguales.'
   },
   {
-    id: 28, tema: 5, type: 'mc',
-    question: '¿Qué ocurre al acceder a A(0) en un arreglo de tamaño 5 con índice base 1?',
+    id: 15, tema: 5, type: 'mc',
+    question: 'En una búsqueda secuencial, ¿cuándo se puede afirmar que el dato no está en el arreglo?',
     options: [
-      'Se accede a una posición fuera del rango válido: es un error lógico',
-      'Se obtiene el primer elemento',
-      'Se obtiene el último elemento',
-      'El arreglo se amplía automáticamente'
+      'Después de compararlo con todos los elementos',
+      'Al encontrar el primer elemento del arreglo',
+      'Cuando el arreglo tiene más de diez elementos',
+      'Cuando el índice recorrido es par'
     ],
     answer: 0,
-    explanation: 'Con base 1, los índices válidos son 1, 2, 3, 4 y 5. A(0) está fuera de ese rango y puede producir un error o un dato inesperado.'
-  },
-  {
-    id: 29, tema: 5, type: 'mc',
-    question: '¿Cuál es la diferencia entre un arreglo y una variable simple?',
-    options: [
-      'El arreglo almacena varios valores bajo un mismo nombre y se accede a ellos por índice',
-      'La variable simple puede almacenar miles de valores',
-      'El arreglo no permite guardar números',
-      'No existe ninguna diferencia'
-    ],
-    answer: 0,
-    explanation: 'Una variable simple guarda un único dato; un arreglo guarda una colección de datos del mismo tipo y los distingue mediante índices.'
-  },
-  {
-    id: 30, tema: 5, type: 'mc',
-    question: '¿Cuál es la forma correcta de intercambiar los valores de A(i) y A(j)?',
-    options: [
-      't <- A(i); A(i) <- A(j); A(j) <- t',
-      'A(i) <- A(j); A(j) <- A(i)',
-      'A(j) <- A(i); A(i) <- A(j)',
-      'A(i) <- A(i) + A(j); A(j) <- A(i) - A(j)'
-    ],
-    answer: 0,
-    explanation: 'Se necesita una variable temporal que guarde A(i) antes de sobrescribirlo. Sin ella, el valor original se pierde y ambas posiciones quedan iguales.'
+    explanation: 'La ausencia solo se confirma al agotar las comparaciones sin coincidencia; detenerse antes sería una conclusión prematura.'
   },
 
   // ============================================================
-  // MC — Nivel 6: Matrices 2D (ids 31-40)
+  // MC — Nivel 6: Matrices (ids 16-19)
   // ============================================================
   {
-    id: 31, tema: 6, type: 'mc',
-    question: '¿Qué es una matriz bidimensional?',
-    options: [
-      'Una tabla de filas y columnas cuyos elementos se acceden con dos índices',
-      'Una lista de un solo índice',
-      'Una función con dos parámetros',
-      'Un ciclo con dos condiciones'
-    ],
-    answer: 0,
-    explanation: 'Una matriz se indexa como A(fila, columna). Es la estructura natural para representar tablas, tableros y datos organizados en dos dimensiones.'
-  },
-  {
-    id: 32, tema: 6, type: 'mc',
-    question: 'En una matriz A de 3 filas y 4 columnas con índices base 1, ¿cuál es el último índice de columna válido?',
-    options: ['3', '4', '5', '12'],
+    id: 16, tema: 6, type: 'mc',
+    question: 'Una matriz tiene 4 filas y 3 columnas. ¿Cuántos elementos guarda?',
+    options: ['7', '12', '9', '16'],
     answer: 1,
-    explanation: 'La columna va de 1 a 4. El número 12 es la cantidad total de elementos (3 × 4), no un índice.'
+    explanation: 'El total es filas × columnas = 4 × 3 = 12. La suma 4 + 3 = 7 sería incorrecta.'
   },
   {
-    id: 33, tema: 6, type: 'mc',
-    question: '¿Cuántos elementos tiene una matriz de 5 filas y 6 columnas?',
-    options: ['11', '24', '30', '36'],
-    answer: 2,
-    explanation: 'El total de elementos es filas × columnas = 5 × 6 = 30. La suma 5 + 6 = 11 sería incorrecta.'
+    id: 17, tema: 6, type: 'mc',
+    question: 'En la notación M(fila, columna), ¿qué representa el primer índice?',
+    options: ['La fila', 'La columna', 'El total de celdas', 'El valor almacenado'],
+    answer: 0,
+    explanation: 'El primer índice identifica la fila y el segundo la columna; cambiar el orden cambia la celda referenciada.'
   },
   {
-    id: 34, tema: 6, type: 'mc',
-    question: '¿Cómo se recorre una matriz fila por fila?',
+    id: 18, tema: 6, type: 'mc',
+    question: '¿Cómo se recorre una matriz columna por columna?',
     options: [
-      'Con dos ciclos anidados: el externo recorre filas y el interno recorre columnas',
-      'Con un único ciclo Para de 1 hasta el total de elementos',
-      'Con un ciclo Mientras que solo aumenta la columna',
-      'Ordenando primero cada fila'
+      'Con un ciclo externo de columnas y un ciclo interno de filas',
+      'Con un ciclo externo de filas y un ciclo interno de columnas',
+      'Con un único ciclo sobre el número de filas',
+      'Con dos ciclos secuenciales que no están anidados'
     ],
     answer: 0,
-    explanation: 'Para cada fila i se ejecuta un ciclo interno que va con j desde 1 hasta el número de columnas, visitando A(i, j).'
+    explanation: 'Para fijar una columna j y recorrer todas las filas i se necesita el ciclo de columnas por fuera y el de filas por dentro.'
   },
   {
-    id: 35, tema: 6, type: 'mc',
-    question: 'En una matriz cuadrada A de orden n, ¿qué posiciones forman la diagonal principal?',
-    options: ['A(i, i) para i = 1..n', 'A(i, n - i + 1)', 'A(1, j) para j = 1..n', 'A(i, 1)'],
-    answer: 0,
-    explanation: 'La diagonal principal tiene igual índice de fila y de columna. La expresión A(i, n-i+1) corresponde a la diagonal secundaria.'
-  },
-  {
-    id: 36, tema: 6, type: 'mc',
-    question: 'En una matriz cuadrada de orden 4, ¿qué posición de la fila 2 pertenece a la diagonal secundaria?',
-    options: ['A(2, 2)', 'A(2, 3)', 'A(3, 2)', 'A(2, 4)'],
+    id: 19, tema: 6, type: 'mc',
+    question: 'En una matriz cuadrada de orden n, ¿qué expresión describe la diagonal secundaria?',
+    options: ['M(i, i)', 'M(i, n - i + 1)', 'M(1, j)', 'M(i, 1)'],
     answer: 1,
-    explanation: 'La diagonal secundaria es A(i, n - i + 1). Con i = 2 y n = 4: columna = 4 - 2 + 1 = 3, es decir A(2, 3).'
-  },
-  {
-    id: 37, tema: 6, type: 'mc',
-    question: '¿Qué calcula este algoritmo sobre una matriz A de 3 × 3? "suma <- 0; Para i <- 1 Hasta 3: Para j <- 1 Hasta 3: suma <- suma + A(i,j)"',
-    options: [
-      'La suma de todos los elementos de A',
-      'La suma de la diagonal principal',
-      'La suma de la primera fila',
-      'El mayor elemento de A'
-    ],
-    answer: 0,
-    explanation: 'Los dos ciclos anidados combinan todas las parejas (i, j), por lo que visitan cada celda exactamente una vez.'
-  },
-  {
-    id: 38, tema: 6, type: 'mc',
-    question: '¿Qué calcula "suma <- 0; Para i <- 1 Hasta n: suma <- suma + A(i,1)"?',
-    options: [
-      'La suma de la primera columna de A',
-      'La suma de la primera fila de A',
-      'La suma de la diagonal principal',
-      'El promedio de toda la matriz'
-    ],
-    answer: 0,
-    explanation: 'El índice de columna se mantiene fijo en 1 mientras la fila varía: se recorre la primera columna de arriba abajo.'
-  },
-  {
-    id: 39, tema: 6, type: 'mc',
-    question: '¿Qué es una matriz cuadrada?',
-    options: [
-      'Una matriz con el mismo número de filas que de columnas',
-      'Una matriz con una sola fila',
-      'Una matriz cuyos elementos son todos pares',
-      'Una matriz que no se puede recorrer'
-    ],
-    answer: 0,
-    explanation: 'En una matriz cuadrada de orden n hay n filas y n columnas, por lo que tiene sentido hablar de diagonales principal y secundaria.'
-  },
-  {
-    id: 40, tema: 6, type: 'mc',
-    question: '¿Cuántas visitas realiza un recorrido completo de una matriz de n filas y m columnas?',
-    options: ['n + m', 'n × m', 'n²', '2n'],
-    answer: 1,
-    explanation: 'El ciclo externo se ejecuta n veces y el interno m veces por cada fila: en total n × m visitas, una por cada celda.'
+    explanation: 'La diagonal secundaria va de la esquina superior derecha a la inferior izquierda: columna = n - i + 1. M(i, i) es la diagonal principal.'
   },
 
   // ============================================================
-  // Multiple — Nivel 3: Ciclos (ids 41-47)
+  // Multiple — Nivel 3: Ciclos (ids 20-23)
   // ============================================================
   {
-    id: 41, tema: 3, type: 'multiple',
-    question: '¿Cuáles son elementos característicos de un ciclo bien diseñado? Selecciona todas las opciones que correspondan.',
+    id: 20, tema: 3, type: 'multiple',
+    question: '¿Qué componentes suelen estar presentes en un ciclo bien construido? Selecciona todas las opciones correctas.',
     options: [
       'Una condición de control',
-      'La inicialización de la variable de control',
-      'La actualización de la variable de control en cada iteración',
-      'Una variable global obligatoria',
-      'Una matriz de dos dimensiones'
+      'Una inicialización adecuada',
+      'Una actualización que acerque a la salida',
+      'Una bandera obligatoria en todos los casos',
+      'Una matriz bidimensional obligatoria'
     ],
     answer: [0, 1, 2],
-    explanation: 'Todo ciclo necesita una condición, un estado inicial y una actualización que acerque la condición a su fin. Ni las variables globales ni las matrices son obligatorias.'
+    explanation: 'Condición, estado inicial y actualización son los tres elementos esenciales. La bandera y las matrices son opcionales según el problema.'
   },
   {
-    id: 42, tema: 3, type: 'multiple',
-    question: '¿Cuáles de estas estructuras son ciclos? Selecciona todas las opciones que correspondan.',
-    options: ['Mientras (while)', 'Para (for)', 'Repetir-Hasta (do-while)', 'Según (switch)', 'Retornar (return)'],
-    answer: [0, 1, 2],
-    explanation: 'Mientras, Para y Repetir-Hasta repiten instrucciones. Según es una estructura de selección múltiple y Retornar sale de una función.'
-  },
-  {
-    id: 43, tema: 3, type: 'multiple',
-    question: '¿Qué situaciones pueden provocar un ciclo infinito? Selecciona todas las opciones que correspondan.',
+    id: 21, tema: 3, type: 'multiple',
+    question: '¿Qué situaciones producen un ciclo infinito? Selecciona todas las opciones correctas.',
     options: [
-      'Olvidar actualizar la variable de control',
-      'Usar una condición que nunca cambia de valor',
-      'Actualizar la variable en dirección contraria a la condición (por ejemplo sumar cuando se requiere restar)',
-      'Inicializar el contador antes de entrar al ciclo',
-      'Emplear un acumulador'
+      'No actualizar la variable de control',
+      'Mantener la condición siempre verdadera',
+      'Actualizar la variable en sentido opuesto al requerido',
+      'Inicializar el contador antes de entrar al ciclo'
     ],
     answer: [0, 1, 2],
-    explanation: 'Inicializar antes del ciclo y usar acumuladores son prácticas correctas; el problema aparece cuando la condición nunca puede volverse falsa.'
+    explanation: 'Inicializar antes del ciclo es una práctica correcta. El problema aparece cuando la condición nunca puede volverse falsa.'
   },
   {
-    id: 44, tema: 3, type: 'multiple',
-    question: '¿Para qué se utiliza habitualmente un acumulador? Selecciona todas las opciones que correspondan.',
+    id: 22, tema: 3, type: 'multiple',
+    question: '¿Para qué tareas resulta adecuado un acumulador? Selecciona todas las opciones correctas.',
     options: [
-      'Sumar una serie de números leídos',
-      'Calcular el total de ventas de una jornada',
-      'Contar cuántas vueltas da el ciclo',
-      'Guardar la suma de los elementos de un arreglo'
+      'Totalizar las ventas del día',
+      'Sumar las notas de un curso',
+      'Sumar los elementos de un vector',
+      'Registrar cuántas vueltas da el ciclo'
     ],
-    answer: [0, 1, 3],
-    explanation: 'El acumulador guarda sumas o totales. Contar vueltas es tarea de un contador (cnt <- cnt + 1), no de un acumulador de valores.'
+    answer: [0, 1, 2],
+    explanation: 'El acumulador guarda sumas de valores. Para registrar vueltas se usa un contador que suma una unidad en cada iteración.'
   },
   {
-    id: 45, tema: 3, type: 'multiple',
-    question: '¿Qué afirmaciones sobre Break y Continue son correctas? Selecciona todas las opciones que correspondan.',
+    id: 23, tema: 3, type: 'multiple',
+    question: '¿Qué afirmaciones sobre Break y Continue son correctas? Selecciona todas las opciones correctas.',
     options: [
-      'Break termina el ciclo y continúa con la instrucción siguiente',
-      'Continue salta al resto de la iteración actual y pasa a la siguiente',
+      'Break abandona el ciclo por completo',
+      'Continue pasa directamente a la siguiente iteración',
       'Break y Continue producen exactamente el mismo efecto',
-      'Continue finaliza todo el programa'
+      'Continue detiene todo el algoritmo'
     ],
     answer: [0, 1],
-    explanation: 'Break abandona el ciclo; Continue solo interrumpe la iteración en curso. No son equivalentes y no detienen el programa.'
-  },
-  {
-    id: 46, tema: 3, type: 'multiple',
-    question: '¿Qué enunciados sobre el ciclo centinela son verdaderos? Selecciona todas las opciones que correspondan.',
-    options: [
-      'El valor centinela se lee antes de entrar al ciclo',
-      'El centinela se compara en la condición para decidir si se continúa',
-      'Se vuelve a leer un valor al final de cada iteración',
-      'El centinela siempre debe ser el número 0',
-      'El centinela se suma al acumulador'
-    ],
-    answer: [0, 1, 2],
-    explanation: 'El centinela puede ser cualquier valor convenido (-1, 999, una cadena) y jamás se procesa como dato, por lo que no se acumula.'
-  },
-  {
-    id: 47, tema: 3, type: 'multiple',
-    question: '¿Qué se debe verificar para que un ciclo "Para i <- 1 Hasta N" se comporte correctamente? Selecciona todas las opciones que correspondan.',
-    options: [
-      'Que N esté definido antes de iniciar el ciclo',
-      'Que i avance de uno en uno en cada vuelta',
-      'Que i se reinicie a 1 dentro del cuerpo en cada vuelta',
-      'Que el cuerpo modifique N en cada iteración'
-    ],
-    answer: [0, 1],
-    explanation: 'El ciclo Para conoce sus límites de antemano y gestiona automáticamente el incremento de i. Reiniciar i dentro del cuerpo generaría un ciclo infinito.'
+    explanation: 'Break termina el ciclo; Continue solo interrumpe la iteración en curso. No son equivalentes y ninguno de los dos finaliza el programa.'
   },
 
   // ============================================================
-  // Multiple — Nivel 4: Funciones (ids 48-53)
+  // Multiple — Nivel 4: Funciones (ids 24-27)
   // ============================================================
   {
-    id: 48, tema: 4, type: 'multiple',
-    question: '¿Qué afirmaciones sobre parámetros y argumentos son correctas? Selecciona todas las opciones que correspondan.',
+    id: 24, tema: 4, type: 'multiple',
+    question: '¿Qué ventajas aporta dividir un algoritmo en funciones? Selecciona todas las opciones correctas.',
     options: [
-      'Los parámetros se declaran en la cabecera de la función',
-      'Los argumentos son los valores concretos enviados en la llamada',
-      'Los argumentos se declaran en la cabecera de la función',
-      'Los parámetros son siempre variables globales'
-    ],
-    answer: [0, 1],
-    explanation: 'La cabecera define los parámetros; la llamada proporciona los argumentos. Los parámetros son locales a la función.'
-  },
-  {
-    id: 49, tema: 4, type: 'multiple',
-    question: '¿Cuáles son ventajas de usar funciones? Selecciona todas las opciones que correspondan.',
-    options: [
-      'Permiten reutilizar el mismo código en distintos lugares',
-      'Dividen un problema grande en partes manejables',
-      'Permiten ocultar los detalles internos de una operación',
-      'Obligan a declarar todas las variables como globales',
-      'Eliminan automáticamente los errores lógicos'
+      'Reutilizar el mismo código en varios lugares',
+      'Facilitar las pruebas de cada parte por separado',
+      'Ocultar los detalles internos de una operación',
+      'Hacer obligatorio el uso de variables globales',
+      'Garantizar que no existan errores lógicos'
     ],
     answer: [0, 1, 2],
-    explanation: 'La modularización favorece la reutilización, la legibilidad y el aislamiento, pero no sustituye la revisión lógica ni exige variables globales.'
+    explanation: 'La modularización mejora reutilización, pruebas y aislamiento, pero no exige globales ni sustituye la revisión de la lógica.'
   },
   {
-    id: 50, tema: 4, type: 'multiple',
-    question: '¿Qué debe tener una función recursiva correctamente definida? Selecciona todas las opciones que correspondan.',
+    id: 25, tema: 4, type: 'multiple',
+    question: '¿Qué partes forman una función? Selecciona todas las opciones correctas.',
     options: [
-      'Un caso base que detenga la recursion',
-      'Una llamada a sí misma con valores que se acerquen al caso base',
-      'Un ciclo Para obligatorio en su cuerpo',
-      'Una variable global acumuladora obligatoria'
+      'La cabecera con el nombre y los parámetros',
+      'El cuerpo con las instrucciones de la tarea',
+      'La instrucción de retorno, cuando corresponde',
+      'Un ciclo Para obligatorio en su interior'
     ],
-    answer: [0, 1],
-    explanation: 'La recursión se controla con el caso base y con una llamada que reduce el problema. Ni se requiere un ciclo ni una variable global.'
+    answer: [0, 1, 2],
+    explanation: 'Toda función tiene cabecera y cuerpo; el retorno existe cuando la función debe entregar un valor. El ciclo no es obligatorio.'
   },
   {
-    id: 51, tema: 4, type: 'multiple',
-    question: '¿De qué formas puede una función comunicar información al llamador? Selecciona todas las opciones que correspondan.',
+    id: 26, tema: 4, type: 'multiple',
+    question: '¿De qué maneras puede una función entregar información al llamador? Selecciona todas las opciones correctas.',
     options: [
-      'Mediante la instrucción Retornar (return) de un valor',
+      'Retornando un valor',
       'Modificando un parámetro pasado por referencia',
       'Escribiendo en una variable global accesible',
-      'Mediante un ciclo infinito'
+      'Generando un ciclo infinito'
     ],
     answer: [0, 1, 2],
-    explanation: 'Retornar es la forma habitual y más clara; las otras dos son efectos secundarios que deben usarse con cuidado y documentarse.'
+    explanation: 'Retornar es la vía más clara. Las otras dos son efectos secundarios que deben documentarse; un ciclo infinito no entrega información útil.'
   },
   {
-    id: 52, tema: 4, type: 'multiple',
-    question: '¿Qué afirmaciones sobre el alcance (scope) de variables son correctas? Selecciona todas las opciones que correspondan.',
+    id: 27, tema: 4, type: 'multiple',
+    question: '¿Cuáles son errores frecuentes al usar funciones? Selecciona todas las opciones correctas.',
     options: [
-      'Una variable local solo existe dentro de la función donde se declara',
-      'Una variable global puede ser visible desde varias funciones',
-      'Una variable local es visible en todo el programa',
-      'Dos funciones pueden usar el mismo nombre para variables locales sin conflicto'
-    ],
-    answer: [0, 1, 3],
-    explanation: 'Las variables locales están aisladas unas de otras; las globales, en cambio, pueden ser accedidas desde múltiples funciones.'
-  },
-  {
-    id: 53, tema: 4, type: 'multiple',
-    question: '¿Qué errores son frecuentes al trabajar con funciones? Selecciona todas las opciones que correspondan.',
-    options: [
-      'Olvidar Retornar un valor cuando la función debe entregarlo',
-      'Pasar los argumentos en un orden distinto al de los parámetros',
+      'Olvidar retornar el valor que se esperaba',
+      'Invertir el orden de los argumentos en la llamada',
       'Usar una variable local antes de inicializarla',
-      'Declarar los parámetros en la cabecera de la función'
+      'Declarar los parámetros en la cabecera'
     ],
     answer: [0, 1, 2],
-    explanation: 'Declarar parámetros en la cabecera es la práctica correcta; los otros tres son fallas típicas que producen resultados inesperados.'
+    explanation: 'Declarar parámetros en la cabecera es lo correcto. Los otros tres son fallas típicas que producen resultados inesperados.'
   },
 
   // ============================================================
-  // Multiple — Nivel 5: Arreglos (ids 54-59)
+  // Multiple — Nivel 5: Arreglos (ids 28-31)
   // ============================================================
   {
-    id: 54, tema: 5, type: 'multiple',
-    question: '¿Qué operaciones son típicas sobre arreglos unidimensionales? Selecciona todas las opciones que correspondan.',
+    id: 28, tema: 5, type: 'multiple',
+    question: '¿Qué operaciones son propias de un arreglo unidimensional? Selecciona todas las opciones correctas.',
     options: [
-      'Recorrer sus elementos',
+      'Recorrerlo con un ciclo',
       'Buscar un valor determinado',
-      'Sumar o acumular sus elementos',
-      'Transponer una matriz',
-      'Calcular la diagonal principal'
+      'Sumar sus elementos',
+      'Transponer sus filas',
+      'Calcular su diagonal principal'
     ],
     answer: [0, 1, 2],
-    explanation: 'Recorrido, búsqueda y acumulación son operaciones básicas de un vector. La transposición y las diagonales pertenecen a matrices 2D.'
+    explanation: 'Recorrido, búsqueda y suma son operaciones básicas de un vector. La transposición y las diagonales corresponden a matrices 2D.'
   },
   {
-    id: 55, tema: 5, type: 'multiple',
-    question: '¿Qué enunciados sobre los índices de un arreglo son correctos? Selecciona todas las opciones que correspondan.',
+    id: 29, tema: 5, type: 'multiple',
+    question: '¿Qué afirmaciones sobre los índices de un arreglo son correctas? Selecciona todas las opciones correctas.',
     options: [
-      'Con base 1, el primer elemento es A(1)',
-      'Con base 0, el último elemento de un arreglo de tamaño N es A(N-1)',
-      'Con base 1, el último elemento es A(N-1)',
-      'Los índices siempre deben ser negativos'
-    ],
-    answer: [0, 1],
-    explanation: 'Con base 1 el rango es 1..N; con base 0 es 0..N-1. Confundir ambas convenciones es la causa más común de errores de índice.'
-  },
-  {
-    id: 56, tema: 5, type: 'multiple',
-    question: '¿Qué se necesita para intercambiar correctamente dos elementos de un arreglo? Selecciona todas las opciones que correspondan.',
-    options: [
-      'Una variable temporal que guarde uno de los valores',
-      'Asignar el segundo valor a la primera posición y luego el valor guardado a la segunda',
-      'Sumar ambos valores sin guardar nada',
-      'Crear obligatoriamente un arreglo nuevo de mayor tamaño'
-    ],
-    answer: [0, 1],
-    explanation: 'El intercambio necesita un espacio temporal. Sin él, la primera asignación destruye el valor original y no se puede recuperar.'
-  },
-  {
-    id: 57, tema: 5, type: 'multiple',
-    question: '¿Cuáles son formas válidas de buscar un valor en un arreglo? Selecciona todas las opciones que correspondan.',
-    options: [
-      'Búsqueda secuencial recorriendo desde el inicio',
-      'Búsqueda binaria, que requiere un arreglo ordenado',
-      'Detenerse en cuanto se encuentra la coincidencia',
-      'Búsqueda binaria sobre datos desordenados sin ordenarlos primero'
+      'Con base 1 el primer elemento es V(1)',
+      'Con base 0 el último elemento de tamaño N es V(N-1)',
+      'Con base 1 el último elemento de tamaño N es V(N)',
+      'Con base 0 el primer elemento es V(1)'
     ],
     answer: [0, 1, 2],
-    explanation: 'La búsqueda secuencial funciona siempre; la binaria exige orden. Detenerse al encontrar evita trabajo innecesario.'
+    explanation: 'La convención base 1 va de 1 a N y la base 0 va de 0 a N-1. Confundirlas es la causa más común de errores de índice.'
   },
   {
-    id: 58, tema: 5, type: 'multiple',
-    question: '¿Qué errores son comunes al recorrer arreglos? Selecciona todas las opciones que correspondan.',
+    id: 30, tema: 5, type: 'multiple',
+    question: '¿Qué enunciados sobre la búsqueda son verdaderos? Selecciona todas las opciones correctas.',
     options: [
-      'Comenzar el ciclo en el índice equivocado',
-      'Terminar en N-1 cuando se usa base 1 y perder el último elemento',
-      'Acceder a un índice fuera del rango permitido',
-      'Utilizar un ciclo Para para el recorrido'
+      'La búsqueda secuencial funciona aunque el arreglo esté desordenado',
+      'La búsqueda binaria requiere datos previamente ordenados',
+      'Conviene detenerse en cuanto se encuentra el valor',
+      'La búsqueda binaria funciona igual sobre datos desordenados'
     ],
     answer: [0, 1, 2],
-    explanation: 'Usar un ciclo Para es precisamente lo recomendable cuando se conoce el tamaño. Los otros tres son errores de índice.'
+    explanation: 'La secuencial no impone orden; la binaria sí. Detenerse al encontrar evita comparaciones innecesarias.'
   },
   {
-    id: 59, tema: 5, type: 'multiple',
-    question: '¿Qué afirmaciones sobre los arreglos son verdaderas? Selecciona todas las opciones que correspondan.',
+    id: 31, tema: 5, type: 'multiple',
+    question: '¿Qué errores aparecen al recorrer arreglos? Selecciona todas las opciones correctas.',
     options: [
-      'Sus elementos suelen ser del mismo tipo de dato',
-      'Se accede a cada elemento mediante un índice',
-      'Cambian de tamaño automáticamente en todos los lenguajes',
-      'No pueden ser recorridos mediante ciclos'
+      'Iniciar el ciclo en el índice equivocado',
+      'Terminar en N-1 cuando se usa base 1',
+      'Acceder a una posición fuera del rango válido',
+      'Emplear un ciclo Para cuando se conoce el tamaño'
     ],
-    answer: [0, 1],
-    explanation: 'Un arreglo agrupa datos homogéneos bajo un mismo nombre. El redimensionamiento depende del lenguaje y el recorrido con ciclos es estándar.'
+    answer: [0, 1, 2],
+    explanation: 'Usar Para es precisamente lo recomendable si se conoce el tamaño. Los otros tres son errores de índice.'
   },
 
   // ============================================================
-  // Multiple — Nivel 6: Matrices (ids 60-65)
+  // Multiple — Nivel 6: Matrices (ids 32-35)
   // ============================================================
   {
-    id: 60, tema: 6, type: 'multiple',
-    question: '¿Cuáles de estas son formas de referenciar elementos de una matriz? Selecciona todas las opciones que correspondan.',
+    id: 32, tema: 6, type: 'multiple',
+    question: '¿Qué formas de referenciar una matriz son válidas? Selecciona todas las opciones correctas.',
     options: [
-      'A(i, j), donde i es la fila y j la columna',
-      'Una tabla organizada en N filas y M columnas',
-      'A(i) con un único índice',
-      'Una lista enlazada simple'
+      'M(i, j), indicando fila y columna',
+      'B(f, c), con dos índices',
+      'M(i), con un único índice',
+      'Una lista enlazada simple de nodos'
     ],
     answer: [0, 1],
-    explanation: 'Una matriz necesita dos índices: fila y columna. Un solo índice corresponde a un vector y la lista enlazada es otra estructura distinta.'
+    explanation: 'Una matriz se identifica con dos índices. Un solo índice corresponde a un vector y la lista enlazada es otra estructura.'
   },
   {
-    id: 61, tema: 6, type: 'multiple',
-    question: '¿Qué se puede calcular recorriendo una matriz? Selecciona todas las opciones que correspondan.',
+    id: 33, tema: 6, type: 'multiple',
+    question: '¿Qué se puede obtener recorriendo una matriz con ciclos anidados? Selecciona todas las opciones correctas.',
     options: [
-      'La suma de todos sus elementos',
-      'La suma de cada una de sus filas',
+      'La suma de todas las celdas',
+      'La suma de cada una de las filas',
       'El elemento mayor de la matriz',
-      'El número de columnas de una matriz diferente'
+      'El número de filas de otra matriz'
     ],
     answer: [0, 1, 2],
-    explanation: 'Un recorrido con ciclos anidados permite acumular totales generales, totales por fila y comparar para hallar el máximo.'
+    explanation: 'El recorrido con dos niveles permite acumular totales generales y por fila, y comparar para detectar el máximo.'
   },
   {
-    id: 62, tema: 6, type: 'multiple',
-    question: '¿Qué afirmaciones sobre las diagonales de una matriz cuadrada son correctas? Selecciona todas las opciones que correspondan.',
+    id: 34, tema: 6, type: 'multiple',
+    question: '¿Qué afirmaciones sobre las diagonales de una matriz cuadrada son correctas? Selecciona todas las opciones correctas.',
     options: [
-      'La diagonal principal está formada por A(i, i)',
-      'La diagonal secundaria está formada por A(i, n-i+1) en una matriz de orden n',
-      'La diagonal principal está formada por A(i, n-i+1)',
-      'La diagonal secundaria está formada por A(i, i)'
+      'La diagonal principal está dada por M(i, i)',
+      'La diagonal secundaria está dada por M(i, n - i + 1)',
+      'La diagonal principal está dada por M(i, n - i + 1)',
+      'La diagonal secundaria está dada por M(i, i)'
     ],
     answer: [0, 1],
     explanation: 'La principal iguala fila y columna; la secundaria recorre la esquina superior derecha hacia la inferior izquierda.'
   },
   {
-    id: 63, tema: 6, type: 'multiple',
-    question: '¿Qué enunciados sobre el recorrido de matrices son correctos? Selecciona todas las opciones que correspondan.',
+    id: 35, tema: 6, type: 'multiple',
+    question: '¿Qué se necesita para visitar todas las celdas de una matriz? Selecciona todas las opciones correctas.',
     options: [
-      'Se suelen emplear dos ciclos anidados',
-      'El ciclo externo normalmente controla las filas',
-      'El ciclo interno normalmente controla las columnas',
-      'Un único ciclo visita todos los elementos de la matriz'
+      'Dos ciclos anidados',
+      'Un ciclo externo que controle las filas',
+      'Un ciclo interno que controle las columnas',
+      'Un único ciclo simple'
     ],
     answer: [0, 1, 2],
-    explanation: 'Cada celda se identifica con un par (fila, columna), por lo que hacen falta dos niveles de repetición para visitarlas todas.'
-  },
-  {
-    id: 64, tema: 6, type: 'multiple',
-    question: '¿Qué algoritmos requieren ciclos anidados sobre una matriz? Selecciona todas las opciones que correspondan.',
-    options: [
-      'Sumar todos los elementos de la matriz',
-      'Calcular la suma de cada fila',
-      'Multiplicar dos matrices cuadradas',
-      'Contar los elementos de un vector unidimensional'
-    ],
-    answer: [0, 1, 2],
-    explanation: 'Sumar, totalizar filas y multiplicar matrices necesitan recorrer combinaciones de filas y columnas; un vector usa un solo ciclo.'
-  },
-  {
-    id: 65, tema: 6, type: 'multiple',
-    question: '¿Qué debe controlarse para no salirse de los límites de una matriz? Selecciona todas las opciones que correspondan.',
-    options: [
-      'Que el índice de fila esté entre 1 y el número de filas',
-      'Que el índice de columna esté entre 1 y el número de columnas',
-      'Que la fila siempre sea igual al número de columnas',
-      'Que los ciclos terminen en n + 1'
-    ],
-    answer: [0, 1],
-    explanation: 'Cada dimensión tiene su propio límite. Terminar en n + 1 o igualar filas y columnas son ideas incorrectas que generan accesos inválidos.'
+    explanation: 'Cada celda se identifica con el par (fila, columna), por lo que hacen falta dos niveles de repetición para cubrirlas todas.'
   },
 
   // ============================================================
-  // Open — Nivel 3: Ciclos (ids 66-70)
+  // Open — Nivel 3: Ciclos (ids 36-39)
   // ============================================================
   {
-    id: 66, tema: 3, type: 'open',
-    question: 'Explica con tus palabras qué es un ciclo centinela y para qué se utiliza.',
-    answer: 'Es un ciclo que repite acciones hasta leer un valor especial (el centinela) que indica el fin de los datos. Se usa cuando no se conoce de antemano cuántos valores se van a procesar; el centinela se lee antes del ciclo, se prueba en la condición y se vuelve a leer al final de cada iteración.',
-    rubric: '1 punto por definir el valor centinela, 1 punto por explicar la lectura antes/dentro del ciclo y 1 punto por mencionar que se usa cuando se desconoce la cantidad de datos.'
+    id: 36, tema: 3, type: 'open',
+    question: '¿Qué es la variable de control de un ciclo y qué cuidados requiere?',
+    answer: 'Es la variable cuyo valor determina si la condición sigue siendo verdadera. Debe inicializarse antes de entrar al ciclo y actualizarse en cada iteración en la dirección que acerca la condición a su fin; si no se actualiza puede generarse un ciclo infinito.',
+    rubric: '1 punto por definirla, 1 punto por mencionar la inicialización y 1 punto por la actualización correcta.'
   },
   {
-    id: 67, tema: 3, type: 'open',
-    question: 'Escribe en pseudocódigo un algoritmo que lea enteros positivos hasta que se ingrese 0 y muestre la suma de los valores leídos (el 0 no debe sumarse).',
-    answer: 'suma <- 0; Leer x; Mientras x <> 0 Hacer: suma <- suma + x; Leer x; Fin Mientras; Escribir suma.',
-    rubric: '1 punto por inicializar el acumulador, 1 punto por la lectura inicial, 1 punto por la condición con el centinela, 1 punto por acumular y volver a leer dentro del ciclo y 1 punto por imprimir el resultado.'
+    id: 37, tema: 3, type: 'open',
+    question: 'Escribe en pseudocódigo un algoritmo que lea 10 notas y muestre cuántas son mayores o iguales a 6.',
+    answer: 'cant <- 0; Para i <- 1 Hasta 10 Hacer: Leer nota; Si nota >= 6 Entonces cant <- cant + 1; Fin Si; Fin Para; Escribir cant.',
+    rubric: '1 punto por inicializar el contador, 1 punto por el ciclo de 10 lecturas, 1 punto por la condición y 1 punto por imprimir el resultado.'
   },
   {
-    id: 68, tema: 3, type: 'open',
-    question: 'Explica la diferencia entre un acumulador y un contador, e incluye un ejemplo de cada uno.',
-    answer: 'Un acumulador guarda una suma o resultado que varía con cada dato (por ejemplo suma <- suma + x para totalizar ventas). Un contador registra cuántas veces ocurre algo (por ejemplo cnt <- cnt + 1 para contar cuántos números se leyeron). La diferencia está en qué se agrega: el dato en el acumulador y la unidad en el contador.',
-    rubric: '1 punto por definir acumulador, 1 punto por su ejemplo, 1 punto por definir contador y 1 punto por su ejemplo.'
+    id: 38, tema: 3, type: 'open',
+    question: 'Explica en qué se diferencian un ciclo Para y un ciclo Mientras, e indica cuándo conviene cada uno.',
+    answer: 'El ciclo Para se usa cuando se conoce de antemano la cantidad de iteraciones, por ejemplo recorrer 10 elementos, y gestiona automáticamente el avance del índice. El Mientras conviene cuando las vueltas dependen de un dato leído, como sumar valores hasta encontrar un centinela.',
+    rubric: '1 punto por describir el Para, 1 punto por describir el Mientras y 1 punto por dar un ejemplo de uso adecuado para cada uno.'
   },
   {
-    id: 69, tema: 3, type: 'open',
-    question: '¿Qué es un ciclo infinito y qué precauciones permiten evitarlo?',
-    answer: 'Es un ciclo cuya condición nunca llega a ser falsa, de modo que el programa no termina. Se evita inicializando la variable de control, actualizándola dentro del ciclo en la dirección adecuada y comprobando que la condición pueda cambiar; también conviene usar un centinela o un contador de seguridad.',
-    rubric: '1 punto por definir el ciclo infinito y 1 punto por cada precaución correcta mencionada (inicialización, actualización, condición alcanzable), hasta 4 puntos.'
-  },
-  {
-    id: 70, tema: 3, type: 'open',
-    question: 'Describe qué hacen las instrucciones Break y Continue dentro de un ciclo y en qué se diferencian.',
-    answer: 'Break interrumpe el ciclo por completo y la ejecución continúa en la instrucción siguiente al ciclo. Continue solo salta el resto del cuerpo de la iteración actual y pasa a la siguiente comprobación de la condición. Break reduce el número de iteraciones; Continue no las reduce, solo omite parte de una de ellas.',
-    rubric: '1 punto por definir Break, 1 punto por definir Continue y 1 punto por explicar claramente la diferencia de alcance entre ambos.'
+    id: 39, tema: 3, type: 'open',
+    question: 'Describe cómo funciona un ciclo con valor centinela al leer una lista de edades que termina con -1.',
+    answer: 'Se lee la primera edad; mientras sea distinta de -1 se procesa y se lee la siguiente. El -1 se usa solo en la condición: no se cuenta ni se acumula. Así el algoritmo se adapta a cualquier cantidad de datos sin conocerla de antemano.',
+    rubric: '1 punto por la lectura inicial, 1 punto por la condición con el centinela, 1 punto por volver a leer dentro del ciclo y 1 punto por no procesar el centinela.'
   },
 
   // ============================================================
-  // Open — Nivel 4: Funciones (ids 71-75)
+  // Open — Nivel 4: Funciones (ids 40-42)
   // ============================================================
   {
-    id: 71, tema: 4, type: 'open',
-    question: '¿Qué es una función y cuáles son sus partes principales?',
-    answer: 'Es un bloque de instrucciones con nombre que realiza una tarea concreta y puede invocarse varias veces. Sus partes son la cabecera (nombre y lista de parámetros), el cuerpo (instrucciones que implementan la tarea) y, cuando corresponde, la instrucción de retorno que entrega el resultado al llamador.',
-    rubric: '1 punto por la definición de función reutilizable, 1 punto por la cabecera, 1 punto por el cuerpo y 1 punto por el retorno.'
+    id: 40, tema: 4, type: 'open',
+    question: '¿Qué es una función y qué beneficios aporta al diseño de un algoritmo?',
+    answer: 'Es un bloque de instrucciones con nombre que realiza una tarea concreta y puede invocarse varias veces. Sus beneficios son la reutilización de código, la división del problema en partes más pequeñas, la posibilidad de probarlas por separado y la ocultación de detalles internos.',
+    rubric: '1 punto por la definición, 1 punto por la reutilización, 1 punto por la modularización y 1 punto por las pruebas o el aislamiento.'
   },
   {
-    id: 72, tema: 4, type: 'open',
-    question: 'Explica con un ejemplo la diferencia entre parámetro y argumento.',
-    answer: 'El parámetro es la variable declarada en la cabecera de la función; el argumento es el valor concreto que se pasa al llamarla. Por ejemplo, en "double(x) = x * 2" el parámetro es x, y en la llamada "double(7)" el argumento es 7, que se convierte en el valor de x durante esa ejecución.',
-    rubric: '1 punto por definir parámetro, 1 punto por definir argumento y 1 punto por el ejemplo correcto que relacione ambos.'
+    id: 41, tema: 4, type: 'open',
+    question: 'Para la función triplo(n) = n * 3, identifica el parámetro, el argumento en la llamada triplo(4) y el resultado obtenido.',
+    answer: 'El parámetro es n, declarado en la cabecera. El argumento es 4, el valor concreto enviado en la llamada. Durante la ejecución n toma el valor 4 y la función retorna 4 * 3 = 12.',
+    rubric: '1 punto por identificar el parámetro n, 1 punto por identificar el argumento 4 y 1 punto por el resultado 12.'
   },
   {
-    id: 73, tema: 4, type: 'open',
-    question: '¿Qué es la recursión y por qué es indispensable un caso base?',
-    answer: 'Es una técnica en la que una función se llama a sí misma con datos cada vez más pequeños. El caso base es la condición que resuelve directamente el caso más simple y detiene las llamadas; sin él la función se llamaría indefinidamente y agotaría la memoria o produciría un desbordamiento.',
-    rubric: '1 punto por definir recursión, 1 punto por definir caso base y 1 punto por explicar qué ocurre si falta.'
-  },
-  {
-    id: 74, tema: 4, type: 'open',
-    question: 'Dada la función area(base, altura) = base * altura / 2, explica paso a paso cómo obtener el área de un triángulo con base 6 y altura 4.',
-    answer: 'Se invoca la función con los argumentos 6 y 4 en ese orden: area(6, 4). Dentro de la función, base toma el valor 6 y altura el valor 4; se calcula 6 * 4 / 2 = 24 / 2 = 12 y se retorna 12.',
-    rubric: '1 punto por la llamada correcta con el orden de argumentos, 1 punto por la sustitución de parámetros y 1 punto por el resultado 12.'
-  },
-  {
-    id: 75, tema: 4, type: 'open',
-    question: '¿Qué es el alcance de una variable y por qué es importante al diseñar funciones?',
-    answer: 'Es la región del programa en la que una variable es visible y puede usarse. Una variable local solo existe dentro de la función que la declara, mientras que una global puede verse desde varias funciones. Es importante porque evita colisiones de nombres, facilita el aislamiento de cada función y hace más predecible el comportamiento del algoritmo.',
-    rubric: '1 punto por definir alcance, 1 punto por contrastar local y global y 1 punto por explicar su importancia en el diseño.'
+    id: 42, tema: 4, type: 'open',
+    question: 'Explica qué es la recursión y para qué se necesita un caso base. Ilustra con el cálculo de factorial.',
+    answer: 'La recursión ocurre cuando una función se llama a sí misma con un problema más pequeño. El caso base detiene las llamadas: en factorial(0) = 1. Sin él las llamadas continuarían indefinidamente. Así factorial(4) = 4 * factorial(3) = 4 * 3 * 2 * 1 = 24.',
+    rubric: '1 punto por definir recursión, 1 punto por explicar el caso base, 1 punto por el ejemplo factorial y 1 punto por el resultado 24.'
   },
 
   // ============================================================
-  // Open — Nivel 5: Arreglos (ids 76-80)
+  // Open — Nivel 5: Arreglos (ids 43-45)
   // ============================================================
   {
-    id: 76, tema: 5, type: 'open',
-    question: '¿Qué es un arreglo unidimensional y cómo se recorre?',
-    answer: 'Es una estructura que guarda varios elementos del mismo tipo bajo un único nombre, distinguiéndolos por un índice. Se recorre con un ciclo Para cuyo contador va desde el primer índice hasta el último; en cada vuelta se accede al elemento correspondiente con A(i) o A[i].',
-    rubric: '1 punto por definir la colección con índice, 1 punto por el ciclo Para y 1 punto por el acceso al elemento en cada iteración.'
+    id: 43, tema: 5, type: 'open',
+    question: 'Dado V = [4, 9, 2, 6], describe paso a paso cómo hallar el elemento mayor.',
+    answer: 'Se inicializa mayor <- V(1) = 4. Se comparan los elementos restantes: 9 supera a 4 y mayor pasa a valer 9; 2 y 6 no superan a 9. Al terminar el recorrido, mayor = 9.',
+    rubric: '1 punto por inicializar con el primer elemento, 1 punto por comparar cada elemento restante y 1 punto por actualizar y obtener 9.'
   },
   {
-    id: 77, tema: 5, type: 'open',
-    question: 'Describe el algoritmo de búsqueda secuencial en un arreglo.',
-    answer: 'Se recorren las posiciones del arreglo desde la primera hasta la última, comparando cada elemento con el valor buscado. Si hay coincidencia se guarda el índice y se detiene la búsqueda. Si terminan todas las comparaciones sin coincidencia, se informa que el valor no está presente.',
+    id: 44, tema: 5, type: 'open',
+    question: 'Explica el algoritmo de búsqueda secuencial y qué se hace si el valor buscado no aparece.',
+    answer: 'Se recorren las posiciones desde la primera hasta la última comparando cada elemento con el buscado. Al encontrar una coincidencia se guarda la posición y se detiene la búsqueda. Si se agotan todas las comparaciones sin coincidencia, se informa que el dato no está presente.',
     rubric: '1 punto por el recorrido ordenado, 1 punto por la comparación elemento por elemento, 1 punto por detenerse al encontrar y 1 punto por el caso de no encontrarlo.'
   },
   {
-    id: 78, tema: 5, type: 'open',
-    question: 'Dado A = [5, 2, 8, 1], describe paso a paso cómo hallar el elemento mayor.',
-    answer: 'Se inicializa mayor <- A(1) = 5. Se recorre desde la segunda posición: A(2)=2 no supera 5; A(3)=8 sí lo supera, entonces mayor <- 8; A(4)=1 no supera 8. Al terminar el recorrido, mayor = 8.',
-    rubric: '1 punto por inicializar con el primer elemento, 1 punto por comparar cada elemento restante y 1 punto por actualizar y obtener 8.'
-  },
-  {
-    id: 79, tema: 5, type: 'open',
-    question: 'Explica por qué se necesita una variable temporal para intercambiar dos elementos de un arreglo.',
-    answer: 'Si se escribe A(i) <- A(j) primero, el valor original de A(i) se pierde y ya no se puede copiar a A(j). La variable temporal guarda A(i) antes de sobrescribirlo: t <- A(i); A(i) <- A(j); A(j) <- t. Así ambos valores se conservan.',
-    rubric: '1 punto por explicar la pérdida del valor, 1 punto por la variable temporal y 1 punto por el orden correcto de las tres asignaciones.'
-  },
-  {
-    id: 80, tema: 5, type: 'open',
-    question: '¿Cómo se usa un acumulador para sumar los elementos de un arreglo? Ilustra con un ejemplo.',
-    answer: 'Se inicializa suma <- 0 y se recorre el arreglo con un ciclo Para. En cada vuelta se hace suma <- suma + A(i). Por ejemplo, para A = [3, 5, 8] se obtiene 0 + 3 + 5 + 8 = 16, que es el resultado final impreso después del ciclo.',
-    rubric: '1 punto por inicializar el acumulador en 0, 1 punto por la actualización dentro del ciclo y 1 punto por el resultado correcto del ejemplo.'
+    id: 45, tema: 5, type: 'open',
+    question: '¿Por qué se necesita una variable temporal para intercambiar dos posiciones de un arreglo? Muestra las tres asignaciones.',
+    answer: 'Sin la variable temporal, la primera asignación sobrescribe el valor original y este ya no se puede recuperar. La secuencia correcta es t <- V(i); V(i) <- V(j); V(j) <- t, de modo que ambos valores se conservan.',
+    rubric: '1 punto por explicar la pérdida del valor, 1 punto por usar la variable temporal y 1 punto por el orden de las tres asignaciones.'
   },
 
   // ============================================================
-  // Open — Nivel 6: Matrices (ids 81-85)
+  // Open — Nivel 6: Matrices (ids 46-48)
   // ============================================================
   {
-    id: 81, tema: 6, type: 'open',
-    question: '¿Qué es una matriz bidimensional y cómo se indexa?',
-    answer: 'Es una colección de datos organizada en filas y columnas, como una tabla. Cada elemento se identifica con dos índices: A(fila, columna). En una matriz de n filas y m columnas, la fila va de 1 a n y la columna de 1 a m si se usa base 1.',
-    rubric: '1 punto por describir la estructura de filas y columnas, 1 punto por los dos índices y 1 punto por los rangos válidos.'
+    id: 46, tema: 6, type: 'open',
+    question: '¿Qué es una matriz bidimensional y cómo se identifica cada celda?',
+    answer: 'Es una colección de datos organizada como una tabla de filas y columnas. Cada celda se identifica con dos índices: M(fila, columna). En una matriz de n filas y m columnas con base 1, la fila va de 1 a n y la columna de 1 a m.',
+    rubric: '1 punto por describir filas y columnas, 1 punto por los dos índices y 1 punto por indicar los rangos válidos.'
   },
   {
-    id: 82, tema: 6, type: 'open',
-    question: 'Explica cómo recorrer una matriz fila por fila.',
-    answer: 'Se usan dos ciclos anidados. El ciclo externo recorre las filas con i desde 1 hasta n. Dentro de cada fila, el ciclo interno recorre las columnas con j desde 1 hasta m y procesa el elemento A(i, j). Al terminar el ciclo interno se pasa a la fila siguiente.',
-    rubric: '1 punto por los dos ciclos anidados, 1 punto por identificar cuál controla filas y cuál columnas y 1 punto por el acceso A(i,j).'
+    id: 47, tema: 6, type: 'open',
+    question: 'Explica cómo calcular e imprimir la suma de cada columna de una matriz.',
+    answer: 'Se recorre cada columna j con el ciclo externo y se inicializa sumaCol <- 0 al comenzar esa columna. El ciclo interno recorre las filas i y acumula sumaCol <- sumaCol + M(i, j). Al terminar las filas se imprime sumaCol y se reinicia para la columna siguiente.',
+    rubric: '1 punto por el ciclo externo de columnas, 1 punto por reiniciar el acumulador y 1 punto por el ciclo interno de filas con el acceso M(i,j).'
   },
   {
-    id: 83, tema: 6, type: 'open',
-    question: '¿Cómo calcular la suma de los elementos de la diagonal principal de una matriz cuadrada?',
-    answer: 'Se inicializa suma <- 0 y se ejecuta un único ciclo Para con i desde 1 hasta n. En cada vuelta se acumula A(i, i), porque en la diagonal principal fila y columna coinciden. Al final se muestra suma.',
-    rubric: '1 punto por inicializar el acumulador, 1 punto por usar un solo ciclo con i y 1 punto por acumular A(i,i).'
-  },
-  {
-    id: 84, tema: 6, type: 'open',
-    question: 'Explica cómo obtener e imprimir la suma de cada fila de una matriz.',
-    answer: 'Se recorre cada fila i con el ciclo externo y se inicializa sumaFila <- 0 al comenzar esa fila. El ciclo interno recorre las columnas j y acumula sumaFila <- sumaFila + A(i, j). Al terminar el ciclo interno se imprime sumaFila y se reinicia para la fila siguiente.',
-    rubric: '1 punto por reiniciar el acumulador por fila, 1 punto por el ciclo interno de columnas y 1 punto por imprimir antes de pasar a la siguiente fila.'
-  },
-  {
-    id: 85, tema: 6, type: 'open',
-    question: '¿Cómo hallar el elemento mayor de una matriz y su posición?',
-    answer: 'Se inicializa mayor <- A(1,1), filaMayor <- 1 y colMayor <- 1. Se recorren todas las celdas con dos ciclos anidados; si A(i,j) > mayor, se actualizan mayor, filaMayor y colMayor. Al final se muestran el valor y sus coordenadas.',
-    rubric: '1 punto por la inicialización con A(1,1), 1 punto por el recorrido con ciclos anidados, 1 punto por actualizar valor y posición y 1 punto por mostrar el resultado.'
+    id: 48, tema: 6, type: 'open',
+    question: 'Describe cómo obtener el mayor elemento de una matriz y la fila y columna donde se encuentra.',
+    answer: 'Se inicializa mayor <- M(1,1), fila <- 1 y col <- 1. Con dos ciclos anidados se recorren todas las celdas y, si M(i,j) > mayor, se actualizan mayor, fila y col. Al final se muestran el valor y sus dos coordenadas.',
+    rubric: '1 punto por la inicialización con M(1,1), 1 punto por el recorrido anidado, 1 punto por actualizar valor y posición y 1 punto por mostrar el resultado.'
   },
 
   // ============================================================
-  // Association — Nivel 3: Ciclos (ids 86-89)
+  // Association — Nivel 3: Ciclos (ids 49-51)
   // ============================================================
   {
-    id: 86, tema: 3, type: 'association',
+    id: 49, tema: 3, type: 'association',
     question: 'Relaciona los elementos de la columna A con los de la columna B',
-    left: ['Ciclo Para (for)', 'Ciclo Mientras (while)', 'Ciclo Repetir-Hasta', 'Instrucción Break', 'Instrucción Continue'],
+    left: ['Ciclo Para', 'Ciclo Mientras', 'Ciclo Repetir-Hasta', 'Instrucción Break', 'Instrucción Continue'],
     right: [
-      'Salta directamente a la siguiente iteración',
+      'Se ejecuta al menos una vez',
       'Repite un número conocido de veces',
       'Abandona el ciclo por completo',
-      'Evalúa la condición antes de cada vuelta',
-      'Ejecuta el cuerpo al menos una vez'
+      'Comprueba la condición antes de cada vuelta',
+      'Salta directamente a la siguiente vuelta'
     ],
-    answer: [1, 3, 4, 2, 0]
+    answer: [1, 3, 0, 2, 4]
   },
   {
-    id: 87, tema: 3, type: 'association',
-    question: 'Relaciona los elementos de la columna A con los de la columna B',
-    left: ['Variable de control', 'Condición', 'Acumulador', 'Contador', 'Valor centinela'],
-    right: [
-      'Cuenta cuántas veces ocurre algo',
-      'Marca el final de la entrada de datos',
-      'Guarda una suma parcial',
-      'Se actualiza en cada iteración',
-      'Decide si el ciclo continúa'
-    ],
-    answer: [3, 4, 2, 0, 1]
-  },
-  {
-    id: 88, tema: 3, type: 'association',
+    id: 50, tema: 3, type: 'association',
     question: 'Relaciona los elementos de la columna A con los de la columna B',
     left: [
-      'Para i <- 1 Hasta 5',
-      'Mientras x <> 0',
-      'Repetir ... Hasta x >= 5',
       'suma <- suma + x',
-      'cont <- cont + 1'
+      'cont <- cont + 1',
+      'Mientras x <> 0',
+      'Para i <- 1 Hasta 5',
+      'Repetir ... Hasta listo'
     ],
     right: [
-      'Acumula valores en una variable',
-      'Se ejecuta exactamente 5 veces',
-      'Cuenta los datos procesados',
-      'Se repite hasta leer el centinela 0',
-      'El cuerpo se ejecuta al menos una vez'
+      'Se ejecuta cinco veces',
+      'Acumula un valor en una variable',
+      'Cuenta los elementos procesados',
+      'El cuerpo se ejecuta al menos una vez',
+      'Se repite hasta leer el centinela 0'
     ],
-    answer: [1, 3, 4, 0, 2]
+    answer: [1, 2, 4, 0, 3]
   },
   {
-    id: 89, tema: 3, type: 'association',
+    id: 51, tema: 3, type: 'association',
     question: 'Relaciona los elementos de la columna A con los de la columna B',
-    left: ['Ciclo infinito', 'Centinela', 'Acumulador', 'Contador', 'Iteración'],
+    left: ['Centinela', 'Acumulador', 'Contador', 'Bandera', 'Variable de control'],
     right: [
-      'Una sola ejecución del cuerpo del ciclo',
-      'Variable que guarda una suma',
-      'Valor que marca el final de los datos',
-      'Ciclo que nunca termina',
-      'Variable que cuenta los datos'
+      'Guarda un total parcial',
+      'Indica el final de los datos',
+      'Registra cuántos datos se procesaron',
+      'Se actualiza en cada vuelta',
+      'Señala si ocurrió un determinado evento'
     ],
-    answer: [3, 2, 1, 4, 0]
+    answer: [1, 0, 2, 4, 3]
   },
 
   // ============================================================
-  // Association — Nivel 4: Funciones (ids 90-93)
+  // Association — Nivel 4: Funciones (ids 52-54)
   // ============================================================
   {
-    id: 90, tema: 4, type: 'association',
+    id: 52, tema: 4, type: 'association',
     question: 'Relaciona los elementos de la columna A con los de la columna B',
-    left: ['Parámetro', 'Argumento', 'Retorno', 'Procedimiento', 'Recursión'],
+    left: ['Parámetro', 'Argumento', 'Retorno', 'Recursión', 'Ámbito'],
     right: [
-      'Valor entregado por la función al llamador',
-      'Función que no devuelve valor',
+      'Valor entregado al llamador',
+      'La función se llama a sí misma',
       'Variable declarada en la cabecera',
-      'Función que se llama a sí misma',
-      'Valor real pasado en la llamada'
+      'Región donde es visible una variable',
+      'Valor real enviado en la llamada'
     ],
     answer: [2, 4, 0, 1, 3]
   },
   {
-    id: 91, tema: 4, type: 'association',
+    id: 53, tema: 4, type: 'association',
     question: 'Relaciona los elementos de la columna A con los de la columna B',
-    left: ['Caso base', 'Paso recursivo', 'Variable local', 'Variable global', 'Efecto secundario'],
+    left: ['Caso base', 'Paso recursivo', 'Procedimiento', 'Efecto secundario', 'Variable local'],
     right: [
-      'Se declara dentro de la función',
+      'Llamada con datos más pequeños',
+      'Función que no devuelve valor',
       'Condición que detiene la recursión',
-      'Llamada a sí misma con datos menores',
-      'Modificar estado fuera de la función',
-      'Visible desde varias funciones'
+      'Se declara dentro de la función',
+      'Cambia un estado fuera de la función'
     ],
-    answer: [1, 2, 0, 4, 3]
+    answer: [2, 0, 1, 4, 3]
   },
   {
-    id: 92, tema: 4, type: 'association',
+    id: 54, tema: 4, type: 'association',
     question: 'Relaciona los elementos de la columna A con los de la columna B',
     left: [
-      'f(x) = x * 2 ; f(3)',
-      'g(a,b) = a + b ; g(2,5)',
-      'h(x) = x + 1 ; h(4)',
+      'f(x) = x + 2 ; f(3)',
+      'g(a,b) = a * b ; g(2,4)',
+      'h(x) = x - 1 ; h(5)',
       'p(x) = x * x ; p(3)',
-      'area(b,a) = b * a / 2 ; area(4,6)'
+      'area(b,a) = b * a ; area(3,4)'
     ],
-    right: ['12', '5', '9', '6', '7'],
-    answer: [3, 4, 1, 2, 0]
-  },
-  {
-    id: 93, tema: 4, type: 'association',
-    question: 'Relaciona los elementos de la columna A con los de la columna B',
-    left: ['Cabecera', 'Cuerpo', 'Llamada', 'Argumento', 'Retorno'],
-    right: [
-      'Instrucción de retorno con el resultado',
-      'Donde se declaran los parámetros',
-      'Valor concreto que se envía',
-      'Bloque de instrucciones de la función',
-      'Acción de invocar la función'
-    ],
-    answer: [1, 3, 4, 2, 0]
+    right: ['9', '5', '12', '8', '4'],
+    answer: [1, 3, 4, 0, 2]
   },
 
   // ============================================================
-  // Association — Nivel 5: Arreglos (ids 94-97)
+  // Association — Nivel 5: Arreglos (ids 55-57)
   // ============================================================
   {
-    id: 94, tema: 5, type: 'association',
+    id: 55, tema: 5, type: 'association',
     question: 'Relaciona los elementos de la columna A con los de la columna B',
     left: ['Arreglo', 'Índice', 'Recorrido', 'Búsqueda secuencial', 'Acumulación'],
     right: [
+      'Visitar cada una de las posiciones',
       'Posición de un elemento dentro del arreglo',
-      'Comparar el valor buscado elemento por elemento',
-      'Colección de elementos del mismo tipo',
-      'Visitar todos los elementos',
-      'Sumar elementos en una variable'
+      'Colección de datos del mismo tipo',
+      'Sumar valores en una variable',
+      'Comparar con cada elemento hasta hallarlo'
     ],
-    answer: [2, 0, 3, 1, 4]
+    answer: [2, 1, 0, 4, 3]
   },
   {
-    id: 95, tema: 5, type: 'association',
+    id: 56, tema: 5, type: 'association',
     question: 'Relaciona los elementos de la columna A con los de la columna B',
-    left: ['A(2) de A=[4,7,2,9]', 'A(3) de A=[4,7,2,9]', 'Suma de todos', 'Mayor elemento', 'Cantidad de elementos'],
-    right: ['9', '4', '7', '22', '2'],
-    answer: [2, 4, 3, 0, 1]
+    left: [
+      'V(1) de V=[3,8,2,7]',
+      'V(4) de V=[3,8,2,7]',
+      'Suma de los elementos',
+      'Mayor elemento',
+      'Cantidad de elementos'
+    ],
+    right: ['8', '20', '3', '4', '7'],
+    answer: [2, 4, 1, 0, 3]
   },
   {
-    id: 96, tema: 5, type: 'association',
+    id: 57, tema: 5, type: 'association',
     question: 'Relaciona los elementos de la columna A con los de la columna B',
-    left: ['Base 1, tamaño 5', 'Base 0, tamaño 5', 'Búsqueda encontrada', 'Búsqueda no encontrada', 'Intercambio A(i), A(j)'],
+    left: [
+      'Base 1, tamaño 6',
+      'Base 0, tamaño 6',
+      'Intercambiar dos elementos',
+      'Búsqueda exitosa',
+      'Agregar un dato al final'
+    ],
     right: [
+      'Índices de 0 a 5',
       'Requiere una variable temporal',
-      'Índices de 0 a 4',
-      'Se recorrió todo sin coincidencia',
-      'Índices de 1 a 5',
-      'Se detiene al encontrar el valor'
+      'Índices de 1 a 6',
+      'Se detiene al hallar la coincidencia',
+      'Se agrega en la última posición'
     ],
-    answer: [3, 1, 4, 2, 0]
-  },
-  {
-    id: 97, tema: 5, type: 'association',
-    question: 'Relaciona los elementos de la columna A con los de la columna B',
-    left: ['Suma de arreglo', 'Máximo', 'Contar pares', 'Búsqueda', 'Ordenar por burbuja'],
-    right: [
-      'Comparar cada elemento con el buscado',
-      'Intercambiar elementos adyacentes',
-      'Acumulador con el valor de cada elemento',
-      'Contador con la condición x mod 2 = 0',
-      'Comparar con el mejor valor hasta ahora'
-    ],
-    answer: [2, 4, 3, 0, 1]
+    answer: [2, 0, 1, 3, 4]
   },
 
   // ============================================================
-  // Association — Nivel 6: Matrices (ids 98-100)
+  // Association — Nivel 6: Matrices (ids 58-60)
   // ============================================================
   {
-    id: 98, tema: 6, type: 'association',
+    id: 58, tema: 6, type: 'association',
     question: 'Relaciona los elementos de la columna A con los de la columna B',
     left: ['Matriz', 'Fila', 'Columna', 'Diagonal principal', 'Diagonal secundaria'],
     right: [
-      'A(i, n-i+1) en una matriz cuadrada',
-      'Conjunto de elementos con la misma i',
-      'A(i, i)',
+      'Elementos con la misma j',
+      'M(i, n - i + 1)',
       'Tabla organizada en filas y columnas',
-      'Conjunto de elementos con la misma j'
+      'Elementos con la misma i',
+      'M(i, i)'
     ],
-    answer: [3, 1, 4, 2, 0]
+    answer: [2, 3, 0, 4, 1]
   },
   {
-    id: 99, tema: 6, type: 'association',
+    id: 59, tema: 6, type: 'association',
     question: 'Relaciona los elementos de la columna A con los de la columna B',
     left: ['Suma total', 'Suma por filas', 'Diagonal principal', 'Diagonal secundaria', 'Primera columna'],
     right: [
-      'Suma de A(i,j) para toda i y toda j',
       'Suma de A(i,i)',
       'Suma de A(i,1)',
+      'Suma de A(i,j) para toda i y toda j',
       'Suma de A(i,n-i+1)',
-      'Suma de A(i,j) para cada fila i fija'
+      'Para cada i, sumar A(i,j) en todas las j'
     ],
-    answer: [0, 4, 1, 3, 2]
+    answer: [2, 4, 0, 3, 1]
   },
   {
-    id: 100, tema: 6, type: 'association',
+    id: 60, tema: 6, type: 'association',
     question: 'Relaciona los elementos de la columna A con los de la columna B',
-    left: ['Matriz 2 × 3', 'Matriz cuadrada 3 × 3', 'A(2,3) en matriz 3 × 4', 'Recorrido fila por fila', 'Elemento mayor'],
-    right: [
-      'Tiene 6 elementos',
-      'Se compara cada A(i,j) con el mejor',
-      'Ciclo externo de filas y ciclo interno de columnas',
-      'Fila 2, columna 3',
-      'Igual número de filas que de columnas'
+    left: [
+      'Matriz 2 × 4',
+      'Matriz cuadrada 3 × 3',
+      'A(2,3) en matriz 3 × 4',
+      'Recorrido por columnas',
+      'Elemento mayor'
     ],
-    answer: [0, 4, 3, 2, 1]
+    right: [
+      'Tiene 8 elementos',
+      'Ciclo externo de columnas e interno de filas',
+      'Fila 2, columna 3',
+      'Igual número de filas que de columnas',
+      'Comparar cada celda con el mejor valor'
+    ],
+    answer: [0, 3, 2, 1, 4]
   },
 
   // ============================================================
   // DFD — Ejercicio práctico (id 101). Será la pregunta 20.
   // ============================================================
+  // Pregunta 20 — ejercicio práctico DFD (uno de dos juegos, asignado por estudiante).
+  // Enunciados tomados de:
+  // src/Docs/trimb26/.../Programacion de Juegos/Numero magico.dfd
+  // src/Docs/trimb26/.../Programacion de Juegos/Torres de Hanoi.dfd
+  // ============================================================
   {
-    id: 101, tema: 6, type: 'dfd',
-    question: 'Ejercicio práctico: desarrolla en el editor DFD un algoritmo que lea una matriz cuadrada de orden N y calcule e imprima la suma de los elementos de la diagonal principal y de la diagonal secundaria.',
-    instructions: '1) Leer N por teclado. 2) Leer los N × N elementos de la matriz A usando dos ciclos anidados (fila i, columna j) y guardarlos en A(i,j). 3) Inicializar sumaPrincipal <- 0 y sumaSecundaria <- 0. 4) Con un ciclo Para i <- 1 Hasta N, acumular sumaPrincipal <- sumaPrincipal + A(i,i) y sumaSecundaria <- sumaSecundaria + A(i, N-i+1). 5) Si N es impar, recordar que el elemento central A((N+1)/2, (N+1)/2) se cuenta en ambas diagonales: restarlo una vez de una de las sumas para no duplicarlo. 6) Mostrar ambos resultados con Escribir. Usa nombres claros para las variables y comenta cada bloque del algoritmo.'
+    id: 101, tema: 3, type: 'dfd', variant: 'numero-magico',
+    question: 'Juego del número mágico: desarrolla en el editor DFD un algoritmo que genere aleatoriamente un número entero entre 1 y 100 y permita al usuario adivinarlo. El programa debe preguntar por el valor hasta que sea acertado, indicando «Muy grande» o «Muy pequeño» según corresponda, y al final mostrar cuántos intentos empleó.',
+    instructions: '1) Generar Numero <- random(100) y disponer un ciclo mientras la condición de acierto sea falsa (bandera sw = 0). 2) Leer cada intento del usuario con «Ingrese un número entre 1 y 100». 3) Si valor = Numero, escribir «Perfecto!, lo adiviné en », intento, « intentos» y terminar. 4) Si valor < Numero, escribir «Muy pequeño»; si valor > Numero, escribir «Muy grande». 5) Incrementar el contador intento en cada lectura. Usa nombres claros para las variables y comenta cada bloque del algoritmo.'
+  },
+  {
+    id: 102, tema: 4, type: 'dfd', variant: 'torres-hanoi',
+    question: 'Juego de las Torres de Hanoi: desarrolla en el editor DFD una función recursiva MoverTorre(origen, destino, auxiliar, n) que permita al usuario elegir con cuántos discos desea ver la solución y muestre cada movimiento desde el poste origen hasta el poste destino, usando el poste auxiliar.',
+    instructions: '1) Preguntar «¿Con cuantos discos desea usted ver la solución del problema de las torres de Hanoi?» y leer Cuántos. 2) Definir la función MoverTorre(O, D, A, n) con parámetros O = poste origen, D = poste destino, A = poste auxiliar y n = cantidad de discos. 3) Si n > 0: llamar MoverTorre(O, A, D, n-1), escribir «Mover disco de », O, « hasta », D y llamar MoverTorre(A, D, O, n-1). 4) Invocar MoverTorre(1, 3, 2, Cuántos) desde el programa principal. Usa nombres claros para las variables y comenta cada bloque del algoritmo.'
   }
 ];
 
@@ -1105,8 +720,10 @@ export const examConfig = {
   passingScore: 12,
   totalQuestions: 20,
   theoryCount: 19,
-  theoryQuestions: 19, // alias usado por $lib/examP2
+  theoryQuestions: 19,
   dfdCount: 1,
+  dfdVariants: ['numero-magico', 'torres-hanoi'],
+  bankSize: 60,
   distribution: { mc: 6, multiple: 5, open: 4, association: 4 }
 };
 
@@ -1123,6 +740,16 @@ function shuffle(array) {
 
 function poolOf(type) {
   return questionBank.filter((q) => q.type === type);
+}
+
+/**
+ * Reparto del ejercicio práctico (pregunta 20): 50/50 entre «Numero magico» y
+ * «Torres de Hanoi». Se elige ALEATORIAMENTE en cada generación del examen,
+ * de modo que el simulacro y la evaluación pueden traer juegos distintos.
+ * El parámetro `seed` se conserva por compatibilidad con la firma pública.
+ */
+export function getDfdVariant(_seed = '') {
+  return Math.random() < 0.5 ? 'numero-magico' : 'torres-hanoi';
 }
 
 // Selecciona `count` preguntas de un tipo equilibrando los temas de forma rotativa:
@@ -1163,8 +790,9 @@ function pickBalanced(type, count) {
 }
 
 export function selectRandomQuestions(count = 20) {
-  const dfdQuestion = questionBank.find((q) => q.type === 'dfd');
-  if (!dfdQuestion) throw new Error('No hay pregunta práctica DFD en el banco');
+  const variant = getDfdVariant();
+  const dfdQuestion = questionBank.find((q) => q.type === 'dfd' && q.variant === variant);
+  if (!dfdQuestion) throw new Error(`No hay pregunta práctica DFD para la variante ${variant}`);
   if (count <= 0) return [];
 
   const theoryCount = count - 1; // se reserva la última posición para el DFD
@@ -1188,11 +816,12 @@ export function selectRandomQuestions(count = 20) {
   let guard = 0;
   while (diff !== 0 && guard < 1000) {
     const t = order[i % order.length];
-    const poolSize = poolOf(t).length;
-    if (diff > 0 && plan[t] < poolSize) {
-      plan[t]++;
-      diff--;
-    } else if (diff < 0 && plan[t] > 0) {
+    if (diff > 0) {
+      if (plan[t] < poolOf(t).length) {
+        plan[t]++;
+        diff--;
+      }
+    } else if (plan[t] > 0) {
       plan[t]--;
       diff++;
     }
@@ -1200,6 +829,11 @@ export function selectRandomQuestions(count = 20) {
     guard++;
   }
   if (diff !== 0) throw new Error('No es posible distribuir las preguntas solicitadas por tipo');
+  for (const t of THEORY_TYPES) {
+    if (plan[t] > poolOf(t).length) {
+      throw new Error(`No hay suficientes preguntas ${t}: se requieren ${plan[t]}, hay ${poolOf(t).length}`);
+    }
+  }
 
   // Orden fijo del examen: mc → multiple → open → association → dfd (pregunta 20).
   const selected = [];

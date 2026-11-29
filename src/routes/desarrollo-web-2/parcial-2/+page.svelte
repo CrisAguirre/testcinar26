@@ -512,6 +512,15 @@
         <h1>Parcial 2 - Desarrollo Web 2</h1>
         <p class="welcome-subtitle">Evaluación de conocimientos</p>
 
+        <div class="urgent-notice" role="alert">
+          <strong>⚠️ AVISO URGENTE — NO CAMBIES DE PESTAÑA NI DE VENTANA</strong>
+          <p>
+            Durante el examen <strong>no realices consultas externas</strong>. Solo se permiten
+            <strong>2 advertencias</strong> por cambiar de pestaña; en la <strong>tercera vez el parcial se ANULA
+            automáticamente</strong> y se califica <strong>únicamente con lo contestado hasta ese momento</strong>.
+          </p>
+        </div>
+
         <div class="attempts-section">
           <h2>🎯 Intentos disponibles</h2>
           <p class="attempts-info">
@@ -764,7 +773,7 @@
             ⏱ {formatTimeP2(questionTimeLeft)} / pregunta
           </span>
           {#if tabSwitchCount > 0}
-            <span class="tab-warning-badge">{annulled ? '⛔ Examen anulado' : `⚠ ${tabSwitchCount}/3 advertencias — al llegar a 3 se anula`}</span>
+            <span class="tab-warning-badge">{annulled ? '⛔ Examen anulado' : `⚠ Advertencia ${tabSwitchCount} de 2 permitidas — la 3.ª anula el parcial`}</span>
           {/if}
           <div class="timer {timeLeft <= 300 ? 'timer-warning' : ''}">
             <span class="timer-icon">⏱</span>

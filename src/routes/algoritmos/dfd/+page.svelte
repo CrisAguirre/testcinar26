@@ -1805,8 +1805,8 @@
   @media (min-width: 1600px) {
     .sidebar { width: 220px; }
     .props-panel { width: 250px; }
-    /* Lienzo ~30% más alto también en Full HD */
-    .layout { min-height: 72vh; }
+    /* Lienzo más alto también en Full HD (matrices y menús caben completos) */
+    .layout { min-height: 82vh; }
   }
   /* Pantallas desktop bajas (ej. 1366x768): más alto para el lienzo recortando la consola */
   @media (min-width: 1280px) and (max-height: 800px) {

@@ -613,6 +613,26 @@
             </ul>
           </div>
 
+          <div class="exam-topics">
+            <div class="exam-topics-header">
+              <h2>📚 Temáticas del Parcial 2 (Clases 1-10)</h2>
+              <a href="/desarrollo-web-2/actividad-de-la-semana" class="topics-link">Ver explicaciones y ejemplos →</a>
+            </div>
+            <p class="exam-topics-desc">Las 30 preguntas se reparten entre estas diez temáticas de Svelte/SvelteKit. Repásalas en la Actividad de la semana.</p>
+            <ol class="topics-grid">
+              <li><span class="topic-num">1</span> Introducción a conceptos avanzados (rutas y navegación)</li>
+              <li><span class="topic-num">2</span> Profundización en componentes</li>
+              <li><span class="topic-num">3</span> Propiedades en componentes (props)</li>
+              <li><span class="topic-num">4</span> Integración de diseño con CSS puro y variables</li>
+              <li><span class="topic-num">5</span> Buenas prácticas en organización ($lib)</li>
+              <li><span class="topic-num">6</span> Persistencia de datos (localStorage y sincronización)</li>
+              <li><span class="topic-num">7</span> Interactividad avanzada (bind:value, $bindable)</li>
+              <li><span class="topic-num">8</span> Comunicación entre componentes (eventos y callbacks)</li>
+              <li><span class="topic-num">9</span> Reutilización avanzada (slots y snippets)</li>
+              <li><span class="topic-num">10</span> Optimización de la aplicación (onMount y $effect)</li>
+            </ol>
+          </div>
+
           {#if checkingServer}
             <p class="server-check">Verificando conexión con el servidor...</p>
           {:else if !isUnlimited && !serverCheckOk && getAttemptCount() === 0}
@@ -1706,6 +1726,23 @@
   .retry-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
   .start-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .exam-topics {
+    background: #f8fafc;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .exam-topics-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .exam-topics h2 { font-size: 1.05rem; margin: 0; color: #1e293b; }
+  .topics-link { color: #1d4ed8; font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+  .topics-link:hover { text-decoration: underline; }
+  .exam-topics-desc { font-size: 0.88rem; color: #475569; line-height: 1.5; margin: 0.6rem 0 0.9rem; }
+  .topics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; margin: 0; padding: 0; list-style: none; font-size: 0.86rem; color: #334155; }
+  .topics-grid li { display: flex; gap: 0.5rem; align-items: flex-start; }
+  .topic-num { display: inline-flex; align-items: center; justify-content: center; min-width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #dbeafe; color: #1e40af; font-size: 0.75rem; font-weight: 700; flex: none; }
+  @media (max-width: 700px) { .topics-grid { grid-template-columns: 1fr; } }
+
   .question-timer {
     font-variant-numeric: tabular-nums;
     font-weight: 700;

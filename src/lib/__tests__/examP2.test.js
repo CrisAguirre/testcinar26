@@ -17,7 +17,7 @@ describe('configuración de los Parciales 2', () => {
     expect(P2_CONFIG.algo.duration).toBe(120 * 60);
     expect(P2_CONFIG.algo.hasDfd).toBe(true);
     expect(P2_CONFIG.dw2.totalQuestions).toBe(30);
-    expect(P2_CONFIG.dw2.duration).toBe(120 * 60);
+    expect(P2_CONFIG.dw2.duration).toBe(90 * 60);
     expect(P2_CONFIG.dw2.hasDfd).toBe(false);
     expect(P2_CONFIG.algo.storageKey).not.toBe(P2_CONFIG.dw2.storageKey);
   });

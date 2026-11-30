@@ -522,7 +522,7 @@
       } else {
         saveError = `No se pudo guardar en el servidor: ${result.error}. Las respuestas están guardadas localmente. Se reintentará automáticamente.`;
         addToSyncQueueP2(cfg.syncQueueKey, {
-          score, maxScore: totalMc, openCount,
+          score, maxScore: cfg.maxScore, openCount,
           comments: `${getAttemptLabelP2(attemptNum)} | Teoría: ${score}/${totalMc} | Revisión manual: ${openCount} | DFD: ${dfdFileName || 'sin archivo'} | Cambios: ${tabSwitchCount}/3 | Tiempo: ${formatTimeP2(totalTime - timeLeft)}${reason ? ` | ${reason}` : ''}`,
           examData: JSON.stringify(examData)
         });

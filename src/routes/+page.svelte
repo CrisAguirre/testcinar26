@@ -48,7 +48,9 @@
       goto('/login');
       return;
     }
-    if (grades.length > 0) { loading = false; return; }
+    // Aunque vengan notas del servidor, hay que asegurar las inscripciones:
+    // sin este paso los cursos no aparecen hasta recargar la página.
+    if (grades.length > 0) loading = false;
     await loadHome();
   });
 

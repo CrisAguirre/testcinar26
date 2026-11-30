@@ -418,7 +418,7 @@
         const res = await gradesApi.submitMine({
           subject: 'Algoritmos - Parcial 2',
           score: mcScore,
-          max_score: mcTotal,
+          max_score: cfg.maxScore,
           period: '2026-4',
           comments: `${getAttemptLabelP2(attemptNumLocal)} | Teoría: ${mcScore}/${mcTotal} | Revisión manual: ${pendingOpen} | Cambios: ${tabSwitchCount}/3 | Tiempo: ${formatTimeP2(totalTime - timeLeft)}${reason ? ` | ${reason}` : ''}`,
           submittedAt: Date.now()
@@ -434,7 +434,7 @@
               dfdFile: dfdFileName || null,
               annulled,
               annulReason,
-              questions: buildP2ExamData(questions, answers)
+              questions: buildP2ExamData(questions, answers, cfg)
             };
             await gradesApi.updateMine(grade._id, { examData: JSON.stringify(examDataForServer) });
           } catch {}
@@ -484,7 +484,7 @@
       questionInterval = null;
     }
 
-    const scored = scoreExamP2(questions, answers);
+    const scored = scoreExamP2(questions, answers, cfg);
     const score = scored.score;
     const totalMc = scored.maxScore;
     const openCount = scored.manualCount;
@@ -507,7 +507,7 @@
       dfdFile: dfdFileName || null,
       annulled,
       annulReason,
-      questions: buildP2ExamData(questions, answers)
+      questions: buildP2ExamData(questions, answers, cfg)
     };
 
     let gradeId: string | undefined;

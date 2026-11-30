@@ -12,11 +12,14 @@ export const P2_SUBJECTS = {
 export const P2_CONFIG = {
   algo: {
     subject: P2_SUBJECTS.algo,
-    totalQuestions: 20,
+    totalQuestions: 21,
     theoryQuestions: 19,
-    maxScore: 20,
+    maxScore: 35,
     duration: 120 * 60,
     hasDfd: true,
+    hasBonusDfd: true,
+    // 19 teóricas = 10 pts (10/19 c/u) · P20 Número mágico = 10 pts · P21 Hanoi opcional = 15 pts
+    scoring: { theoryTotal: 10, theoryEach: 10 / 19, magicPoints: 10, hanoiPoints: 15 },
     storageKey: 'algo_p2_attempts',
     detailKey: 'algo_p2_details',
     syncQueueKey: 'algo_p2_sync_queue',
@@ -89,22 +92,37 @@ export function scoreQuestionP2(q, answer) {
   return 0; // open / dfd: corrección manual
 }
 
+/** Valor de cada pregunta según la configuración del curso. */
+export function getMaxPointsP2(q, cfg = null) {
+  if (!cfg?.scoring) return q.type === 'open' || q.type === 'dfd' ? 5 : 1;
+  const s = cfg.scoring;
+  if (q.type === 'dfd') return q.variant === 'torres-hanoi' ? s.hanoiPoints : s.magicPoints;
+  if (q.type === 'open') return s.theoryEach; // abiertas teóricas: revisión docente
+  return s.theoryEach;
+}
+
 /** Resultados globales del examen: puntaje automático y conteo por tipo. */
-export function scoreExamP2(questions, answers) {
+export function scoreExamP2(questions, answers, cfg = null) {
   const counts = { mc: 0, multiple: 0, open: 0, association: 0, dfd: 0 };
   const details = {};
   let autoScore = 0;
   let maxAutoScore = 0;
+  let manualMax = 0;
 
   for (const q of questions) {
     const type = q.type === 'mc' ? 'mc' : q.type;
     if (Object.prototype.hasOwnProperty.call(counts, type)) counts[type]++;
-    if (type === 'open' || type === 'dfd') continue;
-    maxAutoScore++;
+    const maxPoints = getMaxPointsP2(q, cfg);
+    if (type === 'open' || type === 'dfd') {
+      manualMax += maxPoints;
+      continue;
+    }
+    maxAutoScore += maxPoints;
     const points = scoreQuestionP2(q, answers?.[q.id]);
-    autoScore += points;
+    autoScore += points * maxPoints;
     details[q.id] = {
       points,
+      maxPoints,
       correct: type === 'association' ? points === 1 : points > 0,
       userAnswer: answers?.[q.id],
       correctAnswer: q.answer
@@ -114,8 +132,10 @@ export function scoreExamP2(questions, answers) {
   const rounded = Math.round(autoScore * 10) / 10;
   return {
     score: rounded,
-    maxScore: maxAutoScore,
+    maxScore: Math.round(maxAutoScore * 10) / 10,
     autoScore: rounded,
+    manualMax: Math.round(manualMax * 10) / 10,
+    totalMax: cfg?.maxScore ?? Math.round((maxAutoScore + manualMax) * 10) / 10,
     counts,
     details,
     manualCount: counts.open + counts.dfd
@@ -123,8 +143,10 @@ export function scoreExamP2(questions, answers) {
 }
 
 /** Serialización de respuestas para guardar en `examData`. */
-export function buildP2ExamData(questions, answers, meta = {}) {
-  return questions.map(q => ({
+export function buildP2ExamData(questions, answers, cfg = null, meta = {}) {
+  return questions.map(q => {
+    const maxPoints = getMaxPointsP2(q, cfg);
+    return {
     id: q.id,
     tema: q.tema,
     type: q.type,
@@ -135,11 +157,13 @@ export function buildP2ExamData(questions, answers, meta = {}) {
     correctAnswer: q.answer,
     studentAnswer: answers?.[q.id],
     points: scoreQuestionP2(q, answers?.[q.id]),
-    maxPoints: q.type === 'open' || q.type === 'dfd' ? 5 : 1,
+    maxPoints,
     openScore: null,
-    openMaxScore: q.type === 'open' || q.type === 'dfd' ? 5 : undefined,
-    rubric: q.rubric
-  }));
+    openMaxScore: q.type === 'open' || q.type === 'dfd' ? maxPoints : undefined,
+    rubric: q.rubric,
+    optional: q.variant === 'torres-hanoi'
+    };
+  });
 }
 
 /* ---------- Persistencia local (claves propias por curso) ---------- */

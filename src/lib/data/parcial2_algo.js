@@ -706,6 +706,7 @@ export const questionBank = [
     instructions: '1) Generar Numero <- random(100) y disponer un ciclo mientras la condición de acierto sea falsa (bandera sw = 0). 2) Leer cada intento del usuario con «Ingrese un número entre 1 y 100». 3) Si valor = Numero, escribir «Perfecto!, lo adiviné en », intento, « intentos» y terminar. 4) Si valor < Numero, escribir «Muy pequeño»; si valor > Numero, escribir «Muy grande». 5) Incrementar el contador intento en cada lectura. Usa nombres claros para las variables y comenta cada bloque del algoritmo.'
   },
   {
+    // Referencia pedagógica: NO se sortea en el parcial (no ejecutable en el editor).
     id: 102, tema: 4, type: 'dfd', variant: 'torres-hanoi',
     question: 'Juego de las Torres de Hanoi: desarrolla en el editor DFD una función recursiva MoverTorre(origen, destino, auxiliar, n) que permita al usuario elegir con cuántos discos desea ver la solución y muestre cada movimiento desde el poste origen hasta el poste destino, usando el poste auxiliar.',
     instructions: '1) Preguntar «¿Con cuantos discos desea usted ver la solución del problema de las torres de Hanoi?» y leer Cuántos. 2) Definir la función MoverTorre(O, D, A, n) con parámetros O = poste origen, D = poste destino, A = poste auxiliar y n = cantidad de discos. 3) Si n > 0: llamar MoverTorre(O, A, D, n-1), escribir «Mover disco de », O, « hasta », D y llamar MoverTorre(A, D, O, n-1). 4) Invocar MoverTorre(1, 3, 2, Cuántos) desde el programa principal. Usa nombres claros para las variables y comenta cada bloque del algoritmo.'
@@ -718,12 +719,15 @@ export const examConfig = {
   duration: 120 * 60,
   maxScore: 20,
   passingScore: 12,
-  totalQuestions: 20,
+  totalQuestions: 21,
   theoryCount: 19,
   theoryQuestions: 19,
   dfdCount: 1,
+  bonusDfdCount: 1,
   dfdVariants: ['numero-magico', 'torres-hanoi'],
   bankSize: 60,
+  // Puntajes: teóricas 10 en total (10/19 c/u), Número mágico 10, Hanoi opcional 15.
+  scoring: { theoryTotal: 10, theoryEach: 10 / 19, magicPoints: 10, hanoiPoints: 15, maxTotal: 35 },
   distribution: { mc: 6, multiple: 5, open: 4, association: 4 }
 };
 
@@ -743,13 +747,15 @@ function poolOf(type) {
 }
 
 /**
- * Reparto del ejercicio práctico (pregunta 20): 50/50 entre «Numero magico» y
- * «Torres de Hanoi». Se elige ALEATORIAMENTE en cada generación del examen,
- * de modo que el simulacro y la evaluación pueden traer juegos distintos.
+ * Ejercicio práctico (pregunta 20): siempre «Numero magico», porque es el único
+ * de los dos juegos que el editor DFD puede EJECUTAR paso a paso (`random()`,
+ * `while`, decisiones). Torres de Hanoi se conserva en el banco como referencia,
+ * pero el parser ignora la definición de funciones y el executor no corre
+ * llamadas/recursión, por lo que no se entrega en el parcial.
  * El parámetro `seed` se conserva por compatibilidad con la firma pública.
  */
 export function getDfdVariant(_seed = '') {
-  return Math.random() < 0.5 ? 'numero-magico' : 'torres-hanoi';
+  return 'numero-magico';
 }
 
 // Selecciona `count` preguntas de un tipo equilibrando los temas de forma rotativa:
@@ -789,14 +795,15 @@ function pickBalanced(type, count) {
   return picked;
 }
 
-export function selectRandomQuestions(count = 20) {
-  const variant = getDfdVariant();
-  const dfdQuestion = questionBank.find((q) => q.type === 'dfd' && q.variant === variant);
-  if (!dfdQuestion) throw new Error(`No hay pregunta práctica DFD para la variante ${variant}`);
+export function selectRandomQuestions(count = 21) {
+  const mandatoryDfd = questionBank.find((q) => q.type === 'dfd' && q.variant === 'numero-magico');
+  const bonusDfd = questionBank.find((q) => q.type === 'dfd' && q.variant === 'torres-hanoi');
+  if (!mandatoryDfd || !bonusDfd) throw new Error('Faltan los ejercicios DFD en el banco');
   if (count <= 0) return [];
 
-  const theoryCount = count - 1; // se reserva la última posición para el DFD
-  if (theoryCount === 0) return [dfdQuestion];
+  // 19 teóricas + pregunta 20 (Número mágico, obligatoria) + pregunta 21 (Hanoi, opcional)
+  const theoryCount = count - 2;
+  if (theoryCount <= 0) return [mandatoryDfd, bonusDfd];
 
   const base = examConfig.distribution;
   const baseTotal = THEORY_TYPES.reduce((sum, t) => sum + base[t], 0);
@@ -835,10 +842,10 @@ export function selectRandomQuestions(count = 20) {
     }
   }
 
-  // Orden fijo del examen: mc → multiple → open → association → dfd (pregunta 20).
+  // Orden fijo: mc → multiple → open → association → DFD obligatorio (P20) → DFD opcional (P21).
   const selected = [];
   for (const t of THEORY_TYPES) selected.push(...pickBalanced(t, plan[t]));
-  selected.push(dfdQuestion);
+  selected.push(mandatoryDfd, bonusDfd);
   return selected;
 }
 

@@ -619,14 +619,13 @@ Cinar/
 
 ### Ventanas (hora Colombia, UTC-5)
 - **Algoritmos**: simulacro 01/12 08:00 → 02/12 18:30; evaluación **02/12 18:30-20:30** (120 min).
-- **DW2**: simulacro 02/12 08:00 → 18:30; evaluación **03/12 18:30-20:30** (120 min).
+- **DW2**: simulacro 02/12 08:00 → 18:30; evaluación **03/12 18:30-20:30** (90 min).
 - Esquema de **2 intentos** por curso: 1 simulacro + 1 evaluación. `period: '2026-4'`.
 - **Habilitación anticipada**: Jairo Granja (`algo5@cinar.edu.co`) y David Felipe Narváez (`algo10@cinar.edu.co`) tienen simulacro de Algoritmos **desde el 29/11/2026**; solo ellos, la evaluación queda en la ventana general.
 
 ### Formato de examen
-- **Algoritmos**: 20 preguntas = 19 teóricas (6 selección única + 5 selección múltiple + 4 respuesta abierta + 4 asociación 5×5) + **pregunta 20: ejercicio práctico DFD** (`.dfd`). Banco de **102 preguntas** (temas 3-6: ciclos, funciones, arreglos, matrices) en `src/lib/data/parcial2_algo.js`.
-  - La pregunta 20 se reparte entre **dos juegos** tomados de `src/Docs/trimb26/Algoritmos/Ejercicios/Programacion de Juegos/`: **Número mágico** (id 101, adivinar un aleatorio 1-100 con pistas «Muy grande/Muy pequeño») y **Torres de Hanoi** (id 102, función recursiva `MoverTorre`). `getDfdVariant()` sortea **50/50 en cada generación del examen** (aleatorio por intento, sin depender del estudiante), de modo que simulacro y evaluación pueden traer juegos distintos. La página pasa `email || username || id` como seed por compatibilidad, pero el sorteo no lo usa.
-- **DW2**: **30 preguntas teóricas** (10 única + 8 múltiple + 6 abierta + 6 asociación), sin ejercicio práctico. Banco ampliado a **85 preguntas** en `src/lib/data/parcial2_dw2.js`.
+- **Algoritmos (estado final)**: 21 preguntas = 19 teóricas (6 única + 5 múltiple + 4 abierta + 4 asociación 5×5) + **P20 Número mágico** (obligatoria) + **P21 Torres de Hanoi** (opcional, 15 pts extra). Banco de **60 teóricas** (temas 3-6) + 2 DFD en `src/lib/data/parcial2_algo.js`. Los enunciados de los juegos vienen de `src/Docs/trimb26/Algoritmos/Ejercicios/Programacion de Juegos/`.
+- **DW2 (estado final)**: **30 preguntas teóricas** (10 única + 8 múltiple + 6 abierta + 6 asociación), sin práctica. Banco de **80 preguntas Svelte, clases 1-10** en `src/lib/data/parcial2_dw2.js`.
 - Corrección automática para única/múltiple/asociación; revisión docente para abiertas y DFD.
 
 ### Cambios por capa
@@ -645,3 +644,22 @@ Cinar/
 - Nota técnica: el editor DFD puede **crear/serializar** los dos juegos (tiene nodos `call`/`return`), y el evaluador incluye `random()` → el Número mágico sí se ejecuta; **Torres de Hanoi no se ejecuta** porque `executor.js` no implementa `call`/recursión (solo se representa y se exporta en pseudocódigo).
 - **Ejercicio 21 opcional (Torres de Hanoi)**: se entrega como pregunta 21 del parcial de Algoritmos, **opcional** (se puede dejar sin responder). Pesa **15 puntos adicionales**: se suma a la nota base; si el estudiante obtiene menos que su pregunta de menor puntaje, la reemplaza. **Número mágico (P20) pasa a valer 10 puntos** y las **19 teóricas valen 10 en total (10/19 cada una)** → base 20, máximo **35**. Los **44 min** se comparten entre P20 y P21 (19×4 min = 76 min + 44 = 120 min). Todo esto se explica en las anotaciones previas al inicio del parcial.
 - **Verificador de Hanoi aparte**: botón 🧮 en la barra del lienzo del editor DFD. Comprueba la estructura del `.dfd` (llamadas `MoverTorre`, `n-1`, condición de parada, salida de movimientos) y simula la pila recursiva mostrando los movimientos y la cuenta 2ⁿ−1. No modifica el ejecutor general ni el ejercicio 20.
+
+## Corrección del login — cursos visibles sin recargar (29/11/2026)
+
+**Síntoma**: al iniciar sesión, el dashboard no mostraba el curso inscrito hasta pulsar F5.
+
+**Causa**: `startPreloader()` corre una sola vez al montar `+layout.svelte`, cuando todavía no existe token de acceso, por lo que `preloadAll()` termina sin consultar inscripciones. `login/+page.svelte` hacía `authLogin(...)` y `goto('/')` sin volver a disparar la precarga; además `+page.svelte` tenía un `return` anticipado que impedía `loadHome()` si ya había notas en SSR.
+
+**Cambios**:
+- `src/lib/loaders/preloader.ts`: `preloadAll(skipWake = false)` y nueva `preloadAfterLogin()` que reinicia `lastFetchTime` y fuerza la carga de perfil/notas/inscripciones sin esperar otro health-check (la página de login ya despertó el backend).
+- `src/routes/login/+page.svelte`: tras `authLogin`, guarda el perfil en `preloadedProfile`, ejecuta `await preloadAfterLogin()` y recién entonces `goto('/')`.
+- `src/lib/stores/auth.js`: `clearLocalSession()` (logout y expiración de sesión) limpia también `preloadedProfile`, `preloadedGrades`, `preloadedMyGrades` y `preloadedMyEnrollments` para evitar que otro usuario vea cursos/notas del anterior.
+- `src/routes/+page.svelte`: `onMount` ya no sale anticipadamente; siempre llama a `loadHome()` para garantizar las inscripciones aunque existan notas del servidor.
+
+**Verificación**: `vite build` exitoso; suite completa sin nuevas fallas (persisten únicamente las preexistentes de entorno: `api.grades` contra backend vivo, `api.test.js` con `API_URL` local, `exam.test.js`, `parcial1_algo.test.js` y `examLock.test.js` con fechas anteriores).
+
+## Sesión de trabajo
+
+ID de sesión: `ses_dd787afb4ffejJQvgGBCmmT7gQ`.
+Retomar desde `C:\Users\USUARIO\Desktop\exams\testcinar26` con: `opencode -s ses_dd787afb4ffejJQvgGBCmmT7gQ` (o `opencode --session <id>`). Equivalente en la TUI: `Ctrl+X`, `L` → `/sessions` y elegir la sesión.

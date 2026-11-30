@@ -15,8 +15,8 @@ describe('layout desktop del editor DFD', () => {
   });
 
   it('aumenta ~30% la altura del lienzo solo en desktop', () => {
-    expect(src).toMatch(/\.layout\s*\{\s*min-height:\s*60vh/);
     expect(src).toMatch(/\.layout\s*\{\s*min-height:\s*72vh/);
+    expect(src).toMatch(/\.layout\s*\{\s*min-height:\s*82vh/);
   });
 
   it('conserva los anchos base de los paneles', () => {

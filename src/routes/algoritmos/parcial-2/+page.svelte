@@ -835,6 +835,10 @@
                 : questions[currentIndex]?.type === 'dfd' ? 'Ejercicio DFD' : 'Respuesta abierta'}
             </span>
             <span class="question-tema">Tema {questions[currentIndex]?.tema}</span>
+            <span class="question-counter">{currentIndex + 1} / {totalQuestions}</span>
+            {#if questions[currentIndex]?.variant === 'torres-hanoi'}
+              <span class="optional-badge">⭐ OPCIONAL — 15 pts adicionales (puedes dejarla sin responder)</span>
+            {/if}
           </div>
 
           <p class="question-text">{questions[currentIndex]?.question}</p>

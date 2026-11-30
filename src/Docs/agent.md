@@ -666,3 +666,16 @@ Cinar/
 
 ID de sesión: `ses_dd787afb4ffejJQvgGBCmmT7gQ`.
 Retomar desde `C:\Users\USUARIO\Desktop\exams\testcinar26` con: `opencode -s ses_dd787afb4ffejJQvgGBCmmT7gQ` (o `opencode --session <id>`). Equivalente en la TUI: `Ctrl+X`, `L` → `/sessions` y elegir la sesión.
+
+## Calificación pendiente de prácticas y auditoría (30/11/2026)
+
+- **Andrés Ojeda — Parcial 1 Algoritmos** (grade `6b03c7c85f2a51beac40c8bd`): se calificaron sus 5 entregas DFD con el mismo criterio de correcciones anteriores (1 punto por ejercicio solo si supera los casos de prueba):
+  - P119 Fibonacci `0` (usa `Si` en vez de ciclo, asignaciones `=0`/`=1` inválidas, sin salida de la serie).
+  - P109 Mayor de dos `0` (rama Sí vacía, condición `Num1>num2?` inválida, salidas como `Leer`).
+  - P101 Suma/resta/multiplicación/división `0` (cálculos correctos, pero resultados puestos como nodos `Leer`, sin `Escribir`).
+  - P113 Par/impar `0` (condición planteada, pero respuestas como `Leer` y `mod` no evaluado por el ejecutor).
+  - P102 Área/perímetro `0` (cálculo correcto con π=3.1416, pero sin salidas).
+  - **DFD 0/5 · Definitiva 15/20**. Se actualizaron `examData` (`dfdReview`, `dfdScore`, `definitiveScore`, `reviewedAt`) y `comments`: `… | DFD: 0/5 | Definitiva: 15/20`.
+- **Otras prácticas aún sin `dfdReview`**: Oscar Alexander Rodríguez Insuasti, intento 1 (`6ad802ff7cb980f61a222edb`, 14/20) y Jairo Granja Bravo, intento 1 (`6ad830defe8e65cbbf03a230`, 10/20). Quedan pendientes de corrección docente.
+- **Preguntas abiertas**: no hay pendientes en estudiantes reales. En DW2 P1 todas las abiertas están revisadas; solo quedan 25 abiertas sin calificar en registros de **administrador/demo** (`6ab46a47…`: 5; `6ad92c8b…`: 10; `6ad7a048…` demo2: 10). El Parcial 1 de Algoritmos no tiene preguntas abiertas (todas son MC + archivo).
+- **Harold Quiroz**: **no** tiene nota de `Desarrollo Web 2 - Parcial 1`. Sus notas son todas de Desarrollo Web 1 (P1×3, P2×2, Taller×3) y está inscrito en `desarrollo-web-1` y `desarrollo-web-2`; no hay evidencia de que haya presentado el P1 de DW2.

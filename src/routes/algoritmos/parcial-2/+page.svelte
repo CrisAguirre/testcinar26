@@ -18,7 +18,7 @@
   const DETAIL_KEY = cfg.detailKey;
 
   // Ventana propia: simulacro 01/12 08:00 → 02/12 18:30, evaluación 02/12 18:30-20:30.
-  // Jairo Granja y David Narváez tienen simulacro anticipado desde el 29/11/2026.
+  // Dos estudiantes tienen ventana anticipada configurada por correo (ver guards/examLock.js).
   let examLocked = $derived(isP2LockedFor('algo', $currentUser));
   $effect(() => {
     if (!$currentUser) { goto('/login'); return; }
@@ -145,7 +145,7 @@
     if (window.kind === 'preparacion') {
       return {
         total: 1, used: Math.min(used, 1), remaining: Math.max(0, 1 - used),
-        windowLabel: hasParcial2Override ? 'Simulacro (habilitación anticipada)' : 'Simulacro (01/12 08:00 → 02/12 18:30)',
+        windowLabel: hasParcial2Override ? 'Simulacro (tu ventana habilitada)' : 'Simulacro (01/12 08:00 → 02/12 18:30)',
         enabled: used < 1
       };
     }
@@ -621,9 +621,10 @@
           {#if !isUnlimited}
           <div class="window-info">
             {#if hasParcial2Override}
-              <strong>📅 Habilitación especial:</strong> Jairo Granja y David Narváez tienen acceso al <strong>simulacro desde el 29/11/2026</strong>.<br>
+              <strong>📅 Simulacro:</strong> disponible en tu ventana habilitada hasta el 02/12 a las 6:30 p. m.<br>
+            {:else}
+              <strong>📅 Simulacro:</strong> 01/12 desde las 8:00 a. m. hasta el 02/12 a las 6:30 p. m.<br>
             {/if}
-            <strong>📅 Simulacro:</strong> 01/12 desde las 8:00 a. m. hasta el 02/12 a las 6:30 p. m.<br>
             <strong>📅 Evaluación:</strong> 02/12 de 6:30 a 8:30 p. m. (hora Colombia)
           </div>
           {/if}

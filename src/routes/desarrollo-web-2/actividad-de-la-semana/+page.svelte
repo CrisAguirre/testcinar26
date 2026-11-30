@@ -8,18 +8,18 @@
 
   let activeClass = $state(1);
   let expandedExample = $state<string | null>(null);
-  let selectedPeriod = $state<'all' | 'p1' | 'p2'>('all');
+  let selectedPeriod = $state<'all' | 'first' | 'second'>('all');
 
   function toggleExample(id: string) {
     expandedExample = expandedExample === id ? null : id;
   }
 
-  function setPeriodFilter(period: 'all' | 'p1' | 'p2') {
+  function setPeriodFilter(period: 'all' | 'first' | 'second') {
     selectedPeriod = period;
     expandedExample = null;
-    if (period === 'p1' && activeClass > 5) {
+    if (period === 'first' && activeClass > 5) {
       activeClass = 1;
-    } else if (period === 'p2' && activeClass <= 5) {
+    } else if (period === 'second' && activeClass <= 5) {
       activeClass = 6;
     }
   }
@@ -28,7 +28,7 @@
     {
       id: 1,
       number: 'Clase 1',
-      period: '1er Parcial',
+      period: 'Parcial 2',
       title: 'Introducción a conceptos avanzados',
       hours: '2 horas',
       objective: 'Comprender el manejo avanzado de rutas en Svelte.js para construir aplicaciones dinámicas.',
@@ -116,7 +116,7 @@ function handleLogout() {
     {
       id: 2,
       number: 'Clase 2',
-      period: '1er Parcial',
+      period: 'Parcial 2',
       title: 'Profundización en componentes',
       hours: '2 horas',
       objective: 'Explorar características avanzadas de componentes en Svelte.js y su estructura modular.',
@@ -211,7 +211,7 @@ src/routes/Header.svelte → Barra de navegación global`,
     {
       id: 3,
       number: 'Clase 3',
-      period: '1er Parcial',
+      period: 'Parcial 2',
       title: 'Propiedades en componentes',
       hours: '2 horas',
       objective: 'Aplicar el uso de props para el paso de datos entre componentes en Svelte.js.',
@@ -322,7 +322,7 @@ let {
     {
       id: 4,
       number: 'Clase 4',
-      period: '1er Parcial',
+      period: 'Parcial 2',
       title: 'Integración de diseño con CSS puro y variables',
       hours: '2 horas',
       objective: 'Adaptar interfaces usando CSS puro (Vanilla CSS) y variables globales en un entorno Svelte.',
@@ -391,7 +391,7 @@ body {
     {
       id: 5,
       number: 'Clase 5',
-      period: '1er Parcial',
+      period: 'Parcial 2',
       title: 'Buenas prácticas en organización',
       hours: '2 horas',
       objective: 'Identificar e implementar patrones de arquitectura limpia y estructura de directorios en SvelteKit.',
@@ -450,7 +450,7 @@ export const categories = [
     {
       id: 6,
       number: 'Clase 6',
-      period: '2do Parcial',
+      period: 'Parcial 2',
       title: 'Persistencia de datos',
       hours: '2 horas',
       objective: 'Implementar la persistencia de datos (como borradores, respuestas y credenciales) utilizando memoria reactiva, almacenamiento local (localStorage) y resiliencia offline en Svelte.',
@@ -531,7 +531,7 @@ export function enqueueOfflineSubmission(submission) {
     {
       id: 7,
       number: 'Clase 7',
-      period: '2do Parcial',
+      period: 'Parcial 2',
       title: 'Interactividad avanzada',
       hours: '2 horas',
       objective: 'Diseñar componentes de inputs personalizados reutilizables y gestionar su comportamiento con vinculación bidireccional (two-way binding) y validación en Svelte.',
@@ -631,7 +631,7 @@ export function enqueueOfflineSubmission(submission) {
     {
       id: 8,
       number: 'Clase 8',
-      period: '2do Parcial',
+      period: 'Parcial 2',
       title: 'Comunicación entre componentes',
       hours: '2 horas',
       objective: 'Implementar comunicación desacoplada y emisión de eventos entre componentes hijos y padres utilizando createEventDispatcher, eventos personalizados y callback props en Svelte.',
@@ -715,7 +715,7 @@ export function enqueueOfflineSubmission(submission) {
     {
       id: 9,
       number: 'Clase 9',
-      period: '2do Parcial',
+      period: 'Parcial 2',
       title: 'Reutilización avanzada',
       hours: '2 horas',
       objective: 'Construir componentes dinámicos y altamente flexibles utilizando slots tradicionales, slots nombrados y la sintaxis moderna de Snippets (children) en Svelte.',
@@ -803,7 +803,7 @@ export function enqueueOfflineSubmission(submission) {
     {
       id: 10,
       number: 'Clase 10',
-      period: '2do Parcial',
+      period: 'Parcial 2',
       title: 'Optimización de la aplicación',
       hours: '2 horas',
       objective: 'Dominar el ciclo de vida de los componentes con onMount, $effect y funciones de limpieza para optimizar el rendimiento, sincronizar APIs y prevenir fugas de memoria.',
@@ -885,7 +885,7 @@ export function enqueueOfflineSubmission(submission) {
   const filteredClasses = $derived(
     selectedPeriod === 'all'
       ? classes
-      : selectedPeriod === 'p1'
+      : selectedPeriod === 'first'
         ? classes.filter(c => c.id <= 5)
         : classes.filter(c => c.id > 5)
   );

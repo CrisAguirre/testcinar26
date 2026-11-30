@@ -135,7 +135,7 @@ export function getP2Window(course, user = null, now = new Date()) {
   const ms = now.getTime();
 
   if (ms >= prepOpen.getTime() && ms < prepClose.getTime()) {
-    return { kind: 'preparacion', label: override && isAlgo ? 'Simulacro (habilitación anticipada)' : 'Simulacro' };
+    return { kind: 'preparacion', label: 'Simulacro' };
   }
   if (ms >= evalStart.getTime() && ms <= evalEnd.getTime()) {
     return { kind: 'evaluacion', label: 'Evaluación (18:30 - 20:30)' };

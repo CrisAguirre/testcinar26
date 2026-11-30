@@ -622,6 +622,8 @@ Cinar/
 - **DW2**: simulacro 02/12 08:00 → 18:30; evaluación **03/12 18:30-20:30** (90 min).
 - Esquema de **2 intentos** por curso: 1 simulacro + 1 evaluación. `period: '2026-4'`.
 - **Habilitación anticipada**: Jairo Granja (`algo5@cinar.edu.co`) y David Felipe Narváez (`algo10@cinar.edu.co`) tienen simulacro de Algoritmos **desde el 29/11/2026**; solo ellos, la evaluación queda en la ventana general.
+- **Ventana especial David Santiago Erazo** (`algo11@cinar.edu.co`): **simulacro y evaluación habilitados a la vez** desde el **30/11/2026** hasta el **01/12/2026 a las 23:59:59** (hora Colombia). Se implementó con `algoP2BothOpen/algoP2BothClose` y un `kind: 'habilitado'` en `getP2Window` (backend y `examLock.js`), que permite los 2 intentos; la página muestra ambas tarjetas disponibles y el gate `isSubmissionAllowed` acepta 2 envíos. **Requiere desplegar backend y frontend** para activarse en producción.
+- **Ventana especial DEMO 2** (`demo2@cinar.edu.co`) para pruebas manuales de **DW2 P2**: simulacro y evaluación habilitados a la vez del **30/11/2026** al **01/12/2026 23:59:59**. Mismo mecanismo `dw2P2BothOpen/dw2P2BothClose` → `kind: 'habilitado'`; la página de DW2 P2 habilita ambas tarjetas y el gate acepta 2 envíos. También requiere despliegue.
 
 ### Formato de examen
 - **Algoritmos (estado final)**: 21 preguntas = 19 teóricas (6 única + 5 múltiple + 4 abierta + 4 asociación 5×5) + **P20 Número mágico** (obligatoria) + **P21 Torres de Hanoi** (opcional, 15 pts extra). Banco de **60 teóricas** (temas 3-6) + 2 DFD en `src/lib/data/parcial2_algo.js`. Los enunciados de los juegos vienen de `src/Docs/trimb26/Algoritmos/Ejercicios/Programacion de Juegos/`.

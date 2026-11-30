@@ -38,7 +38,17 @@ export const STUDENT_EXAM_OVERRIDES = {
   },
   // Simulacro anticipado del Parcial 2 de Algoritmos (desde 29/11/2026).
   'algo5@cinar.edu.co': { algoP2PrepOpen: new Date('2026-11-29T00:00:00-05:00') },
-  'algo10@cinar.edu.co': { algoP2PrepOpen: new Date('2026-11-29T00:00:00-05:00') }
+  'algo10@cinar.edu.co': { algoP2PrepOpen: new Date('2026-11-29T00:00:00-05:00') },
+  // David Santiago Erazo: simulacro y evaluación habilitados hasta el 01/12/2026 a medianoche.
+  'algo11@cinar.edu.co': {
+    algoP2BothOpen: new Date('2026-11-30T00:00:00-05:00'),
+    algoP2BothClose: new Date('2026-12-01T23:59:59-05:00')
+  },
+  // DEMO 2: simulacro y evaluación de DW2 P2 hasta el 01/12/2026 a medianoche.
+  'demo2@cinar.edu.co': {
+    dw2P2BothOpen: new Date('2026-11-30T00:00:00-05:00'),
+    dw2P2BothClose: new Date('2026-12-01T23:59:59-05:00')
+  }
 };
 
 /**
@@ -126,13 +136,27 @@ export const DW2P2_EVAL_END = new Date('2026-12-03T20:30:00-05:00');
 export function getP2Window(course, user = null, now = new Date()) {
   const override = getStudentOverride(user);
   const isAlgo = course === 'algo';
+  const ms = now.getTime();
+
+  // Ventana especial que habilita simulacro y evaluación al mismo tiempo.
+  const bothOpen = isAlgo ? override?.algoP2BothOpen : override?.dw2P2BothOpen;
+  const bothClose = isAlgo ? override?.algoP2BothClose : override?.dw2P2BothClose;
+  if (bothOpen && bothClose) {
+    if (ms < bothOpen.getTime()) {
+      return { kind: 'closed', label: 'Fuera de la ventana de examen' };
+    }
+    if (ms <= bothClose.getTime()) {
+      return { kind: 'habilitado', label: 'Simulacro y evaluación habilitados' };
+    }
+    return { kind: 'closed', label: 'Fuera de la ventana de examen' };
+  }
+
   const prepOpen = isAlgo
     ? (override?.algoP2PrepOpen ?? ALGO_P2_PREP_OPEN)
     : (override?.dw2P2PrepOpen ?? DW2P2_PREP_OPEN);
   const prepClose = isAlgo ? ALGO_P2_PREP_CLOSE : DW2P2_PREP_CLOSE;
   const evalStart = isAlgo ? ALGO_P2_EVAL_START : DW2P2_EVAL_START;
   const evalEnd = isAlgo ? ALGO_P2_EVAL_END : DW2P2_EVAL_END;
-  const ms = now.getTime();
 
   if (ms >= prepOpen.getTime() && ms < prepClose.getTime()) {
     return { kind: 'preparacion', label: 'Simulacro' };

@@ -142,6 +142,12 @@
       ? { kind: srvWindowKind }
       : getP2Window('algo', $currentUser, getNow());
 
+    if (window.kind === 'habilitado') {
+      return {
+        total: 2, used, remaining: Math.max(0, 2 - used),
+        windowLabel: 'Simulacro y evaluación habilitados', enabled: used < 2
+      };
+    }
     if (window.kind === 'preparacion') {
       return {
         total: 1, used: Math.min(used, 1), remaining: Math.max(0, 1 - used),
@@ -595,14 +601,14 @@
                   <span class="ready-badge">Disponible</span>
                 {:else if getAttemptCount() >= 1}
                   <span class="used-badge">✓ Utilizado</span>
-                {:else if slots.enabled && slots.windowLabel.includes('Simulacro')}
+                {:else if slots.enabled && (slots.windowLabel.includes('Simulacro') || slots.windowLabel.includes('habilitados'))}
                   <span class="ready-badge">Disponible</span>
                 {:else}
                   <span class="blocked-badge">—</span>
                 {/if}
               </div>
             </div>
-            <div class="attempt-card {isUnlimited || (slots.enabled && slots.windowLabel.includes('Evaluación')) ? 'available' : (getAttemptCount() >= 2 ? 'used' : 'blocked')}">
+            <div class="attempt-card {isUnlimited || (slots.enabled && (slots.windowLabel.includes('Evaluación') || slots.windowLabel.includes('habilitados'))) ? 'available' : (getAttemptCount() >= 2 ? 'used' : 'blocked')}">
               <div class="attempt-number">{getAttemptLabelP2(2)}</div>
               <div class="attempt-type-badge eval">Evaluación</div>
               <div class="attempt-status">
@@ -610,7 +616,7 @@
                   <span class="ready-badge">Disponible</span>
                 {:else if getAttemptCount() >= 2}
                   <span class="used-badge">✓ Utilizado</span>
-                {:else if slots.enabled && slots.windowLabel.includes('Evaluación')}
+                {:else if slots.enabled && (slots.windowLabel.includes('Evaluación') || slots.windowLabel.includes('habilitados'))}
                   <span class="ready-badge">Disponible</span>
                 {:else}
                   <span class="blocked-badge">Bloqueado</span>
@@ -620,7 +626,9 @@
           </div>
           {#if !isUnlimited}
           <div class="window-info">
-            {#if hasParcial2Override}
+            {#if slots.windowLabel.includes('habilitados')}
+              <strong>📅 Ventana habilitada:</strong> simulacro y evaluación disponibles hasta el cierre de tu ventana.<br>
+            {:else if hasParcial2Override}
               <strong>📅 Simulacro:</strong> disponible en tu ventana habilitada hasta el 02/12 a las 6:30 p. m.<br>
             {:else}
               <strong>📅 Simulacro:</strong> 01/12 desde las 8:00 a. m. hasta el 02/12 a las 6:30 p. m.<br>

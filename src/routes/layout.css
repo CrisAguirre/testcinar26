@@ -153,6 +153,69 @@ button:focus:not(:focus-visible) {
 		linear-gradient(180deg, #0f172a 0%, #1e293b 15%, #0f172a 50%);
 }
 
+/* Modo oscuro: superficies que seguían blancas con texto claro (ilegible).
+   Se usan las variables del tema para que el contraste sea correcto. */
+[data-theme="dark"] .welcome-card,
+[data-theme="dark"] .finish-card,
+[data-theme="dark"] .question-card,
+[data-theme="dark"] .exam-header,
+[data-theme="dark"] .exam-topics,
+[data-theme="dark"] .record-card,
+[data-theme="dark"] .card-outline,
+[data-theme="dark"] .list-item,
+[data-theme="dark"] .nav-btn,
+[data-theme="dark"] .icon-btn,
+[data-theme="dark"] .back-btn,
+[data-theme="dark"] .statement-link,
+[data-theme="dark"] .association-select,
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .subject-card,
+[data-theme="dark"] .download-card,
+[data-theme="dark"] .canvas-toolbar,
+[data-theme="dark"] .sidebar,
+[data-theme="dark"] .props-panel,
+[data-theme="dark"] .bottom-panel,
+[data-theme="dark"] .code-panel,
+[data-theme="dark"] .panel,
+[data-theme="dark"] .info-banner,
+[data-theme="dark"] .attempts-section,
+[data-theme="dark"] .previous-attempts,
+[data-theme="dark"] .recommendations,
+[data-theme="dark"] .sync-notice,
+[data-theme="dark"] .dfd-upload,
+[data-theme="dark"] .lesson-card,
+[data-theme="dark"] .topic-card {
+	background-color: var(--color-surface);
+	color: var(--color-text-primary);
+	border-color: var(--color-border);
+}
+
+[data-theme="dark"] .option-label:not(.selected) {
+	background-color: var(--color-surface-alt);
+	color: var(--color-text-primary);
+	border-color: var(--color-border);
+}
+
+[data-theme="dark"] .option-label.selected {
+	background-color: #1e40af;
+	color: #ffffff;
+	border-color: #3b82f6;
+}
+
+[data-theme="dark"] pre {
+	background-color: var(--color-surface-alt);
+	box-shadow: none;
+	color: var(--color-text-primary);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+	background-color: var(--color-surface-alt);
+	color: var(--color-text-primary);
+	border-color: var(--color-border);
+}
+
 .visually-hidden {
 	border: 0;
 	clip: rect(0 0 0 0);

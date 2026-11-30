@@ -355,7 +355,7 @@ let {
 body {
   background-color: var(--color-bg-1);
   color: var(--color-text-primary);
-  font-family: 'Inter', sans-serif;
+  font-family: system-ui, sans-serif;
 }`,
           file: 'CSS Base (Variables)'
         },
@@ -905,7 +905,7 @@ export function enqueueOfflineSubmission(submission) {
   <div class="hero">
     <span class="hero-icon">🔬</span>
     <h1>Actividad de la semana</h1>
-    <p class="hero-desc">10 temáticas evidenciadas en este proyecto · Parcial 1 y Parcial 2</p>
+    <p class="hero-desc">10 temáticas del Parcial 2 · Desarrollo Web 2</p>
   </div>
 
   <div class="info-banner">
@@ -913,7 +913,8 @@ export function enqueueOfflineSubmission(submission) {
     <div>
       <strong>Aprende desde el código real.</strong> Estas 10 temáticas no son teoría abstracta: están
       implementadas en esta misma plataforma que estás usando. Cada ejemplo apunta a archivos reales
-      del proyecto. Las clases 1-5 corresponden al primer parcial y las clases 6-10 al segundo parcial.
+      del proyecto. <strong>Las 10 clases (1-10) son temática del Parcial 2</strong>: el examen toma
+      preguntas de todas ellas, no solo de las clases 6-10.
     </div>
   </div>
 
@@ -928,17 +929,17 @@ export function enqueueOfflineSubmission(submission) {
     </button>
     <button
       class="period-btn"
-      class:active={selectedPeriod === 'p1'}
-      onclick={() => setPeriodFilter('p1')}
+      class:active={selectedPeriod === 'first'}
+      onclick={() => setPeriodFilter('first')}
     >
-      📝 1er Parcial (1-5)
+      📝 Clases 1-5
     </button>
     <button
       class="period-btn"
-      class:active={selectedPeriod === 'p2'}
-      onclick={() => setPeriodFilter('p2')}
+      class:active={selectedPeriod === 'second'}
+      onclick={() => setPeriodFilter('second')}
     >
-      📝 2do Parcial (6-10)
+      📝 Clases 6-10
     </button>
   </div>
 

@@ -329,6 +329,47 @@ export function buildRenderData(ast) {
     links.push(makeLink(result.lastId, 'end', shapes));
   }
 
-  const canvasH = endY + NODE_H + 40;
-  return { shapes, links, dropZones, width: canvasW, height: canvasH };
+  // Los diagramas con ramas laterales (Nivel 6/7) pueden exceder el ancho
+  // estimado por measureNodes(). Recalculamos los límites REALES de figuras
+  // y enlaces, centramos el contenido y añadimos padding al viewBox para que
+  // nada quede recortado.
+  const PAD = 40;
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+
+  for (const s of shapes) {
+    minX = Math.min(minX, s.x - s.width / 2);
+    maxX = Math.max(maxX, s.x + s.width / 2);
+    minY = Math.min(minY, s.y);
+    maxY = Math.max(maxY, s.y + s.height);
+  }
+  for (const l of links) {
+    for (const x of [l.sourceX, l.targetX]) {
+      if (Number.isFinite(x)) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); }
+    }
+    for (const y of [l.sourceY, l.targetY]) {
+      if (Number.isFinite(y)) { minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
+    }
+  }
+
+  if (!Number.isFinite(minX)) { minX = 0; maxX = canvasW; }
+  if (!Number.isFinite(minY)) { minY = 0; maxY = endY + NODE_H; }
+
+  const dx = PAD - minX;
+  const dy = PAD - minY;
+  if (dx !== 0 || dy !== 0) {
+    for (const s of shapes) { s.x += dx; s.y += dy; }
+    for (const l of links) {
+      l.sourceX += dx; l.sourceY += dy;
+      l.targetX += dx; l.targetY += dy;
+    }
+    for (const z of dropZones) { z.cx += dx; z.cy += dy; }
+  }
+
+  const width = Math.max(600, maxX - minX + PAD * 2);
+  const height = maxY - minY + PAD * 2;
+
+  return { shapes, links, dropZones, width, height };
 }

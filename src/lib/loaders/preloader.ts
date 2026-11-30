@@ -52,12 +52,12 @@ export async function wakeBackend(maxAttempts = 3): Promise<void> {
   if (resolveWake) resolveWake();
 }
 
-export async function preloadAll(): Promise<void> {
+export async function preloadAll(skipWake = false): Promise<void> {
   if (preloadInProgress) return;
   preloadInProgress = true;
   preloadingStatus.set('loading');
 
-  await wakeBackend();
+  if (!skipWake) await wakeBackend();
 
   const token = getToken();
   if (!token) {
@@ -98,6 +98,17 @@ async function tryPreloadAllGrades(): Promise<any[] | null> {
     }
   } catch {}
   return null;
+}
+
+/**
+ * Tras un login, el preloader de +layout ya corrió SIN token y no cargó nada.
+ * Se fuerza una recarga inmediata (sin esperar wake: la página de login ya
+ * verificó el servidor) para que el dashboard tenga las inscripciones listas
+ * antes de navegar, sin obligar al usuario a recargar la página.
+ */
+export async function preloadAfterLogin(): Promise<void> {
+  lastFetchTime = 0;
+  await preloadAll(true);
 }
 
 export async function ensureDataFresh(): Promise<void> {

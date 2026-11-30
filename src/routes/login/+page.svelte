@@ -3,8 +3,8 @@
   import { authApi } from '$lib/api';
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
-  import { wakeBackend } from '$lib/loaders/preloader';
-  import { wakeUpStatus } from '$lib/stores/preloaded';
+  import { wakeBackend, preloadAfterLogin } from '$lib/loaders/preloader';
+  import { wakeUpStatus, preloadedProfile } from '$lib/stores/preloaded';
   import Logo from '../../logo.png';
 
   let username = $state('admin');
@@ -29,6 +29,10 @@
     try {
       const data = await authApi.login(username, password);
       authLogin(data.user, data.token);
+      preloadedProfile.set(data.user);
+      // Cargar inscripciones/notas antes de entrar para que los cursos
+      // aparezcan en el dashboard sin necesidad de recargar (F5).
+      await preloadAfterLogin();
       goto('/');
     } catch (err) {
       error = err instanceof Error ? err.message : 'Error al iniciar sesión';

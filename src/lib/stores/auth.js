@@ -1,5 +1,6 @@
 import { writable, derived } from 'svelte/store';
 import { setAccessToken, clearAccessToken, onSessionExpired, authApi } from '$lib/api';
+import { preloadedProfile, preloadedGrades, preloadedMyGrades, preloadedMyEnrollments } from './preloaded';
 
 function readStoredUser() {
   try {
@@ -56,6 +57,11 @@ function clearLocalSession() {
   }
   token.set(null);
   currentUser.set(null);
+  // Evitar que el usuario siguiente vea los cursos/notas del anterior.
+  preloadedProfile.set(null);
+  preloadedGrades.set(null);
+  preloadedMyGrades.set(null);
+  preloadedMyEnrollments.set(null);
 }
 
 export async function logout() {

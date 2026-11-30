@@ -180,21 +180,10 @@
   h1 {
     font-size: 1.5rem;
     margin: 0 0 0.35rem;
-    color: var(--color-text-primary);
-    background: linear-gradient(135deg, var(--color-surface), #93c5fd, #c4b5fd, var(--color-surface));
-    background-size: 300% 300%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    color: transparent;
-    animation: bannerTitleGrad 5s ease infinite, bannerTitleSlide 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    color: #ffffff;
+    animation: bannerTitleSlide 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     letter-spacing: -0.02em;
     filter: drop-shadow(0 0 12px rgba(147, 197, 253, 0.3));
-  }
-
-  @keyframes bannerTitleGrad {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
   }
 
   @keyframes bannerTitleSlide {
@@ -204,7 +193,7 @@
 
   .banner-desc {
     font-size: 0.85rem;
-    color: var(--color-surface);
+    color: #ffffff;
     margin: 0;
     animation: descFadeIn 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
@@ -252,7 +241,7 @@
     position: absolute;
     font-family: 'Fira Mono', 'Courier New', monospace;
     font-weight: 700;
-    color: var(--color-surface);
+    color: #ffffff;
     pointer-events: none;
     user-select: none;
     font-size: 1rem;

@@ -211,13 +211,13 @@
     -webkit-backdrop-filter: blur(4px);
     border-radius: 8px;
     font-size: 0.78rem;
-    color: #dbeafe;
+    color: var(--color-text-primary);
     animation: fadeIn 0.3s ease-out;
   }
 
   .wake-ready {
     background: rgba(22, 163, 74, 0.15);
-    color: #bbf7d0;
+    color: var(--color-text-primary);
   }
 
   .wake-spinner {

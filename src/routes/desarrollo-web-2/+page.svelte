@@ -215,7 +215,7 @@
 
   .banner-desc {
     font-size: 0.85rem;
-    color: var(--color-surface);
+    color: #ffffff;
     margin: 0;
     animation: descFadeIn 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
@@ -263,7 +263,7 @@
     position: absolute;
     font-family: 'Fira Mono', 'Courier New', monospace;
     font-weight: 700;
-    color: var(--color-surface);
+    color: #ffffff;
     pointer-events: none;
     user-select: none;
     font-size: 1rem;

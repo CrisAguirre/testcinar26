@@ -95,7 +95,7 @@
 
   .username {
     font-size: 0.85rem;
-    color: var(--color-surface);
+    color: #ffffff;
   }
 
   .logout-btn {

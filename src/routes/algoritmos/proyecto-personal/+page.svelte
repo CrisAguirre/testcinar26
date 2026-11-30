@@ -486,7 +486,7 @@
     left: 1rem;
     top: 50%;
     transform: translateY(-50%);
-    color: #94a3b8;
+    color: var(--color-text-secondary);
     font-size: 1.2rem;
   }
 
@@ -514,7 +514,7 @@
   }
 
   .card-header {
-    background: linear-gradient(to right, #f8fafc, #f1f5f9);
+    background: linear-gradient(to right, var(--color-surface-alt), var(--color-surface-alt));
     padding: 1.25rem 1.5rem;
     border-bottom: 1px solid #e2e8f0;
     display: flex;
@@ -574,7 +574,7 @@
     font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #94a3b8;
+    color: var(--color-text-secondary);
     margin: 0 0 0.75rem 0;
   }
 
@@ -630,7 +630,7 @@
   }
 
   .carousel {
-    background: linear-gradient(135deg, #ecfdf5, #ffffff 60%, #eff6ff);
+    background: linear-gradient(135deg, var(--color-success-bg), var(--color-surface) 60%, var(--color-info-bg));
     border: 1px solid #d1fae5;
     border-radius: 20px;
     padding: 1.75rem 1.5rem 1.5rem;
@@ -706,7 +706,7 @@
 
   .carousel-slide.next {
     border-color: #fcd34d;
-    background: linear-gradient(to bottom, #fffbeb, #ffffff 70%);
+    background: linear-gradient(to bottom, var(--color-warning-bg), var(--color-surface) 70%);
   }
 
   .slide-icon {
@@ -917,7 +917,7 @@
     font-size: 0.68rem;
     font-weight: 800;
     background: var(--color-surface-alt);
-    color: #94a3b8;
+    color: var(--color-text-secondary);
     border: 1px solid #e2e8f0;
   }
 

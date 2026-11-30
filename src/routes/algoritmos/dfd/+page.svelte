@@ -1442,7 +1442,7 @@
 
   .sidebar-help {
     font-size: 0.85rem;
-    color: #94a3b8;
+    color: var(--color-text-secondary);
     margin-bottom: 1.5rem;
     line-height: 1.4;
   }
@@ -1491,7 +1491,7 @@
 
   .palette-item:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
   .palette-static { cursor: default; opacity: 0.8; }
-  .palette-tag { margin-left: auto; font-size: 0.65rem; color: #94a3b8; border: 1px solid #e2e8f0; border-radius: 999px; padding: 0.1rem 0.5rem; }
+  .palette-tag { margin-left: auto; font-size: 0.65rem; color: var(--color-text-secondary); border: 1px solid #e2e8f0; border-radius: 999px; padding: 0.1rem 0.5rem; }
   .palette-add { margin-left: auto; font-weight: 800; color: var(--color-info-text); }
 
   .canvas-actions { display: flex; gap: 0.4rem; margin-top: 0.9rem; }
@@ -1529,7 +1529,7 @@
   
   .code-editor:focus {
     outline: none;
-    border-color: #94a3b8;
+    border-color: var(--color-text-secondary);
     background: var(--color-surface);
   }
 
@@ -1644,14 +1644,14 @@
     font-size: 12.5px;
     line-height: 1.6;
     background: #0f172a;
-    color: #e2e8f0;
+    color: var(--color-text-secondary);
     white-space: pre-wrap;
     margin: 0;
   }
 
   .code-hint {
     font-size: 0.75rem;
-    color: #94a3b8;
+    color: var(--color-text-secondary);
     margin: 0.5rem 0 0 0;
     line-height: 1.4;
   }
@@ -1704,7 +1704,7 @@
   .console-header {
     padding: 0.5rem 1rem;
     background: #0f172a;
-    color: #94a3b8;
+    color: var(--color-text-secondary);
     font-size: 0.85rem;
     font-weight: 600;
   }
@@ -1715,7 +1715,7 @@
     padding: 1rem;
     font-family: 'Fira Code', monospace;
     font-size: 0.9rem;
-    color: #e2e8f0;
+    color: var(--color-text-secondary);
   }
 
   .console-line {
@@ -1798,7 +1798,7 @@
   .error-banner { display: flex; align-items: center; gap: 0.75rem; background: var(--color-error-bg); color: var(--color-error-text); border-bottom: 1px solid #fecaca; padding: 0.6rem 1.5rem; font-size: 0.85rem; }
   .warn-banner { background: var(--color-warning-bg); color: var(--color-warning-text); border-bottom: 1px solid #fde68a; padding: 0.6rem 1.5rem; font-size: 0.85rem; }
   .warn-banner code { background: var(--color-warning-bg); padding: 0.1rem 0.3rem; border-radius: 4px; }
-  .exercise-statement { display: flex; align-items: flex-start; gap: 0.9rem; background: linear-gradient(135deg, #eff6ff, #f0fdf4); border-bottom: 1px solid #bfdbfe; padding: 0.8rem 1.5rem; }
+  .exercise-statement { display: flex; align-items: flex-start; gap: 0.9rem; background: linear-gradient(135deg, var(--color-info-bg), var(--color-success-bg)); border-bottom: 1px solid #bfdbfe; padding: 0.8rem 1.5rem; }
   .statement-icon { font-size: 1.6rem; line-height: 1; flex-shrink: 0; }
   .statement-body { flex: 1; min-width: 0; }
   .statement-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; font-size: 0.85rem; color: var(--color-text-primary); margin-bottom: 0.25rem; }
@@ -1828,9 +1828,9 @@
   .bottom-panel { display: flex; gap: 0; border-top: 4px solid #3b82f6; background: #1e293b; height: 210px; }
   .bottom-panel .console { flex: 2; height: 100%; border-top: none; }
   .variables-panel { flex: 1; min-width: 240px; max-width: 360px; background: #0f172a; border-top: 2px solid var(--cat-color, #e2e8f0); display: flex; flex-direction: column; }
-  .variables-header { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 1rem; color: #e2e8f0; font-size: 0.85rem; font-weight: 700; }
+  .variables-header { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 1rem; color: var(--color-text-secondary); font-size: 0.85rem; font-weight: 700; }
   .variables-body { flex: 1; overflow-y: auto; padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; align-content: flex-start; }
-  .var-chip { background: #1e293b; border: 1px solid #334155; color: #e2e8f0; font-size: 0.78rem; font-family: monospace; padding: 0.3rem 0.6rem; border-radius: 999px; }
+  .var-chip { background: #1e293b; border: 1px solid #334155; color: var(--color-text-secondary); font-size: 0.78rem; font-family: monospace; padding: 0.3rem 0.6rem; border-radius: 999px; }
   .var-chip strong { color: #93c5fd; }
   .exec-hint { width: 100%; font-size: 0.75rem; color: #86efac; margin-top: 0.4rem; }
   .error-text { color: var(--color-error-text); font-size: 0.8rem; font-weight: 600; }

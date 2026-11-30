@@ -148,22 +148,22 @@ button:focus:not(:focus-visible) {
 	--color-bg-0: #0f172a;
 	--color-bg-1: #1e293b;
 	--color-bg-2: #334155;
-	--color-text-primary: #f1f5f9;
-	--color-text-secondary: #94a3b8;
-	--color-text-muted: #64748b;
-	--color-text: rgba(241, 245, 249, 0.85);
+	--color-text-primary: #ffffff;
+	--color-text-secondary: #ffffff;
+	--color-text-muted: #ffffff;
+	--color-text: #ffffff;
 	--color-border: #334155;
 	/* Feedback superficies y texto (tema oscuro) */
 	--color-error-bg: #450a0a;
-	--color-error-text: #fca5a5;
+	--color-error-text: #ffffff;
 	--color-warning-bg: #422006;
-	--color-warning-text: #fcd34d;
+	--color-warning-text: #ffffff;
 	--color-success-bg: #052e16;
-	--color-success-text: #86efac;
+	--color-success-text: #ffffff;
 	--color-info-bg: #172554;
-	--color-info-text: #93c5fd;
+	--color-info-text: #ffffff;
 	--color-purple-bg: #2e1065;
-	--color-purple-text: #c4b5fd;
+	--color-purple-text: #ffffff;
 	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
 	--shadow-md: 0 2px 12px rgba(0, 0, 0, 0.4);
 	--shadow-lg: 0 4px 20px rgba(0, 0, 0, 0.5);
@@ -227,7 +227,18 @@ button:focus:not(:focus-visible) {
 [data-theme="dark"] pre {
 	background-color: var(--color-surface-alt);
 	box-shadow: none;
-	color: var(--color-text-primary);
+	color: #ffffff;
+}
+
+/* En modo oscuro ningún texto es gris ni de otro color: todo blanco. */
+[data-theme="dark"] a,
+[data-theme="dark"] button,
+[data-theme="dark"] label,
+[data-theme="dark"] span,
+[data-theme="dark"] li,
+[data-theme="dark"] td,
+[data-theme="dark"] th {
+	color: #ffffff;
 }
 
 [data-theme="dark"] input,

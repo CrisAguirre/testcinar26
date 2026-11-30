@@ -190,7 +190,7 @@
   @keyframes bannerIconFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.1); } }
   h1 {
     font-size: 1.55rem; margin: 0 0 0.35rem; font-weight: 700; letter-spacing: -0.02em;
-    background: linear-gradient(135deg, #fff, #a7f3d0, #6ee7b7, #fff); background-size: 300% 300%;
+    background: linear-gradient(135deg, var(--color-surface), #a7f3d0, #6ee7b7, var(--color-surface)); background-size: 300% 300%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -264,7 +264,7 @@
   /* ── Table ── */
   .table-wrapper { overflow-x: auto; border-radius: 10px; border: 1px solid #e2e8f0; }
   table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-  thead { background: linear-gradient(135deg, #f8fafc, #f1f5f9); }
+  thead { background: linear-gradient(135deg, var(--color-surface-alt), var(--color-surface-alt)); }
   th { text-align: left; padding: 0.75rem 1rem; font-weight: 600; color: var(--color-text-secondary); border-bottom: 2px solid #e2e8f0; }
   td { padding: 0.75rem 1rem; border-bottom: 1px solid #f1f5f9; color: var(--color-text-primary); }
   tr { transition: background 0.15s; }

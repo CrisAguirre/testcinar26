@@ -426,12 +426,12 @@
   .row-odd td { background: var(--color-surface); }
   .row-missing td { opacity: 0.7; }
 
-  .col-num { width: 40px; text-align: center; color: #94a3b8; font-weight: 600; }
+  .col-num { width: 40px; text-align: center; color: var(--color-text-secondary); font-weight: 600; }
   .col-name { font-weight: 600; color: var(--color-text-primary); }
   .col-score { text-align: center; }
 
   .score-value { font-weight: 800; font-size: 1.05rem; color: var(--color-info-text); }
-  .score-divider { color: #94a3b8; margin: 0 2px; }
+  .score-divider { color: var(--color-text-secondary); margin: 0 2px; }
   .score-max { color: var(--color-text-secondary); font-weight: 600; }
 
   .col-pct { text-align: center; }
@@ -462,7 +462,7 @@
   .scale-mid { background: var(--color-warning-bg); color: var(--color-warning-text); }
   .scale-low { background: var(--color-error-bg); color: var(--color-error-text); }
 
-  .missing { color: #94a3b8; font-style: italic; font-size: 0.85rem; }
+  .missing { color: var(--color-text-secondary); font-style: italic; font-size: 0.85rem; }
 
   .review-badge {
     display: inline-block;
@@ -493,7 +493,7 @@
   .summary-label {
     display: block;
     font-size: 0.72rem;
-    color: #94a3b8;
+    color: var(--color-text-secondary);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.03em;
@@ -510,7 +510,7 @@
   .summary-value.highlight { color: var(--color-info-text); }
 
   .eval-rules {
-    background: linear-gradient(135deg, #eff6ff, #dbeafe, #eff6ff);
+    background: linear-gradient(135deg, var(--color-info-bg), #dbeafe, var(--color-info-bg));
     border: 2px solid #93c5fd;
     border-radius: var(--radius-xl);
     padding: 1.75rem;

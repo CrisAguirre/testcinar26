@@ -269,7 +269,7 @@
 
   .card-arrow {
     font-size: 1.1rem;
-    color: #94a3b8;
+    color: var(--color-text-secondary);
     flex-shrink: 0;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }

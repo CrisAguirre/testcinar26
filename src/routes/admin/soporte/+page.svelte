@@ -172,7 +172,7 @@
   @keyframes bannerIconFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.1); } }
   h1 {
     font-size: 1.55rem; margin: 0 0 0.35rem; font-weight: 700; letter-spacing: -0.02em;
-    background: linear-gradient(135deg, #fff, #fbcfe8, #f9a8d4, #fff); background-size: 300% 300%;
+    background: linear-gradient(135deg, var(--color-surface), var(--color-purple-bg), var(--color-purple-bg), var(--color-surface)); background-size: 300% 300%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

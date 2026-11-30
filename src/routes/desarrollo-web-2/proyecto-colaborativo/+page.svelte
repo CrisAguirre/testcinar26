@@ -348,7 +348,7 @@
   .hero {
     text-align: center;
     margin-bottom: 2.5rem;
-    background: linear-gradient(to bottom, #fef2f2, transparent);
+    background: linear-gradient(to bottom, var(--color-error-bg), transparent);
     border: 1px solid #fecaca;
     border-radius: 20px;
     padding: 2.5rem 1.5rem 2rem;
@@ -482,7 +482,7 @@
     flex-wrap: wrap;
     gap: 0.5rem;
     background: #0f172a;
-    color: #e2e8f0;
+    color: var(--color-text-secondary);
     border-radius: 12px;
     padding: 0.8rem 1rem;
     font-size: 0.85rem;
@@ -540,7 +540,7 @@
   .role-card.lead {
     grid-column: 1 / -1;
     border-top: 2px solid var(--cat-color, #e2e8f0);
-    background: linear-gradient(to right, #fef2f2, #ffffff);
+    background: linear-gradient(to right, var(--color-error-bg), var(--color-surface));
   }
 
   .role-tabs {
@@ -705,7 +705,7 @@
   }
 
   .chevron {
-    color: #94a3b8;
+    color: var(--color-text-secondary);
     font-size: 0.8rem;
     transition: transform 0.3s ease;
   }
@@ -750,17 +750,17 @@
 
   .info-card.warning {
     border-top: 4px solid #f59e0b;
-    background: linear-gradient(to bottom, #fffbeb, #ffffff);
+    background: linear-gradient(to bottom, var(--color-warning-bg), var(--color-surface));
   }
 
   .info-card.tips {
     border-top: 4px solid #3b82f6;
-    background: linear-gradient(to bottom, #eff6ff, #ffffff);
+    background: linear-gradient(to bottom, var(--color-info-bg), var(--color-surface));
   }
 
   .info-card.work {
     border-top: 4px solid #16a34a;
-    background: linear-gradient(to bottom, #f0fdf4, #ffffff);
+    background: linear-gradient(to bottom, var(--color-success-bg), var(--color-surface));
   }
 
   .info-card code {

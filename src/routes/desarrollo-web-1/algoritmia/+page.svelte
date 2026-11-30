@@ -412,7 +412,7 @@
     display: flex;
     gap: 1rem;
     align-items: flex-start;
-    background: linear-gradient(135deg, #f0f7ff, #e8f4f8);
+    background: linear-gradient(135deg, var(--color-info-bg), var(--color-info-bg));
     border: 1px solid #bae6fd;
     border-radius: 12px;
     padding: 1.25rem 1.5rem;
@@ -643,7 +643,7 @@
 
   .code-block {
     background: #1e293b;
-    color: #e2e8f0;
+    color: var(--color-text-secondary);
     border-radius: 10px;
     padding: 1.25rem;
     overflow-x: auto;
@@ -778,7 +778,7 @@
     position: absolute;
     font-size: 0.65rem;
     font-weight: 700;
-    color: #94a3b8;
+    color: var(--color-text-secondary);
     right: -3.5rem;
     top: 50%;
     transform: translateY(-50%);
@@ -813,7 +813,7 @@
     resize: vertical;
     box-sizing: border-box;
     background: #1e293b;
-    color: #e2e8f0;
+    color: var(--color-text-secondary);
     transition: border-color 0.2s;
   }
 
@@ -846,7 +846,7 @@
     transition: all 0.2s;
   }
 
-  .btn-cancel:hover { border-color: #4b5563; }
+  .btn-cancel:hover { border-color: var(--color-text-secondary); }
   .btn-cancel:disabled { opacity: 0.5; cursor: not-allowed; }
 
   .btn-submit {

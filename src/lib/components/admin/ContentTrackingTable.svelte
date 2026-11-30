@@ -301,7 +301,7 @@
   .badge-purple { background: var(--color-purple-bg); color: var(--color-purple-text); }
   .badge-green { background: var(--color-success-bg); color: var(--color-success-text); }
   
-  .text-gray { color: #94a3b8; }
+  .text-gray { color: var(--color-text-secondary); }
   .loading, .empty { text-align: center; color: var(--color-text-secondary); font-style: italic; margin: 2rem 0; }
 
   @media (max-width: 768px) {

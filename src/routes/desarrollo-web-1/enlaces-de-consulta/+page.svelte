@@ -492,7 +492,7 @@
     font-size: 0.82rem;
     line-height: 1.5;
     color: var(--color-text-secondary);
-    background: color-mix(in srgb, var(--cat-color) 8%, white);
+    background: color-mix(in srgb, var(--cat-color) 8%, var(--color-surface));
     border-top: 2px solid var(--cat-color, #e2e8f0);
     border-radius: 0 8px 8px 0;
   }
@@ -534,7 +534,7 @@
     inset: 0;
     border-radius: 12px;
     opacity: 0;
-    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.6) 50%, transparent 60%);
+    background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.08) 50%, transparent 60%);
     background-size: 200% 200%;
     transition: opacity 0.4s ease;
     pointer-events: none;

@@ -1113,7 +1113,7 @@ export function enqueueOfflineSubmission(submission) {
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
-    background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+    background: linear-gradient(135deg, var(--color-info-bg), var(--color-success-bg));
     border: 1px solid #bfdbfe;
     border-radius: 12px;
     padding: 1rem 1.25rem;
@@ -1152,7 +1152,7 @@ export function enqueueOfflineSubmission(submission) {
   }
 
   .period-btn:hover {
-    border-color: #94a3b8;
+    border-color: var(--color-text-secondary);
     background: var(--color-surface-alt);
   }
 
@@ -1202,7 +1202,7 @@ export function enqueueOfflineSubmission(submission) {
 
   .class-tab.active {
     border-color: var(--tab-color);
-    background: color-mix(in srgb, var(--tab-color) 5%, white);
+    background: color-mix(in srgb, var(--tab-color) 5%, var(--color-surface));
     box-shadow: 0 4px 16px color-mix(in srgb, var(--tab-color) 15%, transparent);
   }
 
@@ -1328,7 +1328,7 @@ export function enqueueOfflineSubmission(submission) {
     font-size: 0.8rem;
     font-weight: 700;
     color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 8%, white);
+    background: color-mix(in srgb, var(--accent) 8%, var(--color-surface));
     padding: 0.2rem 0.6rem;
     border-radius: 6px;
     white-space: nowrap;
@@ -1386,7 +1386,7 @@ export function enqueueOfflineSubmission(submission) {
 
   .example-toggle {
     font-size: 0.7rem;
-    color: #94a3b8;
+    color: var(--color-text-secondary);
     transition: transform 0.25s ease;
   }
 
@@ -1421,7 +1421,7 @@ export function enqueueOfflineSubmission(submission) {
     background: #1e293b;
     font-size: 0.72rem;
     font-weight: 600;
-    color: #94a3b8;
+    color: var(--color-text-secondary);
     border-bottom: 1px solid #334155;
     font-family: 'Fira Mono', 'Cascadia Code', monospace;
   }
@@ -1440,7 +1440,7 @@ export function enqueueOfflineSubmission(submission) {
     font-family: 'Fira Mono', 'Cascadia Code', 'Courier New', monospace;
     font-size: 0.78rem;
     line-height: 1.6;
-    color: #e2e8f0;
+    color: var(--color-text-secondary);
     white-space: pre;
   }
 
@@ -1507,7 +1507,7 @@ export function enqueueOfflineSubmission(submission) {
     }
   }
   .external-example-card {
-    background: linear-gradient(to right, #f8fafc, #f1f5f9);
+    background: linear-gradient(to right, var(--color-surface-alt), var(--color-surface-alt));
     border: 1px solid #cbd5e1;
     border-radius: 12px;
     padding: 1.5rem;

@@ -246,7 +246,7 @@
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
-    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    background: linear-gradient(135deg, var(--color-success-bg), var(--color-success-bg));
     border: 1px solid #bbf7d0;
     border-radius: 12px;
     padding: 1.25rem;

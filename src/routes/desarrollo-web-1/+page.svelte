@@ -181,7 +181,7 @@
     font-size: 1.5rem;
     margin: 0 0 0.35rem;
     color: white;
-    background: linear-gradient(135deg, #fff, #93c5fd, #c4b5fd, #fff);
+    background: linear-gradient(135deg, var(--color-surface), #93c5fd, #c4b5fd, var(--color-surface));
     background-size: 300% 300%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;

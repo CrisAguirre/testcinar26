@@ -951,7 +951,7 @@
     text-align: center;
     padding: 2.5rem 2rem;
     margin: 1.5rem 0;
-    background: linear-gradient(135deg, #fef2f2, #fecaca);
+    background: linear-gradient(135deg, var(--color-error-bg), var(--color-error-bg));
     border-radius: 16px;
     border: 1px solid #fca5a5;
   }

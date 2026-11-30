@@ -927,7 +927,7 @@
     overflow-wrap: anywhere;
   }
 
-  .no-answer { color: #9ca3af !important; font-style: italic; }
+  .no-answer { color: var(--color-text-secondary) !important; font-style: italic; }
 
   .score-row {
     display: flex;

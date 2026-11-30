@@ -280,7 +280,7 @@
   .capitalize { text-transform: capitalize; }
   .time-col { font-weight: 600; color: var(--color-text-primary); background: var(--color-surface-alt); white-space: nowrap; }
   
-  .slot-cell { cursor: pointer; transition: background 0.2s, color 0.2s; user-select: none; font-weight: 500; color: #94a3b8; }
+  .slot-cell { cursor: pointer; transition: background 0.2s, color 0.2s; user-select: none; font-weight: 500; color: var(--color-text-secondary); }
   .slot-cell:hover:not(.readonly) { background: var(--color-surface-alt); }
   .slot-cell.available { background: var(--color-success-bg); color: var(--color-success-text); }
   .slot-cell.available:hover:not(.readonly) { background: var(--color-success-bg); }

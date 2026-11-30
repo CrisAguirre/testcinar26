@@ -300,7 +300,7 @@
     position: absolute;
     inset: -2px;
     border-radius: 18px;
-    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 40%, var(--border-color) 60%, transparent 100%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 40%, var(--border-color) 60%, transparent 100%);
     pointer-events: none;
     z-index: 0;
   }
@@ -442,7 +442,7 @@
     left: 50%;
     width: 60px;
     height: 1.5px;
-    background: linear-gradient(to left, rgba(255, 255, 255, 0.6), transparent);
+    background: linear-gradient(to left, rgba(255, 255, 255, 0.08), transparent);
     transform: translate(-50%, -50%) rotate(var(--star-angle, 135deg));
   }
 

@@ -833,6 +833,6 @@
   .file-prompt { text-align: center; }
   .upload-icon { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
   .file-prompt p { margin: 0; color: var(--color-text-secondary); }
-  .file-hint { font-size: 0.8rem; color: #94a3b8; margin-top: 0.5rem; }
+  .file-hint { font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 0.5rem; }
   .upload-error { background: var(--color-error-bg); color: var(--color-error-text); padding: 0.75rem; border-radius: 8px; margin-top: 0.75rem; font-weight: 600; font-size: 0.9rem; }
 </style>

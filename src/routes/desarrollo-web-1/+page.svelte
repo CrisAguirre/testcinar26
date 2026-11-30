@@ -180,7 +180,7 @@
   h1 {
     font-size: 1.5rem;
     margin: 0 0 0.35rem;
-    color: white;
+    color: var(--color-text-primary);
     background: linear-gradient(135deg, var(--color-surface), #93c5fd, #c4b5fd, var(--color-surface));
     background-size: 300% 300%;
     -webkit-background-clip: text;
@@ -230,7 +230,7 @@
   }
 
   .back-btn:hover {
-    color: white;
+    color: var(--color-text-primary);
     border-color: var(--color-surface);
     background: var(--color-surface);
     transform: translateX(-3px);

@@ -298,7 +298,7 @@
   .back-btn:hover {
     background: var(--color-surface);
     border-color: var(--color-surface);
-    color: white;
+    color: var(--color-text-primary);
     transform: translateY(-1px);
     box-shadow: 0 4px 20px rgba(0,0,0,0.2);
   }
@@ -363,7 +363,7 @@
     border-radius: 12px;
     font-size: 0.9rem;
     background: var(--color-surface);
-    color: white;
+    color: var(--color-text-primary);
     outline: none;
     transition: all 0.35s ease;
     box-sizing: border-box;
@@ -400,7 +400,7 @@
   }
   .search-clear:hover {
     background: var(--color-surface);
-    color: white;
+    color: var(--color-text-primary);
     transform: translateY(-50%) scale(1.1);
   }
 

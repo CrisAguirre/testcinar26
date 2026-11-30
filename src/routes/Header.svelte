@@ -106,12 +106,12 @@
     font-size: 0.8rem;
     cursor: pointer;
     transition: all 0.2s;
-    color: white;
+    color: var(--color-text-primary);
   }
 
   .logout-btn:hover {
     background: var(--color-surface);
-    border-color: white;
+    border-color: var(--color-text-primary);
   }
 
   .theme-btn {
@@ -125,13 +125,13 @@
     border-radius: 50%;
     cursor: pointer;
     transition: all 0.2s;
-    color: white;
+    color: var(--color-text-primary);
     padding: 0;
   }
 
   .theme-btn:hover {
     background: var(--color-surface);
-    border-color: white;
+    border-color: var(--color-text-primary);
   }
 
   @media (max-width: 600px) {

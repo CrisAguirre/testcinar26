@@ -556,7 +556,7 @@
   .back-link {
     background: transparent;
     border: none;
-    color: var(--color-surface);
+    color: #ffffff;
     font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
@@ -582,7 +582,7 @@
 
   .banner p {
     margin: 0.25rem 0 0;
-    color: var(--color-surface);
+    color: #ffffff;
     font-size: 0.85rem;
   }
 
@@ -884,8 +884,8 @@
 
   .rubric {
     background: var(--color-surface-alt);
-    border-left: 3px solid #c4b5fd;
-    border-radius: 0 6px 6px 0;
+    border-top: 1px solid var(--color-border);
+    border-radius: 6px;
     padding: 0.5rem 0.65rem;
     margin-bottom: 0.6rem;
   }

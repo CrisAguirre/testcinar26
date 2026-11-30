@@ -138,7 +138,7 @@
 
   .banner-desc {
     font-size: 0.85rem;
-    color: var(--color-surface);
+    color: #ffffff;
     margin: 0;
   }
 
@@ -148,7 +148,7 @@
     gap: 0.4rem;
     background: transparent;
     border: none;
-    color: var(--color-surface);
+    color: #ffffff;
     padding: 0;
     font-size: 0.8rem;
     font-weight: 500;

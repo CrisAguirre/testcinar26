@@ -220,25 +220,19 @@
   @keyframes bannerIconFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.1); } }
   h1 {
     font-size: 1.55rem; margin: 0 0 0.35rem; font-weight: 700; letter-spacing: -0.02em;
-    background: linear-gradient(135deg, var(--color-surface), #c4b5fd, #93c5fd, var(--color-surface)); background-size: 300% 300%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    color: transparent;
-    animation: bannerTitleGrad 5s ease infinite; filter: drop-shadow(0 0 12px rgba(196,181,253,0.3));
+    color: #ffffff; filter: drop-shadow(0 0 12px rgba(196,181,253,0.3));
   }
-  @keyframes bannerTitleGrad { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-  .banner-desc { font-size: 0.85rem; color: var(--color-surface); margin: 0; animation: descFadeIn 1s 0.3s cubic-bezier(0.16,1,0.3,1) both; }
+  .banner-desc { font-size: 0.85rem; color: #ffffff; margin: 0; animation: descFadeIn 1s 0.3s cubic-bezier(0.16,1,0.3,1) both; }
   @keyframes descFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
   .admin-top-nav { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
   .nav-btn {
     display: inline-flex; align-items: center; gap: 0.35rem;
     background: var(--color-surface); border: 1px solid rgba(255,255,255,0.2);
-    color: var(--color-surface); padding: 0.35rem 0.8rem; border-radius: 20px;
+    color: var(--color-text-primary); padding: 0.35rem 0.8rem; border-radius: 20px;
     font-size: 0.78rem; cursor: pointer; transition: all 0.2s; font-weight: 500;
   }
-  .nav-btn:hover { background: var(--color-surface); color: white; transform: translateY(-2px); border-color: var(--color-surface); }
+  .nav-btn:hover { background: var(--color-surface); color: var(--color-text-primary); transform: translateY(-2px); border-color: var(--color-surface); }
 
   .banner-decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
   .code-sym { position: absolute; font-size: 1.2rem; opacity: 0.1; }

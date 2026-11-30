@@ -241,7 +241,7 @@
   }
 
   .back-btn:hover {
-    color: white;
+    color: var(--color-text-primary);
     border-color: var(--color-surface);
     background: var(--color-surface);
     transform: translateX(-3px);

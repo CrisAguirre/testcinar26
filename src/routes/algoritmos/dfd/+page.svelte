@@ -8,7 +8,7 @@
   import { DfdExecutor } from '$lib/dfd/executor';
   import { getNodeByPath, getParentList, resolvePaletteInsertion } from '$lib/dfd/editorOps';
   import { getExerciseStatement } from '$lib/data/dfdExercises';
-  import { tick } from 'svelte';
+  import { tick, onMount } from 'svelte';
   import { verifyHanoiDfd, simulateHanoi, expectedMoveCount, formatMove } from '$lib/dfd/hanoiVerifier';
 
   $effect(() => {
@@ -708,7 +708,7 @@
     zoom = Math.min(1.8, Math.round((zoom + 0.15) * 100) / 100);
   }
   function zoomOut() {
-    zoom = Math.max(0.5, Math.round((zoom - 0.15) * 100) / 100);
+    zoom = Math.max(0.15, Math.round((zoom - 0.15) * 100) / 100);
   }
   function zoomReset() {
     zoom = 1;
@@ -721,17 +721,27 @@
    */
   function fitDiagramToCanvas(data = renderData) {
     if (!data || !canvasEl) return;
-    const availableWidth = canvasEl.clientWidth - 32;
-    const availableHeight = canvasEl.clientHeight - 64;
-    if (availableWidth <= 0 || availableHeight <= 0) return;
+    const rect = canvasEl.getBoundingClientRect();
+    // Margen para la barra de herramientas y el scroll.
+    const availableWidth = Math.max(200, rect.width - 32);
+    const availableHeight = Math.max(200, rect.height - 90);
     const scale = Math.min(1, availableWidth / data.width, availableHeight / data.height);
-    zoom = Math.max(0.35, Math.round(scale * 100) / 100);
+    // N6/N7 pueden requerir 0.25 o menos para caber completos.
+    zoom = Math.max(0.15, Math.round(scale * 100) / 100);
   }
 
   async function fitAfterRender() {
     await tick();
-    fitDiagramToCanvas();
+    // Doble rAF: espera a que el navegador aplique el tamaño del SVG y del contenedor.
+    requestAnimationFrame(() => requestAnimationFrame(() => fitDiagramToCanvas()));
   }
+
+  onMount(() => {
+    if (!canvasEl) return;
+    const observer = new ResizeObserver(() => fitDiagramToCanvas());
+    observer.observe(canvasEl);
+    return () => observer.disconnect();
+  });
 
   function runHanoiVerification() {
     const structure = verifyHanoiDfd(dfdContent);
@@ -1021,6 +1031,7 @@
           <span class="zoom-label">{Math.round(zoom * 100)}%</span>
           <button class="icon-btn" onclick={zoomIn} aria-label="Ampliar zoom" title="Ampliar zoom">+</button>
           <button class="icon-btn" onclick={zoomReset} aria-label="Zoom 100%" title="Volver a 100%">⤾</button>
+          <button class="icon-btn" onclick={() => fitDiagramToCanvas()} aria-label="Ajustar a pantalla" title="Ajustar a pantalla">⛶</button>
         </span>
         <button class="icon-btn" onclick={() => { showHanoiVerifier = true; runHanoiVerification(); }} aria-label="Verificar Torres de Hanoi" title="Verificar y simular Torres de Hanoi">🧮 Hanoi</button>
         {#if executingPath}

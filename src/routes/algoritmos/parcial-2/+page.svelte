@@ -650,7 +650,10 @@
             <h2>📌 Recomendaciones importantes</h2>
             <ul>
               <li>
-                <strong>⏱ Duración: 120 minutos.</strong> Las <strong>19 preguntas teóricas tienen 4 minutos cada una</strong> (76 min) y el <strong>ejercicio DFD (pregunta 20) dispone del tiempo restante: 44 minutos</strong>. Si se agota el tiempo de una pregunta, se deja sin responder y avanza automáticamente.
+                <strong>⏱ Duración: 120 minutos.</strong> Las <strong>19 preguntas teóricas tienen 4 minutos cada una</strong> (76 min) y las <strong>preguntas 20 y 21 comparten los 44 minutos restantes</strong>. Si se agota el tiempo de una pregunta, se deja sin responder y avanza automáticamente.
+              </li>
+              <li>
+                <strong>💯 Puntaje:</strong> las <strong>19 teóricas valen 10 puntos en total</strong> (10/19 cada una) y el <strong>Número mágico (P20) vale 10 puntos</strong> → base <strong>20</strong>. La <strong>pregunta 21 (Torres de Hanoi) es OPCIONAL y vale 15 puntos adicionales</strong>: se suma a tu nota; si obtienes menos que tu pregunta de menor puntaje, la reemplaza. <strong>Máximo posible: 35 puntos.</strong> Puedes dejar la P21 sin responder y no se penaliza.
               </li>
               <li>
                 <strong>📝 Tipos de preguntas:</strong> <strong>selección única</strong> (6), <strong>selección múltiple</strong> (5),
@@ -1788,6 +1791,16 @@
   .retry-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
   .start-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .optional-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 999px;
+    padding: 0.25rem 0.6rem;
+  }
+
   .question-timer {
     font-variant-numeric: tabular-nums;
     font-weight: 700;

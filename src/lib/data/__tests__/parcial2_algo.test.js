@@ -40,12 +40,14 @@ describe('banco parcial 2 Algoritmos', () => {
     }
   });
 
-  it('examConfig: 19 teóricas + 1 DFD, 120 min, banco de 60', () => {
-    expect(examConfig.totalQuestions).toBe(20);
+  it('examConfig: 19 teóricas + P20 obligatoria + P21 opcional, pesos 10/10/15', () => {
+    expect(examConfig.totalQuestions).toBe(21);
     expect(examConfig.duration).toBe(120 * 60);
     expect(examConfig.theoryQuestions).toBe(19);
     expect(examConfig.bankSize).toBe(60);
     expect(examConfig.dfdCount).toBe(1);
+    expect(examConfig.bonusDfdCount).toBe(1);
+    expect(examConfig.scoring).toEqual({ theoryTotal: 10, theoryEach: 10 / 19, magicPoints: 10, hanoiPoints: 15, maxTotal: 35 });
     expect(examConfig.distribution).toEqual({ mc: 6, multiple: 5, open: 4, association: 4 });
   });
 
@@ -57,26 +59,22 @@ describe('banco parcial 2 Algoritmos', () => {
 });
 
 describe('selectRandomQuestions Algoritmos Parcial 2', () => {
-  it('devuelve 19 teóricas + un DFD sorteado, sin ids repetidos', () => {
-    const seen = new Set();
-    for (let i = 0; i < 40; i++) {
+  it('devuelve 19 teóricas + P20 Número mágico + P21 Hanoi opcional', () => {
+    for (let i = 0; i < 20; i++) {
       const qs = selectRandomQuestions();
-      expect(qs.length).toBe(20);
-      expect(qs[19].type).toBe('dfd');
-      expect(new Set(qs.map((q) => q.id)).size).toBe(20);
+      expect(qs.length).toBe(21);
+      expect(new Set(qs.map((q) => q.id)).size).toBe(21);
+      expect(qs[19]).toMatchObject({ type: 'dfd', variant: 'numero-magico' });
+      expect(qs[20]).toMatchObject({ type: 'dfd', variant: 'torres-hanoi' });
       expect(qs.slice(0, 6).every((q) => q.type === 'mc')).toBe(true);
       expect(qs.slice(6, 11).every((q) => q.type === 'multiple')).toBe(true);
       expect(qs.slice(11, 15).every((q) => q.type === 'open')).toBe(true);
       expect(qs.slice(15, 19).every((q) => q.type === 'association')).toBe(true);
-      seen.add(qs[19].variant);
     }
-    expect(seen).toEqual(new Set(['numero-magico', 'torres-hanoi']));
   });
 
-  it('getDfdVariant sortea 50/50 en cada llamada', () => {
-    const variants = Array.from({ length: 200 }, () => getDfdVariant('algo5@cinar.edu.co'));
-    expect(new Set(variants)).toEqual(new Set(['numero-magico', 'torres-hanoi']));
-    expect(variants.filter((v) => v === 'numero-magico').length).toBeGreaterThan(60);
-    expect(variants.filter((v) => v === 'numero-magico').length).toBeLessThan(140);
+  it('el ejercicio obligatorio es siempre Número mágico', () => {
+    expect(getDfdVariant('algo5@cinar.edu.co')).toBe('numero-magico');
+    expect(getDfdVariant()).toBe('numero-magico');
   });
 });

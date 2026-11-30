@@ -13,9 +13,11 @@ describe('configuración de los Parciales 2', () => {
   it('materias, preguntas, duración y claves propias por curso', () => {
     expect(P2_SUBJECTS.algo).toBe('Algoritmos - Parcial 2');
     expect(P2_SUBJECTS.dw2).toBe('Desarrollo Web 2 - Parcial 2');
-    expect(P2_CONFIG.algo.totalQuestions).toBe(20);
+    expect(P2_CONFIG.algo.totalQuestions).toBe(21);
     expect(P2_CONFIG.algo.duration).toBe(120 * 60);
+    expect(P2_CONFIG.algo.maxScore).toBe(35);
     expect(P2_CONFIG.algo.hasDfd).toBe(true);
+    expect(P2_CONFIG.algo.hasBonusDfd).toBe(true);
     expect(P2_CONFIG.dw2.totalQuestions).toBe(30);
     expect(P2_CONFIG.dw2.duration).toBe(90 * 60);
     expect(P2_CONFIG.dw2.hasDfd).toBe(false);
@@ -63,6 +65,25 @@ describe('respuestas y puntajes', () => {
     expect(result.maxScore).toBe(3);
     expect(result.manualCount).toBe(2);
     expect(result.counts).toEqual({ mc: 1, multiple: 1, open: 1, association: 1, dfd: 1 });
+  });
+
+  it('pesos de Algoritmos: teóricas 10/19, mágico 10 y Hanoi 15', () => {
+    const theory = Array.from({ length: 19 }, (_, i) => ({ id: i + 1, type: 'mc', answer: 0 }));
+    const magic = { id: 20, type: 'dfd', variant: 'numero-magico' };
+    const hanoi = { id: 21, type: 'dfd', variant: 'torres-hanoi' };
+    const answers = {};
+    for (let i = 1; i <= 19; i++) answers[i] = 0;
+
+    const result = scoreExamP2([...theory, magic, hanoi], answers, P2_CONFIG.algo);
+    expect(result.score).toBe(10);
+    expect(result.maxScore).toBe(10);
+    expect(result.manualMax).toBe(25);
+    expect(result.totalMax).toBe(35);
+    expect(result.manualCount).toBe(2); // los dos DFD (en el examen real hay además 4 abiertas)
+
+    const data = buildP2ExamData([...theory, magic, hanoi], answers, P2_CONFIG.algo);
+    expect(data[19].maxPoints).toBe(10);
+    expect(data[20]).toMatchObject({ maxPoints: 15, optional: true });
   });
 
   it('buildP2ExamData guarda opciones, columnas y puntaje por pregunta', () => {

@@ -9,6 +9,7 @@
   import { getNodeByPath, getParentList, resolvePaletteInsertion } from '$lib/dfd/editorOps';
   import { getExerciseStatement } from '$lib/data/dfdExercises';
   import { tick } from 'svelte';
+  import { verifyHanoiDfd, simulateHanoi, expectedMoveCount, formatMove } from '$lib/dfd/hanoiVerifier';
 
   $effect(() => {
     if (!$isAuthenticated) goto('/login');
@@ -28,6 +29,9 @@
   let zoom = $state(1);
   let canvasEl: HTMLDivElement | null = $state(null);
   let showGuide = $state(false);
+  let showHanoiVerifier = $state(false);
+  let hanoiDisks = $state(3);
+  let hanoiResult = $state<any>(null);
   let executingPath = $state<(number | string)[] | null>(null);
   let liveVariables = $state<Record<string, string | number>>({});
   let currentExecutor = $state<any>(null);
@@ -729,6 +733,19 @@
     fitDiagramToCanvas();
   }
 
+  function runHanoiVerification() {
+    const structure = verifyHanoiDfd(dfdContent);
+    const moves = simulateHanoi(hanoiDisks);
+    const expected = expectedMoveCount(hanoiDisks);
+    hanoiResult = {
+      structure,
+      moves,
+      expected,
+      countMatches: moves.length === expected,
+      firstMoves: moves.slice(0, 12).map(formatMove)
+    };
+  }
+
   function handleGlobalKeydown(e) {
     const target = e.target as HTMLElement;
     const tag = (target?.tagName || '').toLowerCase();
@@ -1005,6 +1022,7 @@
           <button class="icon-btn" onclick={zoomIn} aria-label="Ampliar zoom" title="Ampliar zoom">+</button>
           <button class="icon-btn" onclick={zoomReset} aria-label="Zoom 100%" title="Volver a 100%">⤾</button>
         </span>
+        <button class="icon-btn" onclick={() => { showHanoiVerifier = true; runHanoiVerification(); }} aria-label="Verificar Torres de Hanoi" title="Verificar y simular Torres de Hanoi">🧮 Hanoi</button>
         {#if executingPath}
           <span class="exec-badge">🟢 Ejecutando… figura iluminada en verde</span>
         {/if}
@@ -1210,6 +1228,43 @@
         <li><strong>⌨️ Atajos:</strong> Ctrl+Z deshacer, Ctrl+Y rehacer, Supr borrar, Ctrl+D duplicar, Esc soltar.</li>
       </ol>
       <button class="btn btn-primary modal-btn" onclick={() => showGuide = false}>¡Entendido, a crear! 🚀</button>
+    </div>
+  </div>
+{/if}
+
+{#if showHanoiVerifier}
+  <div class="modal-overlay" role="dialog" aria-modal="true" aria-label="Verificador de Torres de Hanoi">
+    <div class="modal-content hanoi-modal">
+      <h4>🧮 Verificador — Torres de Hanoi</h4>
+      <p class="hanoi-intro">Comprueba la estructura del <code>.dfd</code> cargado y simula la recursión con pila. Es un modo de verificación aparte: no cambia el ejercicio del parcial.</p>
+
+      <label class="hanoi-label">
+        Número de discos:
+        <input type="number" min="1" max="10" bind:value={hanoiDisks} oninput={runHanoiVerification} />
+      </label>
+
+      {#if hanoiResult}
+        <ul class="hanoi-checks">
+          {#each hanoiResult.structure.checks as check}
+            <li class={check.ok ? 'ok' : 'fail'}>{check.ok ? '✅' : '❌'} {check.label}</li>
+          {/each}
+        </ul>
+        <p class="hanoi-summary">
+          Movimientos simulados: <strong>{hanoiResult.moves.length}</strong> ·
+          esperado 2ⁿ−1 = <strong>{hanoiResult.expected}</strong>
+          {hanoiResult.countMatches ? ' · ✅ coincide' : ' · ❌ no coincide'}
+        </p>
+        <ol class="hanoi-moves">
+          {#each hanoiResult.firstMoves as move}
+            <li>{move}</li>
+          {/each}
+          {#if hanoiResult.moves.length > hanoiResult.firstMoves.length}
+            <li>… y {hanoiResult.moves.length - hanoiResult.firstMoves.length} movimientos más</li>
+          {/if}
+        </ol>
+      {/if}
+
+      <button class="btn btn-primary modal-btn" onclick={() => showHanoiVerifier = false}>Cerrar</button>
     </div>
   </div>
 {/if}
@@ -1780,6 +1835,15 @@
   .exec-hint { width: 100%; font-size: 0.75rem; color: #86efac; margin-top: 0.4rem; }
   .error-text { color: #dc2626; font-size: 0.8rem; font-weight: 600; }
   .guide-modal { width: 460px; max-width: 92vw; }
+  .hanoi-modal { width: 520px; max-width: 92vw; max-height: 86vh; overflow-y: auto; }
+  .hanoi-intro { font-size: 0.85rem; color: #475569; line-height: 1.5; margin: 0.4rem 0 0.9rem; }
+  .hanoi-label { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 0.9rem; }
+  .hanoi-label input { width: 72px; padding: 0.35rem 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; }
+  .hanoi-checks { list-style: none; padding: 0; margin: 0.9rem 0; display: grid; gap: 0.3rem; font-size: 0.84rem; }
+  .hanoi-checks .ok { color: #15803d; }
+  .hanoi-checks .fail { color: #b91c1c; }
+  .hanoi-summary { font-size: 0.86rem; color: #334155; margin: 0.6rem 0; }
+  .hanoi-moves { font-size: 0.82rem; color: #1e293b; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.6rem 0.6rem 0.6rem 2rem; max-height: 220px; overflow-y: auto; }
   .guide-list { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.86rem; color: #334155; line-height: 1.5; }
   .guide-list code { background: #f1f5f9; border: 1px solid #e2e8f0; padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.78rem; }
   .palette-item small { color: #64748b; font-weight: 400; font-size: 0.72rem; }

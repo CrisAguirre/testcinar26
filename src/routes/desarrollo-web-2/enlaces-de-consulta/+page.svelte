@@ -289,7 +289,7 @@
     gap: 0.4rem;
     background: var(--color-surface);
     border: 1px solid rgba(255,255,255,0.15);
-    color: var(--color-surface);
+    color: var(--color-text-primary);
     padding: 0.4rem 1rem;
     border-radius: 20px;
     font-size: 0.82rem;
@@ -299,7 +299,7 @@
   }
   .back-btn:hover {
     background: var(--color-surface);
-    border-color: var(--color-surface);
+    border-color: var(--color-text-primary);
     color: var(--color-text-primary);
     transform: translateY(-1px);
     box-shadow: 0 4px 20px rgba(0,0,0,0.2);

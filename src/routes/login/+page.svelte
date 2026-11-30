@@ -157,7 +157,7 @@
   .login-brand {
     font-size: 1.3rem;
     font-weight: 600;
-    color: white;
+    color: var(--color-text-primary);
     text-align: center;
     margin: 0 0 0.5rem;
     text-shadow: 0 1px 6px rgba(0,0,0,0.15);
@@ -176,10 +176,9 @@
     font-size: 1.15rem;
     text-align: center;
     margin: 0 0 0.25rem;
-    color: white;
+    color: var(--color-text-secondary);
     font-weight: 400;
     letter-spacing: -0.01em;
-    text-shadow: 0 1px 8px rgba(0,0,0,0.15);
   }
 
   .login-divider {
@@ -266,6 +265,7 @@
     font-size: 1rem;
     transition: border-color 0.2s;
     background: var(--color-surface);
+    color: var(--color-text-primary);
   }
 
   input:focus {
@@ -316,7 +316,8 @@
     gap: 0.5rem;
     padding: 12px;
     font-size: 0.85rem;
-    color: var(--color-surface);
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
     z-index: 1;
   }
 

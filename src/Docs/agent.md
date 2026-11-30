@@ -689,3 +689,33 @@ Retomar desde `C:\Users\USUARIO\Desktop\exams\testcinar26` con: `opencode -s ses
 - **Otras prácticas aún sin `dfdReview`**: Oscar Alexander Rodríguez Insuasti, intento 1 (`6ad802ff7cb980f61a222edb`, 14/20) y Jairo Granja Bravo, intento 1 (`6ad830defe8e65cbbf03a230`, 10/20). Quedan pendientes de corrección docente.
 - **Preguntas abiertas**: no hay pendientes en estudiantes reales. En DW2 P1 todas las abiertas están revisadas; solo quedan 25 abiertas sin calificar en registros de **administrador/demo** (`6ab46a47…`: 5; `6ad92c8b…`: 10; `6ad7a048…` demo2: 10). El Parcial 1 de Algoritmos no tiene preguntas abiertas (todas son MC + archivo).
 - **Harold Quiroz**: **no** tiene nota de `Desarrollo Web 2 - Parcial 1`. Sus notas son todas de Desarrollo Web 1 (P1×3, P2×2, Taller×3) y está inscrito en `desarrollo-web-1` y `desarrollo-web-2`; no hay evidencia de que haya presentado el P1 de DW2.
+
+## Estado final de la sesión (30/11/2026)
+
+### Implementado y verificado
+- **Parcial 2 Algoritmos**: 21 preguntas (19 teóricas + P20 Número mágico + P21 Hanoi opcional), pesos 10/10/15, máximo 35, 4 min × 19 + 44 min compartidos para P20/P21.
+- **Parcial 2 DW2**: 30 preguntas desde banco de 80 Svelte (clases 1-10), 90 min (3 min/pregunta), temario visible.
+- **Anti-abandono**: 3 cambios de pestaña → anulación con nota parcial; tiempo por pregunta → auto-avance sin anular; tiempo total → entrega normal.
+- **Bancos**: Algoritmos 60 teóricas + 2 DFD; DW2 80 Svelte; tests de integridad y de selección aleatoria.
+- **Overrides**: David Santiago (`algo11`) y DEMO 2 (`demo2`) con simulacro+evaluación simultáneos hasta el 01/12/2026 23:59:59, vía `kind: 'habilitado'`.
+- **Calificación**: Andrés Ojeda P1 Algoritmos con DFD 1,5/5 por 5 entregas (0,3 c/u) → **16,5/20** en producción.
+- **Login**: inscripciones cargadas antes de navegar (`preloadAfterLogin`), sin F5; limpieza de stores al cerrar sesión.
+- **Modo oscuro**: superficies y textos por variables; sin grises ni colores de texto (todo blanco); banners y username blancos; login y "Servidor listo" legibles en claro.
+- **Editor DFD**: auto-fit + `ResizeObserver` + botón ⛶; `viewBox` recalculado con límites reales y padding de 40 px → N6/N7 completos y centrados.
+
+### Pendiente de despliegue
+- Backend y frontend: overrides de David/DEMO 2, correcciones de tema/login/banners y renderer DFD.
+- Sin commit ni push realizados.
+
+### Pendiente de calificación
+- Oscar Alexander Rodríguez Insuasti, P1 Algoritmos intento 1 (`14/20`): DFD.
+- Jairo Granja Bravo, P1 Algoritmos intento 1 (`10/20`): DFD.
+- Abiertas: solo registros admin/demo en DW2 P1; ningún estudiante real.
+
+### Verificación técnica
+- Backend: **49/49 tests**, ESLint limpio.
+- Frontend: build OK; tests del P2 y DFD OK (incluye `extents.test.js`); Impeccable sin hallazgos en las páginas tocadas.
+- Fallos preexistentes de entorno: `api.grades` contra backend vivo, `api.test.js`, `exam.test.js`, `parcial1_algo.test.js`, `examLock.test.js` (fechas antiguas).
+
+### Cierre
+La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJQvgGBCmmT7gQ` desde `C:\Users\USUARIO\Desktop\exams\testcinar26`.

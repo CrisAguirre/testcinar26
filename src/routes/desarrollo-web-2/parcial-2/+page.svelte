@@ -584,64 +584,64 @@
           </div>
         {/if}
 
+        <div class="recommendations">
+          <h2>📌 Recomendaciones importantes</h2>
+          <ul>
+            <li>
+              <strong>⏱ Duración: 90 minutos</strong> → <strong>3 minutos por pregunta</strong> (90 ÷ 30). Si se agota el tiempo de una pregunta, se deja sin responder y avanza automáticamente. Al agotarse el tiempo total se entrega normalmente, sin anulación.
+            </li>
+            <li>
+              <strong>📝 Tipos de preguntas:</strong> <strong>selección única</strong> (10), <strong>selección múltiple</strong> (8),
+              <strong>respuesta abierta</strong> (6) y <strong>asociación de 5 elementos con 5</strong> (6). Sin ejercicios prácticos.
+            </li>
+            <li>
+              <strong>✅ Corrección automática:</strong> selección única, selección múltiple y asociación se califican al finalizar.
+            </li>
+            <li>
+              <strong>⏳ Revisión manual:</strong> las respuestas abiertas serán revisadas y calificadas posteriormente por el docente.
+            </li>
+            <li>
+              <strong>🚫 Sin consultas externas:</strong> No está permitido cambiar de pestaña o ventana. Recibes
+              <strong>hasta 3 advertencias</strong>; en la tercera el examen se <strong>anula</strong> y se califica
+              solo lo respondido hasta ese momento.
+            </li>
+            <li>
+              <strong>✅ Navegación secuencial:</strong> Debes responder cada pregunta para poder avanzar a la siguiente.
+              Puedes volver atrás con el botón Anterior.
+            </li>
+            <li>
+              <strong>📊 Progreso:</strong> Revisa la barra de progreso para saber cuántas preguntas has respondido.
+            </li>
+            <li>
+              <strong>💾 Auto-guardado:</strong> Tus respuestas se guardan automáticamente al responder cada pregunta.
+              Si cierras el examen sin terminar, podrás retomarlo.
+            </li>
+          </ul>
+        </div>
+
+        <div class="exam-topics">
+          <div class="exam-topics-header">
+            <h2>📚 Temáticas del Parcial 2 (Clases 1-10)</h2>
+            <a href="/desarrollo-web-2/actividad-de-la-semana" class="topics-link">Ver explicaciones y ejemplos →</a>
+          </div>
+          <p class="exam-topics-desc">Las 30 preguntas se reparten entre estas diez temáticas de Svelte/SvelteKit. Repásalas en la Actividad de la semana.</p>
+          <ol class="topics-grid">
+            <li><span class="topic-num">1</span> Introducción a conceptos avanzados (rutas y navegación)</li>
+            <li><span class="topic-num">2</span> Profundización en componentes</li>
+            <li><span class="topic-num">3</span> Propiedades en componentes (props)</li>
+            <li><span class="topic-num">4</span> Integración de diseño con CSS puro y variables</li>
+            <li><span class="topic-num">5</span> Buenas prácticas en organización ($lib)</li>
+            <li><span class="topic-num">6</span> Persistencia de datos (localStorage y sincronización)</li>
+            <li><span class="topic-num">7</span> Interactividad avanzada (bind:value, $bindable)</li>
+            <li><span class="topic-num">8</span> Comunicación entre componentes (eventos y callbacks)</li>
+            <li><span class="topic-num">9</span> Reutilización avanzada (slots y snippets)</li>
+            <li><span class="topic-num">10</span> Optimización de la aplicación (onMount y $effect)</li>
+          </ol>
+        </div>
+
         {#if loadingServer}
           <p class="loading-text">Cargando datos del servidor...</p>
         {:else if slots.remaining > 0}
-          <div class="recommendations">
-            <h2>📌 Recomendaciones importantes</h2>
-            <ul>
-              <li>
-                <strong>⏱ Duración: 90 minutos</strong> → <strong>3 minutos por pregunta</strong> (90 ÷ 30). Si se agota el tiempo de una pregunta, se deja sin responder y avanza automáticamente. Al agotarse el tiempo total se entrega normalmente, sin anulación.
-              </li>
-              <li>
-                <strong>📝 Tipos de preguntas:</strong> <strong>selección única</strong> (10), <strong>selección múltiple</strong> (8),
-                <strong>respuesta abierta</strong> (6) y <strong>asociación de 5 elementos con 5</strong> (6). Sin ejercicios prácticos.
-              </li>
-              <li>
-                <strong>✅ Corrección automática:</strong> selección única, selección múltiple y asociación se califican al finalizar.
-              </li>
-              <li>
-                <strong>⏳ Revisión manual:</strong> las respuestas abiertas serán revisadas y calificadas posteriormente por el docente.
-              </li>
-              <li>
-                <strong>🚫 Sin consultas externas:</strong> No está permitido cambiar de pestaña o ventana. Recibes
-                <strong>hasta 3 advertencias</strong>; en la tercera el examen se <strong>anula</strong> y se califica
-                solo lo respondido hasta ese momento.
-              </li>
-              <li>
-                <strong>✅ Navegación secuencial:</strong> Debes responder cada pregunta para poder avanzar a la siguiente.
-                Puedes volver atrás con el botón Anterior.
-              </li>
-              <li>
-                <strong>📊 Progreso:</strong> Revisa la barra de progreso para saber cuántas preguntas has respondido.
-              </li>
-              <li>
-                <strong>💾 Auto-guardado:</strong> Tus respuestas se guardan automáticamente al responder cada pregunta.
-                Si cierras el examen sin terminar, podrás retomarlo.
-              </li>
-            </ul>
-          </div>
-
-          <div class="exam-topics">
-            <div class="exam-topics-header">
-              <h2>📚 Temáticas del Parcial 2 (Clases 1-10)</h2>
-              <a href="/desarrollo-web-2/actividad-de-la-semana" class="topics-link">Ver explicaciones y ejemplos →</a>
-            </div>
-            <p class="exam-topics-desc">Las 30 preguntas se reparten entre estas diez temáticas de Svelte/SvelteKit. Repásalas en la Actividad de la semana.</p>
-            <ol class="topics-grid">
-              <li><span class="topic-num">1</span> Introducción a conceptos avanzados (rutas y navegación)</li>
-              <li><span class="topic-num">2</span> Profundización en componentes</li>
-              <li><span class="topic-num">3</span> Propiedades en componentes (props)</li>
-              <li><span class="topic-num">4</span> Integración de diseño con CSS puro y variables</li>
-              <li><span class="topic-num">5</span> Buenas prácticas en organización ($lib)</li>
-              <li><span class="topic-num">6</span> Persistencia de datos (localStorage y sincronización)</li>
-              <li><span class="topic-num">7</span> Interactividad avanzada (bind:value, $bindable)</li>
-              <li><span class="topic-num">8</span> Comunicación entre componentes (eventos y callbacks)</li>
-              <li><span class="topic-num">9</span> Reutilización avanzada (slots y snippets)</li>
-              <li><span class="topic-num">10</span> Optimización de la aplicación (onMount y $effect)</li>
-            </ol>
-          </div>
-
           {#if checkingServer}
             <p class="server-check">Verificando conexión con el servidor...</p>
           {:else if !isUnlimited && !serverCheckOk && getAttemptCount() === 0}
@@ -901,7 +901,7 @@
   }
 
   .welcome-card, .finish-card {
-    background: rgba(255, 255, 255, 0.95);
+    background: var(--color-surface);
     backdrop-filter: blur(10px);
     border-radius: 16px;
     padding: 2.5rem;
@@ -956,23 +956,23 @@
     border-radius: 10px;
     padding: 0.75rem;
     text-align: center;
-    background: #f9fafb;
+    background: var(--color-surface-alt);
   }
 
   .attempt-card.available {
     border-color: #22c55e;
-    background: #f0fdf4;
+    background: var(--color-success-bg);
   }
 
   .attempt-card.used {
-    border-color: #e5e7eb;
-    background: #f3f4f6;
+    border-color: var(--color-border);
+    background: var(--color-surface-alt);
     opacity: 0.7;
   }
 
   .attempt-card.blocked {
     border-color: #fca5a5;
-    background: #fef2f2;
+    background: var(--color-error-bg);
     opacity: 0.7;
   }
 
@@ -995,13 +995,13 @@
   }
 
   .attempt-type-badge.prep {
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: var(--color-info-bg);
+    color: var(--color-info-text);
   }
 
   .attempt-type-badge.eval {
-    background: #dcfce7;
-    color: #16a34a;
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
   }
 
   .attempt-status {
@@ -1010,22 +1010,22 @@
   }
 
   .ready-badge {
-    color: #16a34a;
+    color: var(--color-success-text);
   }
 
   .used-badge {
-    color: #4b5563;
+    color: var(--color-text-secondary);
   }
 
   .blocked-badge {
-    color: #dc2626;
+    color: var(--color-error-text);
   }
 
   .window-info {
     font-size: 0.8rem;
     color: #888;
     line-height: 1.6;
-    background: #f8fafc;
+    background: var(--color-surface-alt);
     padding: 0.6rem 0.85rem;
     border-radius: 8px;
   }
@@ -1062,15 +1062,15 @@
   .no-attempts {
     text-align: center;
     padding: 2rem;
-    color: #dc2626;
+    color: var(--color-error-text);
     font-weight: 600;
-    background: #fef2f2;
+    background: var(--color-error-bg);
     border-radius: 10px;
     margin-bottom: 1rem;
   }
 
   .recommendations {
-    background: #f0f7ff;
+    background: var(--color-surface-alt);
     border-radius: 12px;
     padding: 1.5rem;
     margin-bottom: 1.5rem;
@@ -1151,8 +1151,8 @@
   }
 
   .tab-warning-badge {
-    background: #fef3c7;
-    color: #92400e;
+    background: var(--color-warning-bg);
+    color: var(--color-warning-text);
     padding: 0.3rem 0.65rem;
     border-radius: 6px;
     font-size: 0.78rem;
@@ -1163,7 +1163,7 @@
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    background: #f0fdf4;
+    background: var(--color-success-bg);
     padding: 0.5rem 1rem;
     border-radius: 8px;
     font-weight: 700;
@@ -1172,8 +1172,8 @@
   }
 
   .timer-warning {
-    background: #fef2f2;
-    color: #dc2626;
+    background: var(--color-error-bg);
+    color: var(--color-error-text);
     animation: pulse 1s ease-in-out infinite;
   }
 
@@ -1189,7 +1189,7 @@
   .progress-bar-container {
     width: 100%;
     height: 6px;
-    background: #e5e7eb;
+    background: var(--color-surface-alt);
     border-radius: 3px;
     overflow: hidden;
   }
@@ -1211,7 +1211,7 @@
   }
 
 .question-card {
-    background: rgba(255, 255, 255, 0.95);
+    background: var(--color-surface);
     backdrop-filter: blur(10px);
     border-radius: 14px;
     padding: 2rem;
@@ -1236,13 +1236,13 @@
   }
 
   .question-type-badge.mc {
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: var(--color-info-bg);
+    color: var(--color-info-text);
   }
 
   .question-type-badge.open {
-    background: #fef3c7;
-    color: #92400e;
+    background: var(--color-warning-bg);
+    color: var(--color-warning-text);
   }
 
   .question-tema {
@@ -1254,7 +1254,7 @@
   .question-text {
     font-size: 1.05rem;
     line-height: 1.6;
-    color: #1f2937;
+    color: var(--color-text-primary);
     margin: 0 0 1.5rem;
     font-weight: 500;
   }
@@ -1279,13 +1279,13 @@
   }
 
   .option-label:hover {
-    border-color: #93c5fd;
-    background: #f8fafc;
+    border-color: var(--color-border);
+    background: var(--color-surface-alt);
   }
 
   .option-label.selected {
     border-color: var(--color-theme-1, #3b82f6);
-    background: #eff6ff;
+    background: var(--color-info-bg);
   }
 
   .option-label input[type="radio"] {
@@ -1326,7 +1326,7 @@
     padding: 0.7rem 1.5rem;
     border: 2px solid #e5e7eb;
     border-radius: 10px;
-    background: white;
+    background: var(--color-surface);
     font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
@@ -1365,8 +1365,8 @@
   }
 
   .tab-warning {
-    background: #fef3c7;
-    color: #92400e;
+    background: var(--color-warning-bg);
+    color: var(--color-warning-text);
     padding: 0.75rem;
     border-radius: 8px;
     font-size: 0.9rem;
@@ -1379,9 +1379,9 @@
   }
 
   .save-error {
-    background: #fef2f2;
+    background: var(--color-error-bg);
     border: 1px solid #fca5a5;
-    color: #dc2626;
+    color: var(--color-error-text);
     padding: 0.75rem 1rem;
     border-radius: 8px;
     font-size: 0.85rem;
@@ -1414,7 +1414,7 @@
   .summary-value {
     font-size: 1.3rem;
     font-weight: 700;
-    color: #1f2937;
+    color: var(--color-text-primary);
   }
 
   .answers-review {
@@ -1454,7 +1454,7 @@
   }
 
   .score-card {
-    background: #f8fafc;
+    background: var(--color-surface-alt);
     border: 2px solid #e5e7eb;
     border-radius: 12px;
     padding: 1.25rem 1.5rem;
@@ -1486,29 +1486,29 @@
   }
 
   .score-status.auto {
-    background: #dcfce7;
-    color: #16a34a;
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
   }
 
   .score-status.pending {
-    background: #fef3c7;
-    color: #92400e;
+    background: var(--color-warning-bg);
+    color: var(--color-warning-text);
   }
 
   .review-status.unanswered {
-    color: #4b5563;
+    color: var(--color-text-secondary);
   }
 
   .review-status.correct {
-    color: #16a34a;
+    color: var(--color-success-text);
   }
 
   .review-status.incorrect {
-    color: #dc2626;
+    color: var(--color-error-text);
   }
 
   .review-status.pending-review {
-    color: #d97706;
+    color: var(--color-warning-text);
   }
 
   @media (max-width: 600px) {
@@ -1674,15 +1674,15 @@
     margin-bottom: 0.75rem;
   }
 
-  .server-check { background: #eff6ff; color: #1d4ed8; }
-  .server-warning { background: #fef3c7; color: #92400e; }
+  .server-check { background: var(--color-info-bg); color: var(--color-info-text); }
+  .server-warning { background: var(--color-warning-bg); color: var(--color-warning-text); }
 
   .sync-notice {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    background: #fefce8;
+    background: var(--color-warning-bg);
     border: 1px solid #fde68a;
     padding: 0.6rem 1rem;
     border-radius: 8px;
@@ -1705,9 +1705,9 @@
   .sync-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
   .save-success {
-    background: #f0fdf4;
+    background: var(--color-success-bg);
     border: 1px solid #86efac;
-    color: #16a34a;
+    color: var(--color-success-text);
     padding: 0.75rem 1rem;
     border-radius: 8px;
     font-size: 0.85rem;
@@ -1736,38 +1736,38 @@
 
   .start-btn:disabled { opacity: 0.6; cursor: not-allowed; }
   .exam-topics {
-    background: #f8fafc;
+    background: var(--color-surface-alt);
     border: 1px solid #dbeafe;
     border-radius: 12px;
     padding: 1.25rem 1.5rem;
     margin-bottom: 1.5rem;
   }
   .exam-topics-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
-  .exam-topics h2 { font-size: 1.05rem; margin: 0; color: #1e293b; }
-  .topics-link { color: #1d4ed8; font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+  .exam-topics h2 { font-size: 1.05rem; margin: 0; color: var(--color-text-primary); }
+  .topics-link { color: var(--color-info-text); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
   .topics-link:hover { text-decoration: underline; }
-  .exam-topics-desc { font-size: 0.88rem; color: #475569; line-height: 1.5; margin: 0.6rem 0 0.9rem; }
-  .topics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; margin: 0; padding: 0; list-style: none; font-size: 0.86rem; color: #334155; }
+  .exam-topics-desc { font-size: 0.88rem; color: var(--color-text-secondary); line-height: 1.5; margin: 0.6rem 0 0.9rem; }
+  .topics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; margin: 0; padding: 0; list-style: none; font-size: 0.86rem; color: var(--color-text-primary); }
   .topics-grid li { display: flex; gap: 0.5rem; align-items: flex-start; }
-  .topic-num { display: inline-flex; align-items: center; justify-content: center; min-width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #dbeafe; color: #1e40af; font-size: 0.75rem; font-weight: 700; flex: none; }
+  .topic-num { display: inline-flex; align-items: center; justify-content: center; min-width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--color-info-bg); color: var(--color-info-text); font-size: 0.75rem; font-weight: 700; flex: none; }
   @media (max-width: 700px) { .topics-grid { grid-template-columns: 1fr; } }
 
   .question-timer {
     font-variant-numeric: tabular-nums;
     font-weight: 700;
-    color: #1d4ed8;
-    background: #eff6ff;
+    color: var(--color-info-text);
+    background: var(--color-info-bg);
     border: 1px solid #bfdbfe;
     border-radius: 999px;
     padding: 0.3rem 0.7rem;
     font-size: 0.85rem;
   }
-  .question-timer.urgent { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
+  .question-timer.urgent { color: var(--color-error-text); background: var(--color-error-bg); border-color: var(--color-border); }
 
   .annul-banner {
-    background: #fef2f2;
+    background: var(--color-error-bg);
     border: 1px solid #fecaca;
-    color: #991b1b;
+    color: var(--color-error-text);
     border-radius: 10px;
     padding: 0.9rem 1rem;
     margin: 0.75rem 0 1rem;
@@ -1775,11 +1775,11 @@
   }
 
   /* Parcial 2 — nuevos tipos de pregunta */
-  .option-hint { font-size: 0.9rem; color: #4b5563; margin: 0.25rem 0 0.75rem; }
+  .option-hint { font-size: 0.9rem; color: var(--color-text-secondary); margin: 0.25rem 0 0.75rem; }
   .association-grid { display: grid; gap: 0.6rem; margin-top: 0.5rem; }
   .association-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: center; }
-  .association-left { font-weight: 600; color: #1f2937; }
-  .association-select { width: 100%; padding: 0.6rem 0.7rem; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; color: #111827; }
+  .association-left { font-weight: 600; color: var(--color-text-primary); }
+  .association-select { width: 100%; padding: 0.6rem 0.7rem; border: 1px solid #d1d5db; border-radius: 8px; background: var(--color-surface); color: var(--color-text-primary); }
   @media (max-width: 640px) {
     .association-row { grid-template-columns: 1fr; gap: 0.3rem; }
   }

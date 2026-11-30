@@ -123,8 +123,8 @@
   </div>
 
   {#if $currentUser?.role === 'admin'}
-    <div style="padding: 0.75rem 1.5rem; background: #fef3c7; border-radius: 8px; margin-bottom: 1rem; border: 1px solid #fde68a; display: flex; justify-content: flex-end;">
-      <label style="cursor:pointer; font-weight:600; color:#b45309; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
+    <div style="padding: 0.75rem 1.5rem; background: var(--color-warning-bg); border-radius: 8px; margin-bottom: 1rem; border: 1px solid #fde68a; display: flex; justify-content: flex-end;">
+      <label style="cursor:pointer; font-weight:600; color:var(--color-warning-text); font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
         <input type="checkbox" bind:checked={forceEdit} /> 🛠️ Modo Edición (Permitir generar y editar como admin)
       </label>
     </div>
@@ -265,56 +265,56 @@
   .gradesheet-container { font-size: 0.9rem; }
   .filters { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
   .form-group { display: flex; flex-direction: column; gap: 0.25rem; }
-  label { font-weight: 500; color: #475569; font-size: 0.85rem; }
+  label { font-weight: 500; color: var(--color-text-secondary); font-size: 0.85rem; }
   input, select { padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 0.9rem; }
   
-  .card-inline { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem; }
-  .card-inline h4 { margin: 0; color: #0f172a; font-size: 1.1rem; }
+  .card-inline { background: var(--color-surface-alt); border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem; }
+  .card-inline h4 { margin: 0; color: var(--color-text-primary); font-size: 1.1rem; }
   .mb-4 { margin-bottom: 1.5rem; }
   .session-form { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; }
   .mt-auto { margin-top: auto; }
   
-  .record-card { border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; background: white; }
-  .record-header { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
-  .record-info h4 { margin: 0 0 0.25rem; font-size: 1.15rem; color: #0f172a; }
-  .record-info .text-sm { margin: 0; color: #64748b; font-size: 0.85rem; }
+  .record-card { border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; background: var(--color-surface); }
+  .record-header { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; background: var(--color-surface-alt); border-bottom: 1px solid #e2e8f0; }
+  .record-info h4 { margin: 0 0 0.25rem; font-size: 1.15rem; color: var(--color-text-primary); }
+  .record-info .text-sm { margin: 0; color: var(--color-text-secondary); font-size: 0.85rem; }
   
   .table-responsive { overflow-x: auto; }
   table.grades-table { width: 100%; border-collapse: collapse; }
-  th { padding: 0.75rem; color: #334155; font-weight: 600; border: 1px solid #e2e8f0; background: #f8fafc; }
+  th { padding: 0.75rem; color: var(--color-text-primary); font-weight: 600; border: 1px solid #e2e8f0; background: var(--color-surface-alt); }
   td { padding: 0.5rem 0.75rem; border: 1px solid #f1f5f9; }
   
-  .group-header { background: #f1f5f9; border-bottom: 1px solid #cbd5e1; }
-  .def-header { background: #fdf4ff; color: #86198f; }
-  .sub-th { font-size: 0.8rem; color: #64748b; font-weight: 500; }
-  .sub-th.calc { background: #f8fafc; }
+  .group-header { background: var(--color-surface-alt); border-bottom: 1px solid #cbd5e1; }
+  .def-header { background: var(--color-purple-bg); color: var(--color-purple-text); }
+  .sub-th { font-size: 0.8rem; color: var(--color-text-secondary); font-weight: 500; }
+  .sub-th.calc { background: var(--color-surface-alt); }
   
   .center { text-align: center; }
   .input-cell { padding: 0.25rem; }
   .input-cell input { width: 4rem; text-align: center; padding: 0.25rem; border: 1px solid #cbd5e1; border-radius: 4px; font-weight: 600; }
-  .input-cell input:disabled { background: transparent; border-color: transparent; color: #0f172a; }
+  .input-cell input:disabled { background: transparent; border-color: transparent; color: var(--color-text-primary); }
   
-  .calc-cell { background: #f8fafc; color: #64748b; font-weight: 500; font-family: monospace; font-size: 0.95rem; }
-  .def-cell { background: #fdf4ff; font-weight: 700; font-size: 1.05rem; }
+  .calc-cell { background: var(--color-surface-alt); color: var(--color-text-secondary); font-weight: 500; font-family: monospace; font-size: 0.95rem; }
+  .def-cell { background: var(--color-purple-bg); font-weight: 700; font-size: 1.05rem; }
   
-  .def-val.pass { color: #16a34a; }
-  .def-val.fail { color: #dc2626; }
+  .def-val.pass { color: var(--color-success-text); }
+  .def-val.fail { color: var(--color-error-text); }
   
   .record-footer { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-top: 1px solid #e2e8f0; flex-wrap: wrap; gap: 1rem; }
-  .stats { display: flex; gap: 1.5rem; color: #475569; font-size: 0.9rem; }
+  .stats { display: flex; gap: 1.5rem; color: var(--color-text-secondary); font-size: 0.9rem; }
   .actions { display: flex; gap: 1rem; }
   
   .btn { padding: 0.5rem 1rem; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; }
   .btn-primary { background: #7c3aed; color: white; }
-  .btn-outline { background: transparent; border: 1px solid #cbd5e1; color: #475569; }
-  .btn-outline:hover { background: #f8fafc; }
+  .btn-outline { background: transparent; border: 1px solid #cbd5e1; color: var(--color-text-secondary); }
+  .btn-outline:hover { background: var(--color-surface-alt); }
   .btn-purple { background: #9333ea; color: white; }
   .btn-purple:hover:not(:disabled) { background: #7e22ce; }
   .btn-green { background: #16a34a; color: white; }
   .btn-green:hover:not(:disabled) { background: #15803d; }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
   
-  .loading, .empty { text-align: center; color: #64748b; font-style: italic; margin: 2rem 0; }
+  .loading, .empty { text-align: center; color: var(--color-text-secondary); font-style: italic; margin: 2rem 0; }
 
   @media (max-width: 768px) {
     .filters { flex-direction: column; }

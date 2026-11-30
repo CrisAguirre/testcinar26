@@ -644,10 +644,7 @@
           </div>
         {/if}
 
-        {#if loadingServer}
-          <p class="loading-text">Cargando datos del servidor...</p>
-        {:else if slots.remaining > 0}
-          <div class="recommendations">
+        <div class="recommendations">
             <h2>📌 Recomendaciones importantes</h2>
             <ul>
               <li>
@@ -686,9 +683,12 @@
                 <strong>💾 Auto-guardado:</strong> Tus respuestas se guardan automáticamente al responder cada pregunta.
                 Si cierras el examen sin terminar, podrás retomarlo.
               </li>
-            </ul>
-          </div>
+          </ul>
+        </div>
 
+        {#if loadingServer}
+          <p class="loading-text">Cargando datos del servidor...</p>
+        {:else if slots.remaining > 0}
           {#if checkingServer}
             <p class="server-check">Verificando conexión con el servidor...</p>
           {:else if !isUnlimited && !serverCheckOk && getAttemptCount() === 0}
@@ -958,7 +958,7 @@
   }
 
   .welcome-card, .finish-card {
-    background: rgba(255, 255, 255, 0.95);
+    background: var(--color-surface);
     backdrop-filter: blur(10px);
     border-radius: 16px;
     padding: 2.5rem;
@@ -1013,23 +1013,23 @@
     border-radius: 10px;
     padding: 0.75rem;
     text-align: center;
-    background: #f9fafb;
+    background: var(--color-surface-alt);
   }
 
   .attempt-card.available {
     border-color: #22c55e;
-    background: #f0fdf4;
+    background: var(--color-success-bg);
   }
 
   .attempt-card.used {
-    border-color: #e5e7eb;
-    background: #f3f4f6;
+    border-color: var(--color-border);
+    background: var(--color-surface-alt);
     opacity: 0.7;
   }
 
   .attempt-card.blocked {
     border-color: #fca5a5;
-    background: #fef2f2;
+    background: var(--color-error-bg);
     opacity: 0.7;
   }
 
@@ -1052,13 +1052,13 @@
   }
 
   .attempt-type-badge.prep {
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: var(--color-info-bg);
+    color: var(--color-info-text);
   }
 
   .attempt-type-badge.eval {
-    background: #dcfce7;
-    color: #16a34a;
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
   }
 
   .attempt-status {
@@ -1067,22 +1067,22 @@
   }
 
   .ready-badge {
-    color: #16a34a;
+    color: var(--color-success-text);
   }
 
   .used-badge {
-    color: #4b5563;
+    color: var(--color-text-secondary);
   }
 
   .blocked-badge {
-    color: #dc2626;
+    color: var(--color-error-text);
   }
 
   .window-info {
     font-size: 0.8rem;
     color: #888;
     line-height: 1.6;
-    background: #f8fafc;
+    background: var(--color-surface-alt);
     padding: 0.6rem 0.85rem;
     border-radius: 8px;
   }
@@ -1119,15 +1119,15 @@
   .no-attempts {
     text-align: center;
     padding: 2rem;
-    color: #dc2626;
+    color: var(--color-error-text);
     font-weight: 600;
-    background: #fef2f2;
+    background: var(--color-error-bg);
     border-radius: 10px;
     margin-bottom: 1rem;
   }
 
   .recommendations {
-    background: #f0f7ff;
+    background: var(--color-surface-alt);
     border-radius: 12px;
     padding: 1.5rem;
     margin-bottom: 1.5rem;
@@ -1208,8 +1208,8 @@
   }
 
   .tab-warning-badge {
-    background: #fef3c7;
-    color: #92400e;
+    background: var(--color-warning-bg);
+    color: var(--color-warning-text);
     padding: 0.3rem 0.65rem;
     border-radius: 6px;
     font-size: 0.78rem;
@@ -1220,7 +1220,7 @@
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    background: #f0fdf4;
+    background: var(--color-success-bg);
     padding: 0.5rem 1rem;
     border-radius: 8px;
     font-weight: 700;
@@ -1229,8 +1229,8 @@
   }
 
   .timer-warning {
-    background: #fef2f2;
-    color: #dc2626;
+    background: var(--color-error-bg);
+    color: var(--color-error-text);
     animation: pulse 1s ease-in-out infinite;
   }
 
@@ -1246,7 +1246,7 @@
   .progress-bar-container {
     width: 100%;
     height: 6px;
-    background: #e5e7eb;
+    background: var(--color-surface-alt);
     border-radius: 3px;
     overflow: hidden;
   }
@@ -1268,7 +1268,7 @@
   }
 
 .question-card {
-    background: rgba(255, 255, 255, 0.95);
+    background: var(--color-surface);
     backdrop-filter: blur(10px);
     border-radius: 14px;
     padding: 2rem;
@@ -1293,13 +1293,13 @@
   }
 
   .question-type-badge.mc {
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: var(--color-info-bg);
+    color: var(--color-info-text);
   }
 
   .question-type-badge.open {
-    background: #fef3c7;
-    color: #92400e;
+    background: var(--color-warning-bg);
+    color: var(--color-warning-text);
   }
 
   .question-tema {
@@ -1311,7 +1311,7 @@
   .question-text {
     font-size: 1.05rem;
     line-height: 1.6;
-    color: #1f2937;
+    color: var(--color-text-primary);
     margin: 0 0 1.5rem;
     font-weight: 500;
   }
@@ -1336,13 +1336,13 @@
   }
 
   .option-label:hover {
-    border-color: #93c5fd;
-    background: #f8fafc;
+    border-color: var(--color-border);
+    background: var(--color-surface-alt);
   }
 
   .option-label.selected {
     border-color: var(--color-theme-1, #3b82f6);
-    background: #eff6ff;
+    background: var(--color-info-bg);
   }
 
   .option-label input[type="radio"] {
@@ -1383,7 +1383,7 @@
     padding: 0.7rem 1.5rem;
     border: 2px solid #e5e7eb;
     border-radius: 10px;
-    background: white;
+    background: var(--color-surface);
     font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
@@ -1422,8 +1422,8 @@
   }
 
   .tab-warning {
-    background: #fef3c7;
-    color: #92400e;
+    background: var(--color-warning-bg);
+    color: var(--color-warning-text);
     padding: 0.75rem;
     border-radius: 8px;
     font-size: 0.9rem;
@@ -1436,9 +1436,9 @@
   }
 
   .save-error {
-    background: #fef2f2;
+    background: var(--color-error-bg);
     border: 1px solid #fca5a5;
-    color: #dc2626;
+    color: var(--color-error-text);
     padding: 0.75rem 1rem;
     border-radius: 8px;
     font-size: 0.85rem;
@@ -1471,7 +1471,7 @@
   .summary-value {
     font-size: 1.3rem;
     font-weight: 700;
-    color: #1f2937;
+    color: var(--color-text-primary);
   }
 
   .answers-review {
@@ -1511,7 +1511,7 @@
   }
 
   .score-card {
-    background: #f8fafc;
+    background: var(--color-surface-alt);
     border: 2px solid #e5e7eb;
     border-radius: 12px;
     padding: 1.25rem 1.5rem;
@@ -1543,29 +1543,29 @@
   }
 
   .score-status.auto {
-    background: #dcfce7;
-    color: #16a34a;
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
   }
 
   .score-status.pending {
-    background: #fef3c7;
-    color: #92400e;
+    background: var(--color-warning-bg);
+    color: var(--color-warning-text);
   }
 
   .review-status.unanswered {
-    color: #4b5563;
+    color: var(--color-text-secondary);
   }
 
   .review-status.correct {
-    color: #16a34a;
+    color: var(--color-success-text);
   }
 
   .review-status.incorrect {
-    color: #dc2626;
+    color: var(--color-error-text);
   }
 
   .review-status.pending-review {
-    color: #d97706;
+    color: var(--color-warning-text);
   }
 
   @media (max-width: 600px) {
@@ -1731,15 +1731,15 @@
     margin-bottom: 0.75rem;
   }
 
-  .server-check { background: #eff6ff; color: #1d4ed8; }
-  .server-warning { background: #fef3c7; color: #92400e; }
+  .server-check { background: var(--color-info-bg); color: var(--color-info-text); }
+  .server-warning { background: var(--color-warning-bg); color: var(--color-warning-text); }
 
   .sync-notice {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    background: #fefce8;
+    background: var(--color-warning-bg);
     border: 1px solid #fde68a;
     padding: 0.6rem 1rem;
     border-radius: 8px;
@@ -1762,9 +1762,9 @@
   .sync-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
   .save-success {
-    background: #f0fdf4;
+    background: var(--color-success-bg);
     border: 1px solid #86efac;
-    color: #16a34a;
+    color: var(--color-success-text);
     padding: 0.75rem 1rem;
     border-radius: 8px;
     font-size: 0.85rem;
@@ -1795,8 +1795,8 @@
   .optional-badge {
     font-size: 0.78rem;
     font-weight: 700;
-    color: #92400e;
-    background: #fef3c7;
+    color: var(--color-warning-text);
+    background: var(--color-warning-bg);
     border: 1px solid #fcd34d;
     border-radius: 999px;
     padding: 0.25rem 0.6rem;
@@ -1805,19 +1805,19 @@
   .question-timer {
     font-variant-numeric: tabular-nums;
     font-weight: 700;
-    color: #1d4ed8;
-    background: #eff6ff;
+    color: var(--color-info-text);
+    background: var(--color-info-bg);
     border: 1px solid #bfdbfe;
     border-radius: 999px;
     padding: 0.3rem 0.7rem;
     font-size: 0.85rem;
   }
-  .question-timer.urgent { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
+  .question-timer.urgent { color: var(--color-error-text); background: var(--color-error-bg); border-color: var(--color-border); }
 
   .annul-banner {
-    background: #fef2f2;
+    background: var(--color-error-bg);
     border: 1px solid #fecaca;
-    color: #991b1b;
+    color: var(--color-error-text);
     border-radius: 10px;
     padding: 0.9rem 1rem;
     margin: 0.75rem 0 1rem;
@@ -1825,15 +1825,15 @@
   }
 
   /* Parcial 2 — nuevos tipos de pregunta */
-  .option-hint { font-size: 0.9rem; color: #4b5563; margin: 0.25rem 0 0.75rem; }
+  .option-hint { font-size: 0.9rem; color: var(--color-text-secondary); margin: 0.25rem 0 0.75rem; }
   .association-grid { display: grid; gap: 0.6rem; margin-top: 0.5rem; }
   .association-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: center; }
-  .association-left { font-weight: 600; color: #1f2937; }
-  .association-select { width: 100%; padding: 0.6rem 0.7rem; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; color: #111827; }
-  .dfd-upload { display: grid; gap: 0.6rem; padding: 1rem; border: 1px dashed #93c5fd; border-radius: 10px; background: #f8fafc; }
+  .association-left { font-weight: 600; color: var(--color-text-primary); }
+  .association-select { width: 100%; padding: 0.6rem 0.7rem; border: 1px solid #d1d5db; border-radius: 8px; background: var(--color-surface); color: var(--color-text-primary); }
+  .dfd-upload { display: grid; gap: 0.6rem; padding: 1rem; border: 1px dashed #93c5fd; border-radius: 10px; background: var(--color-surface-alt); }
   .dfd-file-name { font-weight: 600; }
-  .dfd-status.ok { color: #15803d; }
-  .dfd-status.error { color: #b91c1c; }
+  .dfd-status.ok { color: var(--color-success-text); }
+  .dfd-status.error { color: var(--color-error-text); }
   @media (max-width: 640px) {
     .association-row { grid-template-columns: 1fr; gap: 0.3rem; }
   }

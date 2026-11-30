@@ -264,7 +264,7 @@
     height: var(--size);
     left: var(--x);
     top: var(--y);
-    background: rgba(255,255,255,0.25);
+    background: var(--color-surface);
     border-radius: 50%;
     animation: particleDrift var(--duration) ease-in-out infinite alternate;
     animation-delay: var(--delay);
@@ -287,9 +287,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background: rgba(255,255,255,0.08);
+    background: var(--color-surface);
     border: 1px solid rgba(255,255,255,0.15);
-    color: rgba(255,255,255,0.75);
+    color: var(--color-surface);
     padding: 0.4rem 1rem;
     border-radius: 20px;
     font-size: 0.82rem;
@@ -298,8 +298,8 @@
     margin-bottom: 0.5rem;
   }
   .back-btn:hover {
-    background: rgba(255,255,255,0.18);
-    border-color: rgba(255,255,255,0.35);
+    background: var(--color-surface);
+    border-color: var(--color-surface);
     color: white;
     transform: translateY(-1px);
     box-shadow: 0 4px 20px rgba(0,0,0,0.2);
@@ -337,7 +337,7 @@
 
   .hero-sub {
     font-size: 0.75rem;
-    color: rgba(255,255,255,0.65);
+    color: var(--color-surface);
     margin: 0 0 0.75rem;
   }
 
@@ -364,18 +364,18 @@
     border: 2px solid transparent;
     border-radius: 12px;
     font-size: 0.9rem;
-    background: rgba(255,255,255,0.1);
+    background: var(--color-surface);
     color: white;
     outline: none;
     transition: all 0.35s ease;
     box-sizing: border-box;
   }
   .search-input::placeholder {
-    color: rgba(255,255,255,0.4);
+    color: var(--color-surface);
   }
   .search-input:focus {
-    background: rgba(255,255,255,0.18);
-    border-color: rgba(255,255,255,0.35);
+    background: var(--color-surface);
+    border-color: var(--color-surface);
     box-shadow:
       0 0 0 3px rgba(59,130,246,0.2),
       0 8px 32px rgba(0,0,0,0.15);
@@ -387,9 +387,9 @@
     right: 0.75rem;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(255,255,255,0.12);
+    background: var(--color-surface);
     border: none;
-    color: rgba(255,255,255,0.6);
+    color: var(--color-surface);
     width: 28px;
     height: 28px;
     border-radius: 50%;
@@ -401,7 +401,7 @@
     transition: all 0.25s ease;
   }
   .search-clear:hover {
-    background: rgba(255,255,255,0.25);
+    background: var(--color-surface);
     color: white;
     transform: translateY(-50%) scale(1.1);
   }
@@ -509,7 +509,7 @@
     align-items: center;
     gap: 1rem;
     padding: 0.85rem 1.1rem;
-    background: white;
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     text-decoration: none;
@@ -629,17 +629,17 @@
     transform: scale(1.08);
   }
 
-  .tag-svelte { background: #dbeafe; color: #1d4ed8; }
-  .tag-video { background: #fce7f3; color: #be185d; }
-  .tag-ref { background: #e0e7ff; color: #4338ca; }
-  .tag-ai { background: #ede9fe; color: #6d28d9; }
-  .tag-git { background: #fef3c7; color: #92400e; }
-  .tag-pdf { background: #fee2e2; color: #b91c1c; }
-  .tag-seo { background: #d1fae5; color: #047857; }
-  .tag-opt { background: #f3e8ff; color: #7c3aed; }
-  .tag-practice { background: #ffedd5; color: #c2410c; }
-  .tag-tool { background: #e0f2fe; color: #0369a1; }
-  .tag-gh { background: #f3f4f6; color: #374151; }
+  .tag-svelte { background: var(--color-info-bg); color: var(--color-info-text); }
+  .tag-video { background: var(--color-purple-bg); color: var(--color-purple-text); }
+  .tag-ref { background: var(--color-info-bg); color: var(--color-info-text); }
+  .tag-ai { background: var(--color-purple-bg); color: var(--color-purple-text); }
+  .tag-git { background: var(--color-warning-bg); color: var(--color-warning-text); }
+  .tag-pdf { background: var(--color-error-bg); color: var(--color-error-text); }
+  .tag-seo { background: var(--color-success-bg); color: var(--color-success-text); }
+  .tag-opt { background: var(--color-purple-bg); color: var(--color-purple-text); }
+  .tag-practice { background: var(--color-warning-bg); color: var(--color-warning-text); }
+  .tag-tool { background: var(--color-info-bg); color: var(--color-info-text); }
+  .tag-gh { background: var(--color-surface-alt); color: var(--color-text-primary); }
 
   .link-arrow {
     font-size: 1rem;

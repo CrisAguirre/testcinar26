@@ -472,7 +472,7 @@
   }
 
   .modal {
-    background: white;
+    background: var(--color-surface);
     border-radius: 12px;
     padding: 2rem;
     width: 100%;
@@ -570,13 +570,13 @@
   }
 
   .badge-mc {
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: var(--color-info-bg);
+    color: var(--color-info-text);
   }
 
   .badge-open {
-    background: #fef3c7;
-    color: #92400e;
+    background: var(--color-warning-bg);
+    color: var(--color-warning-text);
   }
 
   .detail-q-tema {
@@ -686,7 +686,7 @@
     color: var(--color-warning);
     font-weight: 600;
     padding: 0.4rem 0.65rem;
-    background: #fef3c7;
+    background: var(--color-warning-bg);
     border-radius: var(--radius-sm);
     display: inline-block;
   }

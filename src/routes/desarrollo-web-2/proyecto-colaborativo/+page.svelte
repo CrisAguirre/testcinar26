@@ -332,7 +332,7 @@
     gap: 0.4rem;
     background: transparent;
     border: none;
-    color: #64748b;
+    color: var(--color-text-secondary);
     padding: 0;
     font-size: 0.85rem;
     font-weight: 500;
@@ -342,7 +342,7 @@
   }
 
   .back-btn:hover {
-    color: #DC2626;
+    color: var(--color-error-text);
   }
 
   .hero {
@@ -358,8 +358,8 @@
     display: inline-block;
     font-size: 0.78rem;
     font-weight: 700;
-    color: #b91c1c;
-    background: white;
+    color: var(--color-error-text);
+    background: var(--color-surface);
     border: 1px solid #fecaca;
     padding: 0.3rem 0.9rem;
     border-radius: 999px;
@@ -368,19 +368,19 @@
 
   .hero h1 {
     font-size: 2.5rem;
-    color: #0f172a;
+    color: var(--color-text-primary);
     margin: 0 0 0.75rem 0;
     letter-spacing: -0.03em;
   }
 
   .hero h1 span {
-    color: #DC2626;
+    color: var(--color-error-text);
     background: linear-gradient(135deg, #DC2626, #f87171);
-    color: #0f172a;
+    color: var(--color-text-primary);
   }
 
   .hero p {
-    color: #475569;
+    color: var(--color-text-secondary);
     font-size: 1.05rem;
     max-width: 720px;
     margin: 0 auto 1.25rem;
@@ -397,8 +397,8 @@
   .hero-meta span {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #334155;
-    background: white;
+    color: var(--color-text-primary);
+    background: var(--color-surface);
     border: 1px solid #e2e8f0;
     border-radius: 999px;
     padding: 0.35rem 0.85rem;
@@ -410,7 +410,7 @@
 
   .block h2 {
     font-size: 1.4rem;
-    color: #1e293b;
+    color: var(--color-text-primary);
     margin: 0.35rem 0 1rem 0;
   }
 
@@ -419,7 +419,7 @@
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #DC2626;
+    color: var(--color-error-text);
   }
 
   .stack-grid {
@@ -429,7 +429,7 @@
   }
 
   .stack-card {
-    background: white;
+    background: var(--color-surface);
     border: 1px solid #e2e8f0;
     border-radius: 16px;
     padding: 1.5rem;
@@ -450,7 +450,7 @@
 
   .stack-card h3 {
     margin: 0 0 0.5rem 0;
-    color: #334155;
+    color: var(--color-text-primary);
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -463,14 +463,14 @@
   }
 
   .svelte p { color: #ff3e00; }
-  .node p { color: #16a34a; }
+  .node p { color: var(--color-success-text); }
   .mongo p { color: #0d9488; }
 
   .stack-note {
     display: block;
     margin-top: 0.5rem;
     font-size: 0.78rem;
-    color: #64748b;
+    color: var(--color-text-secondary);
     font-weight: 500;
   }
 
@@ -507,12 +507,12 @@
 
   .timeline-section h2 {
     font-size: 1.4rem;
-    color: #1e293b;
+    color: var(--color-text-primary);
     margin: 0.35rem 0 1rem 0;
   }
 
   .roles-intro {
-    color: #475569;
+    color: var(--color-text-secondary);
     line-height: 1.6;
     margin: 0 0 1.5rem 0;
   }
@@ -530,7 +530,7 @@
   }
 
   .role-card {
-    background: white;
+    background: var(--color-surface);
     border: 1px solid #e2e8f0;
     border-radius: 14px;
     padding: 1.1rem 1.2rem;
@@ -557,17 +557,17 @@
     padding: 0.5rem 0.9rem;
     border-radius: 999px;
     border: 1px solid #e2e8f0;
-    background: white;
+    background: var(--color-surface);
     font-size: 0.82rem;
     font-weight: 700;
-    color: #475569;
+    color: var(--color-text-secondary);
     cursor: pointer;
     transition: all 0.2s;
   }
 
   .role-tab:hover {
     border-color: #fca5a5;
-    color: #0f172a;
+    color: var(--color-text-primary);
   }
 
   .role-tab.active {
@@ -588,8 +588,8 @@
     margin-left: auto;
     font-size: 0.72rem;
     font-weight: 700;
-    color: #1d4ed8;
-    background: #eff6ff;
+    color: var(--color-info-text);
+    background: var(--color-info-bg);
     border: 1px solid #bfdbfe;
     padding: 0.2rem 0.65rem;
     border-radius: 999px;
@@ -610,18 +610,18 @@
   .role-card h3 {
     margin: 0;
     font-size: 1rem;
-    color: #0f172a;
+    color: var(--color-text-primary);
   }
 
   .role-who {
     font-size: 0.78rem;
-    color: #64748b;
+    color: var(--color-text-secondary);
     font-weight: 600;
   }
 
   .role-focus {
     font-size: 0.88rem;
-    color: #334155;
+    color: var(--color-text-primary);
     margin: 0 0 0.6rem 0;
     line-height: 1.5;
   }
@@ -629,7 +629,7 @@
   .role-card ul {
     margin: 0;
     padding-left: 1.1rem;
-    color: #475569;
+    color: var(--color-text-secondary);
     font-size: 0.85rem;
     line-height: 1.55;
   }
@@ -650,7 +650,7 @@
     top: 0;
     bottom: 0;
     width: 2px;
-    background: #e2e8f0;
+    background: var(--color-surface-alt);
   }
 
   .timeline-item {
@@ -666,19 +666,19 @@
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: white;
+    background: var(--color-surface);
     border: 3px solid #cbd5e1;
     transition: all 0.2s;
   }
 
   .timeline-item.active .timeline-marker {
     border-color: #DC2626;
-    background: #fef2f2;
+    background: var(--color-error-bg);
     transform: scale(1.2);
   }
 
   .timeline-content {
-    background: white;
+    background: var(--color-surface);
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     overflow: hidden;
@@ -695,13 +695,13 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #f8fafc;
+    background: var(--color-surface-alt);
   }
 
   .timeline-header h3 {
     margin: 0;
     font-size: 1.1rem;
-    color: #0f172a;
+    color: var(--color-text-primary);
   }
 
   .chevron {
@@ -716,13 +716,13 @@
 
   .timeline-body {
     padding: 0 1.5rem 1.5rem 1.5rem;
-    background: white;
+    background: var(--color-surface);
   }
 
   .timeline-body ul {
     margin: 1rem 0 0 0;
     padding-left: 1.25rem;
-    color: #475569;
+    color: var(--color-text-secondary);
     line-height: 1.6;
   }
 
@@ -741,7 +741,7 @@
   }
 
   .info-card {
-    background: white;
+    background: var(--color-surface);
     border-radius: 16px;
     padding: 1.5rem;
     border: 1px solid #e2e8f0;
@@ -764,7 +764,7 @@
   }
 
   .info-card code {
-    background: #f1f5f9;
+    background: var(--color-surface-alt);
     padding: 0.1rem 0.35rem;
     border-radius: 6px;
     font-size: 0.8rem;
@@ -780,7 +780,7 @@
   .card-header h3 {
     margin: 0;
     font-size: 1.15rem;
-    color: #0f172a;
+    color: var(--color-text-primary);
   }
 
   .card-icon {
@@ -790,7 +790,7 @@
   .info-card ul {
     margin: 0;
     padding-left: 1.25rem;
-    color: #475569;
+    color: var(--color-text-secondary);
     line-height: 1.6;
     font-size: 0.95rem;
   }
@@ -812,7 +812,7 @@
   }
 
   .req-col {
-    background: white;
+    background: var(--color-surface);
     border: 1px solid #e2e8f0;
     border-radius: 16px;
     padding: 1.5rem;
@@ -822,7 +822,7 @@
   .req-col h3 {
     margin: 0 0 1rem 0;
     font-size: 1.05rem;
-    color: #0f172a;
+    color: var(--color-text-primary);
   }
 
   .req-list {
@@ -836,20 +836,20 @@
 
   .req-list li {
     font-size: 0.88rem;
-    color: #475569;
+    color: var(--color-text-secondary);
     line-height: 1.55;
   }
 
   .req-list li strong {
-    color: #1e293b;
+    color: var(--color-text-primary);
   }
 
   .req-id {
     display: inline-block;
     font-size: 0.7rem;
     font-weight: 800;
-    color: #1d4ed8;
-    background: #eff6ff;
+    color: var(--color-info-text);
+    background: var(--color-info-bg);
     border: 1px solid #bfdbfe;
     padding: 0.1rem 0.5rem;
     border-radius: 999px;
@@ -858,8 +858,8 @@
   }
 
   .req-id.rnf {
-    color: #6d28d9;
-    background: #f5f3ff;
+    color: var(--color-purple-text);
+    background: var(--color-purple-bg);
     border-color: #ddd6fe;
   }
 </style>

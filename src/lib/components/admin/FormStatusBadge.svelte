@@ -36,10 +36,10 @@
   
   .icon { font-size: 0.8rem; }
   
-  .badge-blue { background: #e0f2fe; color: #0369a1; }
-  .badge-yellow { background: #fef9c3; color: #854d0e; }
-  .badge-green { background: #dcfce7; color: #166534; }
-  .badge-red { background: #fef2f2; color: #991b1b; }
-  .badge-gray { background: #f1f5f9; color: #475569; }
-  .badge-purple { background: #f3e8ff; color: #6b21a8; }
+  .badge-blue { background: var(--color-info-bg); color: var(--color-info-text); }
+  .badge-yellow { background: var(--color-warning-bg); color: var(--color-warning-text); }
+  .badge-green { background: var(--color-success-bg); color: var(--color-success-text); }
+  .badge-red { background: var(--color-error-bg); color: var(--color-error-text); }
+  .badge-gray { background: var(--color-surface-alt); color: var(--color-text-secondary); }
+  .badge-purple { background: var(--color-purple-bg); color: var(--color-purple-text); }
 </style>

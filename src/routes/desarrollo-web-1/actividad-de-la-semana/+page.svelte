@@ -140,7 +140,7 @@
   }
 
   .card {
-    background: white;
+    background: var(--color-surface);
     border-radius: 12px;
     padding: 1.5rem;
     box-shadow: 0 2px 12px rgba(0,0,0,0.06);
@@ -157,20 +157,20 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #1d4ed8;
+    color: var(--color-info-text);
     margin-bottom: 0.3rem;
   }
 
   .card-header h2 {
     margin: 0;
     font-size: 1.1rem;
-    color: #1e293b;
+    color: var(--color-text-primary);
   }
 
   .card-text {
     font-size: 0.92rem;
     line-height: 1.6;
-    color: #475569;
+    color: var(--color-text-secondary);
     margin: 0;
   }
 
@@ -200,7 +200,7 @@
   .video-caption {
     text-align: center;
     font-size: 0.85rem;
-    color: #64748b;
+    color: var(--color-text-secondary);
     margin: 0.6rem 0 0;
   }
 
@@ -211,7 +211,7 @@
   .steps h2 {
     font-size: 1.15rem;
     margin: 0 0 1rem;
-    color: #1e293b;
+    color: var(--color-text-primary);
   }
 
   .steps-grid {
@@ -221,7 +221,7 @@
   }
 
   .step-card {
-    background: white;
+    background: var(--color-surface);
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     padding: 1.15rem;
@@ -230,7 +230,7 @@
   }
 
   .step-card:hover {
-    border-color: #93c5fd;
+    border-color: var(--color-border);
     box-shadow: 0 2px 12px rgba(59,130,246,0.1);
   }
 
@@ -251,35 +251,35 @@
   .step-card h3 {
     margin: 0 0 0.35rem;
     font-size: 0.95rem;
-    color: #1e293b;
+    color: var(--color-text-primary);
   }
 
   .step-card p {
     margin: 0;
     font-size: 0.82rem;
     line-height: 1.5;
-    color: #64748b;
+    color: var(--color-text-secondary);
   }
 
   .step-card a {
-    color: #1d4ed8;
+    color: var(--color-info-text);
     text-decoration: underline;
   }
 
   .inline-code {
-    background: #f1f5f9;
+    background: var(--color-surface-alt);
     padding: 0.15rem 0.45rem;
     border-radius: 4px;
     font-size: 0.82rem;
     font-family: 'Fira Mono', monospace;
-    color: #dc2626;
+    color: var(--color-error-text);
   }
 
   .info-box {
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
-    background: #fefce8;
+    background: var(--color-warning-bg);
     border: 1px solid #fde68a;
     border-radius: 10px;
     padding: 1rem 1.25rem;
@@ -296,7 +296,7 @@
     margin: 0;
     font-size: 0.88rem;
     line-height: 1.5;
-    color: #713f12;
+    color: var(--color-warning-text);
   }
 
   @media (max-width: 600px) {

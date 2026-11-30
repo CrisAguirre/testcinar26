@@ -204,7 +204,7 @@
 
   .banner-desc {
     font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.75);
+    color: var(--color-surface);
     margin: 0;
     animation: descFadeIn 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
@@ -218,9 +218,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--color-surface);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--color-surface);
     padding: 0.4rem 1rem;
     border-radius: 20px;
     font-size: 0.82rem;
@@ -231,8 +231,8 @@
 
   .back-btn:hover {
     color: white;
-    border-color: rgba(255, 255, 255, 0.5);
-    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--color-surface);
+    background: var(--color-surface);
     transform: translateX(-3px);
   }
 
@@ -252,7 +252,7 @@
     position: absolute;
     font-family: 'Fira Mono', 'Courier New', monospace;
     font-weight: 700;
-    color: rgba(255, 255, 255, 0.08);
+    color: var(--color-surface);
     pointer-events: none;
     user-select: none;
     font-size: 1rem;
@@ -281,9 +281,9 @@
   }
 
   .lock-banner {
-    background: #fffbeb;
+    background: var(--color-warning-bg);
     border: 1px solid #fde68a;
-    color: #92400e;
+    color: var(--color-warning-text);
     font-size: 0.85rem;
     font-weight: 600;
     border-radius: 12px;

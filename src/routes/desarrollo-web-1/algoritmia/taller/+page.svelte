@@ -718,7 +718,7 @@
   }
 
   .welcome-card, .finish-card {
-    background: rgba(255, 255, 255, 0.95);
+    background: var(--color-surface);
     backdrop-filter: blur(10px);
     border-radius: 16px;
     padding: 2.5rem;
@@ -762,12 +762,12 @@
 
   .finalized-notice h2 {
     font-size: 1.5rem;
-    color: #991b1b;
+    color: var(--color-error-text);
     margin: 0 0 0.75rem;
   }
 
   .finalized-notice p {
-    color: #7f1d1d;
+    color: var(--color-error-text);
     font-size: 1rem;
     margin: 0 0 0.5rem;
     line-height: 1.5;
@@ -775,7 +775,7 @@
 
   .finalized-note {
     font-size: 0.9rem;
-    color: #b91c1c;
+    color: var(--color-error-text);
     font-style: italic;
     margin-top: 1rem;
   }
@@ -802,7 +802,7 @@
   }
 
   .attempt-card {
-    background: #f8fafc;
+    background: var(--color-surface-alt);
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     padding: 1rem;
@@ -814,13 +814,13 @@
     overflow: hidden;
   }
   .attempt-card.available {
-    border-color: #93c5fd;
-    background: #eff6ff;
+    border-color: var(--color-border);
+    background: var(--color-info-bg);
   }
   .attempt-card.used { opacity: 0.6; }
-  .attempt-card.blocked { opacity: 0.5; background: #f1f5f9; }
+  .attempt-card.blocked { opacity: 0.5; background: var(--color-surface-alt); }
 
-  .attempt-number { font-weight: 700; font-size: 0.95rem; color: #1e293b; }
+  .attempt-number { font-weight: 700; font-size: 0.95rem; color: var(--color-text-primary); }
 
   .attempt-type-badge {
     font-size: 0.7rem;
@@ -829,19 +829,19 @@
     padding: 0.2rem 0.5rem;
     border-radius: 12px;
   }
-  .prep { background: #e0e7ff; color: #4338ca; }
-  .eval { background: #ffedd5; color: #c2410c; }
+  .prep { background: var(--color-info-bg); color: var(--color-info-text); }
+  .eval { background: var(--color-warning-bg); color: var(--color-warning-text); }
 
-  .ready-badge { color: #2563eb; font-weight: 700; font-size: 0.8rem; }
-  .used-badge { color: #16a34a; font-weight: 700; font-size: 0.8rem; }
-  .blocked-badge { color: #64748b; font-weight: 700; font-size: 0.8rem; }
+  .ready-badge { color: var(--color-info-text); font-weight: 700; font-size: 0.8rem; }
+  .used-badge { color: var(--color-success-text); font-weight: 700; font-size: 0.8rem; }
+  .blocked-badge { color: var(--color-text-secondary); font-weight: 700; font-size: 0.8rem; }
 
   .window-info {
-    background: #f1f5f9;
+    background: var(--color-surface-alt);
     padding: 0.75rem 1rem;
     border-radius: 8px;
     font-size: 0.85rem;
-    color: #475569;
+    color: var(--color-text-secondary);
     line-height: 1.5;
   }
 
@@ -861,7 +861,7 @@
   .start-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
   .recommendations {
-    background: #f8fafc;
+    background: var(--color-surface-alt);
     border-radius: 12px;
     padding: 1.5rem;
     margin-bottom: 1.5rem;
@@ -881,14 +881,14 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: white;
+    background: var(--color-surface);
     padding: 1.25rem 1.5rem;
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
   }
 
   .exam-header-left h1 { font-size: 1.2rem; margin: 0 0 0.2rem; }
-  .question-counter { font-size: 0.85rem; color: #64748b; font-weight: 600; }
+  .question-counter { font-size: 0.85rem; color: var(--color-text-secondary); font-weight: 600; }
 
   .exam-header-right {
     display: flex;
@@ -897,8 +897,8 @@
   }
 
   .tab-warning-badge {
-    background: #fef2f2;
-    color: #ef4444;
+    background: var(--color-error-bg);
+    color: var(--color-error-text);
     padding: 0.3rem 0.6rem;
     border-radius: 20px;
     font-size: 0.75rem;
@@ -910,20 +910,20 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    background: #f1f5f9;
+    background: var(--color-surface-alt);
     padding: 0.5rem 1rem;
     border-radius: 8px;
     font-family: monospace;
     font-size: 1.2rem;
     font-weight: 700;
-    color: #334155;
+    color: var(--color-text-primary);
   }
-  .timer-warning { background: #fef2f2; color: #ef4444; animation: pulse 1s infinite; }
+  .timer-warning { background: var(--color-error-bg); color: var(--color-error-text); animation: pulse 1s infinite; }
   @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
 
   .progress-bar-container {
     height: 6px;
-    background: #e2e8f0;
+    background: var(--color-surface-alt);
     border-radius: 3px;
     overflow: hidden;
   }
@@ -936,7 +936,7 @@
   }
 
   .question-card {
-    background: white;
+    background: var(--color-surface);
     padding: 2rem;
     border-radius: 12px;
     box-shadow: 0 2px 12px rgba(0,0,0,0.05);
@@ -945,7 +945,7 @@
   .question-text {
     font-size: 1.1rem;
     line-height: 1.6;
-    color: #1e293b;
+    color: var(--color-text-primary);
     margin: 0 0 1.5rem;
     font-weight: 500;
   }
@@ -965,13 +965,13 @@
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s;
-    background: #fff;
+    background: var(--color-surface);
   }
-  .option-label:hover { border-color: #cbd5e1; background: #f8fafc; }
-  .option-label.selected { border-color: var(--color-theme-1, #3b82f6); background: #eff6ff; }
+  .option-label:hover { border-color: var(--color-border); background: var(--color-surface-alt); }
+  .option-label.selected { border-color: var(--color-theme-1, #3b82f6); background: var(--color-info-bg); }
   
   .option-label input { margin-top: 0.2rem; }
-  .option-text { font-size: 1rem; color: #334155; line-height: 1.4; }
+  .option-text { font-size: 1rem; color: var(--color-text-primary); line-height: 1.4; }
 
   .exam-actions {
     display: flex;
@@ -988,11 +988,11 @@
     transition: all 0.2s;
   }
   .nav-btn {
-    background: white;
+    background: var(--color-surface);
     border: 2px solid #e2e8f0;
-    color: #475569;
+    color: var(--color-text-secondary);
   }
-  .nav-btn:hover:not(:disabled) { border-color: #cbd5e1; background: #f8fafc; }
+  .nav-btn:hover:not(:disabled) { border-color: var(--color-border); background: var(--color-surface-alt); }
   .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
   .submit-btn {
@@ -1003,28 +1003,28 @@
   .submit-btn:hover { background: #059669; }
 
   .score-section { display: flex; gap: 1rem; margin-bottom: 2rem; justify-content: center; }
-  .score-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; text-align: center; flex: 1; }
-  .score-value { font-size: 2.5rem; font-weight: 800; color: #0f172a; line-height: 1; margin-bottom: 0.5rem; }
-  .score-label { font-size: 0.9rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .score-card { background: var(--color-surface-alt); border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; text-align: center; flex: 1; }
+  .score-value { font-size: 2.5rem; font-weight: 800; color: var(--color-text-primary); line-height: 1; margin-bottom: 0.5rem; }
+  .score-label { font-size: 0.9rem; color: var(--color-text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
   .score-status { margin-top: 0.75rem; font-size: 0.8rem; font-weight: 700; padding: 0.3rem 0.6rem; border-radius: 12px; display: inline-block; }
-  .score-status.auto { background: #dcfce7; color: #166534; }
+  .score-status.auto { background: var(--color-success-bg); color: var(--color-success-text); }
 
   .answers-review { margin-top: 2rem; }
   .answers-review h2 { font-size: 1.1rem; margin-bottom: 1rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 0.5rem; }
   .review-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; border-bottom: 1px solid #f1f5f9; }
   .review-num { font-weight: 600; font-size: 0.9rem; }
   .review-status { font-size: 0.85rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 6px; }
-  .review-status.correct { background: #dcfce7; color: #166534; }
-  .review-status.incorrect { background: #fef2f2; color: #991b1b; }
-  .review-status.unanswered { background: #f1f5f9; color: #64748b; }
+  .review-status.correct { background: var(--color-success-bg); color: var(--color-success-text); }
+  .review-status.incorrect { background: var(--color-error-bg); color: var(--color-error-text); }
+  .review-status.unanswered { background: var(--color-surface-alt); color: var(--color-text-secondary); }
 
   .summary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
-  .summary-item { background: #f8fafc; padding: 1rem; border-radius: 8px; display: flex; flex-direction: column; gap: 0.25rem; }
-  .summary-label { font-size: 0.8rem; color: #64748b; font-weight: 600; text-transform: uppercase; }
-  .summary-value { font-size: 1.1rem; font-weight: 700; color: #0f172a; }
+  .summary-item { background: var(--color-surface-alt); padding: 1rem; border-radius: 8px; display: flex; flex-direction: column; gap: 0.25rem; }
+  .summary-label { font-size: 0.8rem; color: var(--color-text-secondary); font-weight: 600; text-transform: uppercase; }
+  .summary-value { font-size: 1.1rem; font-weight: 700; color: var(--color-text-primary); }
 
   .previous-attempts {
-    background: #f8fafc;
+    background: var(--color-surface-alt);
     border-radius: 12px;
     padding: 1.5rem;
     margin-bottom: 1.5rem;
@@ -1044,11 +1044,11 @@
     border-bottom: none;
     padding-bottom: 0;
   }
-  .attempt-label { font-weight: 600; color: #334155; }
-  .attempt-meta { color: #64748b; }
+  .attempt-label { font-weight: 600; color: var(--color-text-primary); }
+  .attempt-meta { color: var(--color-text-secondary); }
 
   .sync-notice {
-    background: #fffbeb;
+    background: var(--color-warning-bg);
     border: 1px solid #fcd34d;
     padding: 1rem;
     border-radius: 8px;
@@ -1056,7 +1056,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: #92400e;
+    color: var(--color-warning-text);
   }
   .sync-btn {
     background: #f59e0b;
@@ -1068,8 +1068,8 @@
     cursor: pointer;
   }
 
-  .save-success { background: #dcfce7; color: #166534; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; font-weight: 600; text-align: center; }
-  .save-error { background: #fef2f2; color: #991b1b; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; font-weight: 600; }
+  .save-success { background: var(--color-success-bg); color: var(--color-success-text); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; font-weight: 600; text-align: center; }
+  .save-error { background: var(--color-error-bg); color: var(--color-error-text); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; font-weight: 600; }
   .retry-btn { width: 100%; padding: 0.75rem; background: #3b82f6; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; margin-bottom: 1.5rem; }
   .retry-btn:disabled { opacity: 0.6; }
 

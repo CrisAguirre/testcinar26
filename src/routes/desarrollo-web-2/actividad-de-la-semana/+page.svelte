@@ -164,7 +164,7 @@ src/routes/Header.svelte → Barra de navegación global`,
 <style>
   /* ③ ESTILOS: CSS encapsulado (scoped) */
   .card {
-    background: white;
+    background: var(--color-surface);
     border-radius: 16px;
     padding: 2rem;
     /* Estos estilos SOLO aplican a este componente */
@@ -1063,7 +1063,7 @@ export function enqueueOfflineSubmission(submission) {
     gap: 0.4rem;
     background: transparent;
     border: none;
-    color: #64748b;
+    color: var(--color-text-secondary);
     padding: 0;
     font-size: 0.85rem;
     font-weight: 500;
@@ -1073,7 +1073,7 @@ export function enqueueOfflineSubmission(submission) {
   }
 
   .back-btn:hover {
-    color: #0f172a;
+    color: var(--color-text-primary);
   }
 
   /* Hero */
@@ -1098,13 +1098,13 @@ export function enqueueOfflineSubmission(submission) {
     font-size: 1.65rem;
     letter-spacing: -0.02em;
     margin: 0 0 0.4rem;
-    color: #0f172a;
+    color: var(--color-text-primary);
     font-weight: 700;
   }
 
   .hero-desc {
     font-size: 0.95rem;
-    color: #64748b;
+    color: var(--color-text-secondary);
     margin: 0;
   }
 
@@ -1120,7 +1120,7 @@ export function enqueueOfflineSubmission(submission) {
     margin-bottom: 2rem;
     font-size: 0.9rem;
     line-height: 1.5;
-    color: #1e3a5f;
+    color: var(--color-info-text);
   }
 
   .info-banner-icon {
@@ -1143,23 +1143,23 @@ export function enqueueOfflineSubmission(submission) {
     padding: 0.6rem 1rem;
     border: 2px solid #e2e8f0;
     border-radius: 10px;
-    background: white;
+    background: var(--color-surface);
     font-size: 0.82rem;
     font-weight: 600;
-    color: #475569;
+    color: var(--color-text-secondary);
     cursor: pointer;
     transition: all 0.25s ease;
   }
 
   .period-btn:hover {
     border-color: #94a3b8;
-    background: #f8fafc;
+    background: var(--color-surface-alt);
   }
 
   .period-btn.active {
     border-color: #3b82f6;
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: var(--color-info-bg);
+    color: var(--color-info-text);
     box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
   }
 
@@ -1187,7 +1187,7 @@ export function enqueueOfflineSubmission(submission) {
     gap: 0.85rem;
     width: 100%;
     padding: 0.85rem 1.15rem;
-    background: white;
+    background: var(--color-surface);
     border: 2px solid #e2e8f0;
     border-radius: 12px;
     cursor: pointer;
@@ -1229,7 +1229,7 @@ export function enqueueOfflineSubmission(submission) {
 
   /* Objective card */
   .objective-card {
-    background: white;
+    background: var(--color-surface);
     border-radius: 16px;
     padding: 1.75rem;
     box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.025);
@@ -1264,7 +1264,7 @@ export function enqueueOfflineSubmission(submission) {
   .objective-card h2 {
     margin: 0;
     font-size: 1.2rem;
-    color: #0f172a;
+    color: var(--color-text-primary);
     font-weight: 600;
     line-height: 1.3;
   }
@@ -1272,7 +1272,7 @@ export function enqueueOfflineSubmission(submission) {
   .objective-text {
     font-size: 0.92rem;
     line-height: 1.6;
-    color: #475569;
+    color: var(--color-text-secondary);
     margin: 0;
     padding-left: 3rem;
   }
@@ -1281,13 +1281,13 @@ export function enqueueOfflineSubmission(submission) {
   .section-title {
     font-size: 1rem;
     font-weight: 600;
-    color: #0f172a;
+    color: var(--color-text-primary);
     margin: 0 0 1rem;
   }
 
   .section-desc {
     font-size: 0.88rem;
-    color: #64748b;
+    color: var(--color-text-secondary);
     margin: 0 0 1rem;
     line-height: 1.5;
   }
@@ -1307,7 +1307,7 @@ export function enqueueOfflineSubmission(submission) {
     gap: 0.75rem;
     align-items: baseline;
     padding: 0.65rem 1rem;
-    background: white;
+    background: var(--color-surface);
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     animation: chipIn 0.3s ease-out both;
@@ -1338,7 +1338,7 @@ export function enqueueOfflineSubmission(submission) {
 
   .concept-desc {
     font-size: 0.85rem;
-    color: #475569;
+    color: var(--color-text-secondary);
     line-height: 1.4;
   }
 
@@ -1348,7 +1348,7 @@ export function enqueueOfflineSubmission(submission) {
   }
 
   .example-card {
-    background: white;
+    background: var(--color-surface);
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     margin-bottom: 0.6rem;
@@ -1357,7 +1357,7 @@ export function enqueueOfflineSubmission(submission) {
   }
 
   .example-card:hover {
-    border-color: #cbd5e1;
+    border-color: var(--color-border);
   }
 
   .example-card.expanded {
@@ -1376,12 +1376,12 @@ export function enqueueOfflineSubmission(submission) {
     cursor: pointer;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #1e293b;
+    color: var(--color-text-primary);
     transition: background 0.15s ease;
   }
 
   .example-header:hover {
-    background: #f8fafc;
+    background: var(--color-surface-alt);
   }
 
   .example-toggle {
@@ -1402,7 +1402,7 @@ export function enqueueOfflineSubmission(submission) {
 
   .example-desc {
     font-size: 0.87rem;
-    color: #64748b;
+    color: var(--color-text-secondary);
     margin: 0 0 0.85rem;
     line-height: 1.5;
   }
@@ -1456,7 +1456,7 @@ export function enqueueOfflineSubmission(submission) {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #e2e8f0;
+    background: var(--color-surface-alt);
     transition: all 0.3s ease;
   }
 
@@ -1523,11 +1523,11 @@ export function enqueueOfflineSubmission(submission) {
   .external-header h3 {
     margin: 0 0 0.5rem 0;
     font-size: 1.1rem;
-    color: #0f172a;
+    color: var(--color-text-primary);
   }
 
   .external-example-card p {
-    color: #475569;
+    color: var(--color-text-secondary);
     font-size: 0.95rem;
     line-height: 1.6;
     margin: 0 0 1rem 0;
@@ -1541,7 +1541,7 @@ export function enqueueOfflineSubmission(submission) {
     font-size: 0.9rem;
     padding: 0.4rem 0.8rem;
     border-radius: 6px;
-    background: white;
+    background: var(--color-surface);
     border: 1px solid #cbd5e1;
     transition: all 0.2s ease;
   }

@@ -305,13 +305,13 @@
   }
 
   .error-msg {
-    color: #dc2626;
-    background: #fef2f2;
+    color: var(--color-error-text);
+    background: var(--color-error-bg);
     border-radius: 8px;
   }
 
   .table-container {
-    background: white;
+    background: var(--color-surface);
     border-radius: 12px;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
     overflow: hidden;
@@ -344,17 +344,17 @@
     border-bottom: none;
   }
 
-  .row-even td { background: #f8fafc; }
-  .row-odd td { background: white; }
+  .row-even td { background: var(--color-surface-alt); }
+  .row-odd td { background: var(--color-surface); }
   .row-missing td { opacity: 0.7; }
 
   .col-num { width: 40px; text-align: center; color: #94a3b8; font-weight: 600; }
-  .col-name { font-weight: 600; color: #1e293b; }
+  .col-name { font-weight: 600; color: var(--color-text-primary); }
   .col-score { text-align: center; }
 
-  .score-value { font-weight: 800; font-size: 1.05rem; color: #1d4ed8; }
+  .score-value { font-weight: 800; font-size: 1.05rem; color: var(--color-info-text); }
   .score-divider { color: #94a3b8; margin: 0 2px; }
-  .score-max { color: #64748b; font-weight: 600; }
+  .score-max { color: var(--color-text-secondary); font-weight: 600; }
 
   .col-pct { text-align: center; }
 
@@ -366,9 +366,9 @@
     font-size: 0.85rem;
   }
 
-  .pct-high { background: #dcfce7; color: #16a34a; }
-  .pct-mid { background: #fef3c7; color: #d97706; }
-  .pct-low { background: #fef2f2; color: #dc2626; }
+  .pct-high { background: var(--color-success-bg); color: var(--color-success-text); }
+  .pct-mid { background: var(--color-warning-bg); color: var(--color-warning-text); }
+  .pct-low { background: var(--color-error-bg); color: var(--color-error-text); }
 
   .col-scale { text-align: center; }
 
@@ -380,9 +380,9 @@
     font-size: 0.85rem;
   }
 
-  .scale-high { background: #dcfce7; color: #16a34a; }
-  .scale-mid { background: #fef3c7; color: #d97706; }
-  .scale-low { background: #fef2f2; color: #dc2626; }
+  .scale-high { background: var(--color-success-bg); color: var(--color-success-text); }
+  .scale-mid { background: var(--color-warning-bg); color: var(--color-warning-text); }
+  .scale-low { background: var(--color-error-bg); color: var(--color-error-text); }
 
   .missing { color: #94a3b8; font-style: italic; font-size: 0.85rem; }
 
@@ -393,7 +393,7 @@
   }
 
   .summary-item {
-    background: white;
+    background: var(--color-surface);
     border-radius: 10px;
     padding: 1rem;
     text-align: center;
@@ -414,10 +414,10 @@
     display: block;
     font-size: 1.3rem;
     font-weight: 800;
-    color: #1e293b;
+    color: var(--color-text-primary);
   }
 
-  .summary-value.highlight { color: #1d4ed8; }
+  .summary-value.highlight { color: var(--color-info-text); }
 
   .eval-rules {
     background: linear-gradient(135deg, #eff6ff, #dbeafe, #eff6ff);
@@ -448,7 +448,7 @@
   .eval-header h2 {
     font-size: 1.15rem;
     margin: 0;
-    color: #1e3a5f;
+    color: var(--color-info-text);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -456,7 +456,7 @@
 
   .eval-sub {
     font-size: 0.85rem;
-    color: #64748b;
+    color: var(--color-text-secondary);
     margin: 0 0 1.25rem 2.2rem;
   }
 
@@ -525,7 +525,7 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    background: rgba(255, 255, 255, 0.18);
+    background: var(--color-surface);
     padding: 0.2rem 0.8rem;
     border-radius: 999px;
     margin-bottom: 0.75rem;
@@ -576,7 +576,7 @@
   .eval-item-pct {
     font-size: 1.1rem;
     font-weight: 800;
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--color-surface);
     padding: 0.15rem 0.7rem;
     border-radius: 999px;
     backdrop-filter: blur(4px);
@@ -610,8 +610,8 @@
     gap: 0.5rem;
     justify-content: center;
     font-size: 0.82rem;
-    color: #475569;
-    background: rgba(255, 255, 255, 0.6);
+    color: var(--color-text-secondary);
+    background: var(--color-surface);
     border-radius: var(--radius-md);
     padding: 0.6rem 1rem;
     backdrop-filter: blur(4px);

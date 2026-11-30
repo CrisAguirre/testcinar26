@@ -128,7 +128,7 @@
   }
 
   .login-card {
-    background: rgba(255, 255, 255, 0.3);
+    background: var(--color-surface);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     border-radius: 20px;
@@ -165,7 +165,7 @@
 
   h1 {
     font-size: 1.2rem;
-    color: #1e293b;
+    color: var(--color-text-primary);
     text-align: center;
     margin: 0 0 0.25rem;
     font-weight: 700;
@@ -191,8 +191,8 @@
   }
 
   .error {
-    background: #fef2f2;
-    color: #dc2626;
+    background: var(--color-error-bg);
+    color: var(--color-error-text);
     padding: 0.75rem;
     border-radius: 8px;
     margin-bottom: 1rem;
@@ -265,7 +265,7 @@
     border-radius: 8px;
     font-size: 1rem;
     transition: border-color 0.2s;
-    background: white;
+    background: var(--color-surface);
   }
 
   input:focus {
@@ -316,7 +316,7 @@
     gap: 0.5rem;
     padding: 12px;
     font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--color-surface);
     z-index: 1;
   }
 

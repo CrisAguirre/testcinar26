@@ -260,47 +260,47 @@
 <style>
   .availability-container { font-size: 0.9rem; }
   .form-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-  .form-header h3 { margin: 0; font-size: 1.25rem; color: #0f172a; }
+  .form-header h3 { margin: 0; font-size: 1.25rem; color: var(--color-text-primary); }
   
   .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
   .form-group { display: flex; flex-direction: column; gap: 0.25rem; }
   .full-width { grid-column: 1 / -1; }
   
-  label { font-weight: 500; color: #475569; font-size: 0.85rem; }
+  label { font-weight: 500; color: var(--color-text-secondary); font-size: 0.85rem; }
   input, textarea { 
     padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; 
     font-family: inherit; font-size: 0.9rem;
   }
-  input:disabled, textarea:disabled { background: #f8fafc; color: #64748b; cursor: not-allowed; }
+  input:disabled, textarea:disabled { background: var(--color-surface-alt); color: var(--color-text-secondary); cursor: not-allowed; }
   
   .table-responsive { overflow-x: auto; margin-top: 1rem; border-radius: 8px; border: 1px solid #e2e8f0; }
   table { width: 100%; border-collapse: collapse; text-align: center; }
-  th { background: #f8fafc; padding: 0.75rem; color: #475569; font-weight: 600; border-bottom: 2px solid #e2e8f0; border-right: 1px solid #e2e8f0; }
+  th { background: var(--color-surface-alt); padding: 0.75rem; color: var(--color-text-secondary); font-weight: 600; border-bottom: 2px solid #e2e8f0; border-right: 1px solid #e2e8f0; }
   td { padding: 0.5rem; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; }
   .capitalize { text-transform: capitalize; }
-  .time-col { font-weight: 600; color: #334155; background: #f8fafc; white-space: nowrap; }
+  .time-col { font-weight: 600; color: var(--color-text-primary); background: var(--color-surface-alt); white-space: nowrap; }
   
   .slot-cell { cursor: pointer; transition: background 0.2s, color 0.2s; user-select: none; font-weight: 500; color: #94a3b8; }
-  .slot-cell:hover:not(.readonly) { background: #f1f5f9; }
-  .slot-cell.available { background: #dcfce7; color: #166534; }
-  .slot-cell.available:hover:not(.readonly) { background: #bbf7d0; }
+  .slot-cell:hover:not(.readonly) { background: var(--color-surface-alt); }
+  .slot-cell.available { background: var(--color-success-bg); color: var(--color-success-text); }
+  .slot-cell.available:hover:not(.readonly) { background: var(--color-success-bg); }
   .slot-cell.readonly { cursor: default; }
   
   .actions { display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem; }
   
   .btn { padding: 0.5rem 1rem; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 0.5rem; }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn-outline { background: transparent; border: 1px solid #cbd5e1; color: #475569; }
-  .btn-outline:hover:not(:disabled) { background: #f8fafc; }
+  .btn-outline { background: transparent; border: 1px solid #cbd5e1; color: var(--color-text-secondary); }
+  .btn-outline:hover:not(:disabled) { background: var(--color-surface-alt); }
   .btn-primary { background: #7c3aed; color: white; }
   .btn-primary:hover:not(:disabled) { background: #6d28d9; }
   .btn-green { background: #16a34a; color: white; }
   .btn-sm { padding: 0.25rem 0.5rem; font-size: 0.8rem; }
   
   .mt-4 { margin-top: 1.5rem; }
-  .text-sm { color: #64748b; font-size: 0.85rem; margin-top: 0; }
-  .loading { text-align: center; color: #64748b; font-style: italic; margin: 2rem 0; }
-  .empty { text-align: center; color: #64748b; font-style: italic; }
+  .text-sm { color: var(--color-text-secondary); font-size: 0.85rem; margin-top: 0; }
+  .loading { text-align: center; color: var(--color-text-secondary); font-style: italic; margin: 2rem 0; }
+  .empty { text-align: center; color: var(--color-text-secondary); font-style: italic; }
 
   @media (max-width: 768px) {
     .form-header { flex-direction: column; align-items: stretch; gap: 1rem; }

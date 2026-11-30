@@ -101,13 +101,13 @@
   .wake-dot {
     width: 8px;
     height: 8px;
-    background: #93c5fd;
+    background: var(--color-info-bg);
     border-radius: 50%;
     animation: pulse 1.2s ease-in-out infinite;
   }
 
   .wake-dot-data {
-    background: #86efac;
+    background: var(--color-success-bg);
   }
 
   @keyframes pulse {

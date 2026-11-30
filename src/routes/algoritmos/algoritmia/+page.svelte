@@ -339,12 +339,12 @@
   h1 {
     font-size: 2rem;
     margin: 0;
-    color: #1f2937;
+    color: var(--color-text-primary);
   }
 
   .progress-badge {
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: var(--color-info-bg);
+    color: var(--color-info-text);
     padding: 0.3rem 0.75rem;
     border-radius: 20px;
     font-size: 0.8rem;
@@ -376,7 +376,7 @@
 
   .intro-subtitle {
     font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--color-surface);
     margin: 0 0 1rem;
     font-weight: 600;
   }
@@ -384,7 +384,7 @@
   .intro-text {
     font-size: 0.92rem;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--color-surface);
     margin: 0 0 0.75rem;
   }
 
@@ -397,12 +397,12 @@
   }
 
   .concept-chip {
-    background: rgba(255, 255, 255, 0.15);
+    background: var(--color-surface);
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 8px;
     padding: 0.5rem 0.85rem;
     font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.95);
+    color: var(--color-surface);
     line-height: 1.4;
   }
 
@@ -428,14 +428,14 @@
   .resource-body h3 {
     margin: 0 0 0.4rem;
     font-size: 1rem;
-    color: #0369a1;
+    color: var(--color-info-text);
   }
 
   .resource-body p {
     margin: 0 0 0.6rem;
     font-size: 0.88rem;
     line-height: 1.5;
-    color: #475569;
+    color: var(--color-text-secondary);
   }
 
   .resource-link {
@@ -460,7 +460,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: white;
+    background: var(--color-surface);
     border: 2px solid var(--color-theme-1, #3b82f6);
     border-radius: 12px;
     padding: 1.5rem;
@@ -470,21 +470,21 @@
 
   .taller-info h3 {
     margin: 0 0 0.5rem;
-    color: #1f2937;
+    color: var(--color-text-primary);
     font-size: 1.2rem;
   }
 
   .taller-info p {
     margin: 0;
-    color: #4b5563;
+    color: var(--color-text-secondary);
     font-size: 0.95rem;
   }
 
   .taller-score {
     margin-top: 0.5rem;
     display: inline-block;
-    background: #fef3c7;
-    color: #92400e;
+    background: var(--color-warning-bg);
+    color: var(--color-warning-text);
     padding: 0.2rem 0.6rem;
     border-radius: 6px;
     font-weight: 600;
@@ -519,7 +519,7 @@
   }
 
   .algo-card {
-    background: rgba(255, 255, 255, 0.9);
+    background: var(--color-surface);
     backdrop-filter: blur(10px);
     border-radius: 12px;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
@@ -541,11 +541,11 @@
     font-size: 1rem;
     font-family: inherit;
     text-align: left;
-    color: #1f2937;
+    color: var(--color-text-primary);
     transition: background 0.15s;
   }
 
-  .algo-header:hover { background: #f8fafc; }
+  .algo-header:hover { background: var(--color-surface-alt); }
 
   .algo-icon { font-size: 1.5rem; flex-shrink: 0; }
   .algo-title { flex: 1; font-weight: 700; font-size: 1rem; }
@@ -557,8 +557,8 @@
   }
 
   .completed-badge {
-    background: #dcfce7;
-    color: #16a34a;
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
     padding: 0.2rem 0.55rem;
     border-radius: 12px;
     font-size: 0.7rem;
@@ -567,7 +567,7 @@
 
   .algo-arrow {
     font-size: 0.8rem;
-    color: #4b5563;
+    color: var(--color-text-secondary);
     transition: transform 0.2s;
     flex-shrink: 0;
   }
@@ -598,7 +598,7 @@
   }
 
   .algo-example {
-    background: #f0f7ff;
+    background: var(--color-surface-alt);
     border-top: 2px solid var(--cat-color, #e2e8f0);
     padding: 0.6rem 0.85rem;
     border-radius: 6px;
@@ -662,8 +662,8 @@
   }
 
   .tag {
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: var(--color-info-bg);
+    color: var(--color-info-text);
     padding: 0.3rem 0.7rem;
     border-radius: 20px;
     font-size: 0.75rem;
@@ -687,7 +687,7 @@
   }
 
   .btn-flow {
-    background: white;
+    background: var(--color-surface);
     border: 2px solid #e5e7eb;
     color: #444;
   }
@@ -710,7 +710,7 @@
     flex-direction: column;
     align-items: center;
     padding: 1rem;
-    background: #f8fafc;
+    background: var(--color-surface-alt);
     border-radius: 10px;
   }
 
@@ -748,23 +748,23 @@
   }
 
   .flow-start, .flow-end {
-    background: #dcfce7;
+    background: var(--color-success-bg);
     border-color: #86efac;
-    color: #166534;
+    color: var(--color-success-text);
     border-radius: 50px;
     padding: 0.5rem 2rem;
   }
 
   .flow-process {
-    background: #eff6ff;
-    border-color: #93c5fd;
-    color: #1e40af;
+    background: var(--color-info-bg);
+    border-color: var(--color-border);
+    color: var(--color-info-text);
   }
 
   .flow-decision {
-    background: #fef3c7;
+    background: var(--color-warning-bg);
     border-color: #fcd34d;
-    color: #92400e;
+    color: var(--color-warning-text);
     transform: rotate(0deg);
     clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
     padding: 1.5rem 2rem;
@@ -783,7 +783,7 @@
     top: 50%;
     transform: translateY(-50%);
     white-space: nowrap;
-    background: #f8fafc;
+    background: var(--color-surface-alt);
     padding: 0.1rem 0.3rem;
     border-radius: 4px;
   }
@@ -823,7 +823,7 @@
   }
 
   .pseudocode-editor::placeholder {
-    color: #64748b;
+    color: var(--color-text-secondary);
   }
 
   .practice-actions {
@@ -837,7 +837,7 @@
     padding: 0.55rem 1.2rem;
     border: 2px solid #e5e7eb;
     border-radius: 8px;
-    background: white;
+    background: var(--color-surface);
     font-size: 0.85rem;
     font-weight: 600;
     font-family: inherit;
@@ -874,14 +874,14 @@
   }
 
   .submit-feedback.success {
-    background: #f0fdf4;
-    color: #16a34a;
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
     border: 1px solid #86efac;
   }
 
   .submit-feedback.error {
-    background: #fef2f2;
-    color: #dc2626;
+    background: var(--color-error-bg);
+    color: var(--color-error-text);
     border: 1px solid #fca5a5;
   }
 

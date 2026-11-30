@@ -95,12 +95,12 @@
 
   .username {
     font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--color-surface);
   }
 
   .logout-btn {
     padding: 0.4rem 0.85rem;
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--color-surface);
     border: 2px solid rgba(255, 255, 255, 0.4);
     border-radius: 6px;
     font-size: 0.8rem;
@@ -110,7 +110,7 @@
   }
 
   .logout-btn:hover {
-    background: rgba(255, 255, 255, 0.3);
+    background: var(--color-surface);
     border-color: white;
   }
 
@@ -120,7 +120,7 @@
     justify-content: center;
     width: 32px;
     height: 32px;
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--color-surface);
     border: 2px solid rgba(255, 255, 255, 0.4);
     border-radius: 50%;
     cursor: pointer;
@@ -130,7 +130,7 @@
   }
 
   .theme-btn:hover {
-    background: rgba(255, 255, 255, 0.3);
+    background: var(--color-surface);
     border-color: white;
   }
 

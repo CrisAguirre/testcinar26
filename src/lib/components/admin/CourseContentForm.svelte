@@ -253,37 +253,37 @@
   .syllabus-container { font-size: 0.9rem; }
   .filters { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
   
-  .card-outline { border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem; background: white; }
+  .card-outline { border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem; background: var(--color-surface); }
   .form-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; }
-  .form-header h3 { margin: 0 0 0.25rem; font-size: 1.25rem; color: #0f172a; }
+  .form-header h3 { margin: 0 0 0.25rem; font-size: 1.25rem; color: var(--color-text-primary); }
   
-  .section-title { font-weight: 600; color: #0f172a; font-size: 1.05rem; margin-top: 1.5rem; margin-bottom: 1rem; }
+  .section-title { font-weight: 600; color: var(--color-text-primary); font-size: 1.05rem; margin-top: 1.5rem; margin-bottom: 1rem; }
   
   .form-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
   .form-group { display: flex; flex-direction: column; gap: 0.25rem; }
   .full-width { grid-column: 1 / -1; }
   
-  label { font-weight: 500; color: #475569; font-size: 0.85rem; }
+  label { font-weight: 500; color: var(--color-text-secondary); font-size: 0.85rem; }
   input, select, textarea { padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 0.9rem; }
-  input:disabled, select:disabled, textarea:disabled { background: #f8fafc; color: #64748b; cursor: not-allowed; }
+  input:disabled, select:disabled, textarea:disabled { background: var(--color-surface-alt); color: var(--color-text-secondary); cursor: not-allowed; }
   
   .units-container { display: flex; flex-direction: column; gap: 1rem; }
-  .unit-card { border: 1px dashed #cbd5e1; border-radius: 6px; padding: 1rem; background: #f8fafc; }
+  .unit-card { border: 1px dashed #cbd5e1; border-radius: 6px; padding: 1rem; background: var(--color-surface-alt); }
   .unit-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
-  .unit-header label { font-weight: 600; color: #7c3aed; }
+  .unit-header label { font-weight: 600; color: var(--color-purple-text); }
   .btn-icon { background: none; border: none; cursor: pointer; opacity: 0.6; }
   .btn-icon:hover { opacity: 1; }
   
   .actions { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; display: flex; gap: 1rem; justify-content: flex-end; }
-  .review-panel { width: 100%; max-width: 500px; background: #f1f5f9; padding: 1rem; border-radius: 8px; margin-left: auto; }
+  .review-panel { width: 100%; max-width: 500px; background: var(--color-surface-alt); padding: 1rem; border-radius: 8px; margin-left: auto; }
   .review-actions { display: flex; gap: 1rem; justify-content: flex-end; }
   .w-full { width: 100%; box-sizing: border-box; }
   
   .btn { padding: 0.5rem 1rem; border-radius: 6px; font-weight: 500; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 0.5rem; }
   .btn-block { width: 100%; justify-content: center; }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn-outline { background: transparent; border: 1px solid #cbd5e1; color: #475569; }
-  .btn-outline:hover:not(:disabled) { background: #f8fafc; }
+  .btn-outline { background: transparent; border: 1px solid #cbd5e1; color: var(--color-text-secondary); }
+  .btn-outline:hover:not(:disabled) { background: var(--color-surface-alt); }
   .btn-primary { background: #7c3aed; color: white; }
   .btn-primary:hover:not(:disabled) { background: #6d28d9; }
   .btn-green { background: #16a34a; color: white; }
@@ -291,12 +291,12 @@
   .btn-danger { background: #ef4444; color: white; }
   
   .alert { padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; }
-  .alert-danger { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+  .alert-danger { background: var(--color-error-bg); color: var(--color-error-text); border: 1px solid #fecaca; }
   
   .mt-2 { margin-top: 0.5rem; }
   .mt-4 { margin-top: 1.5rem; }
-  .text-sm { color: #64748b; font-size: 0.85rem; margin: 0; }
-  .loading { text-align: center; color: #64748b; font-style: italic; margin: 2rem 0; }
+  .text-sm { color: var(--color-text-secondary); font-size: 0.85rem; margin: 0; }
+  .loading { text-align: center; color: var(--color-text-secondary); font-style: italic; margin: 2rem 0; }
 
   @media (max-width: 768px) {
     .filters { flex-direction: column; }

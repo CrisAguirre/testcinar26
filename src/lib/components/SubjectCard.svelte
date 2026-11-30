@@ -386,7 +386,7 @@
 
   .subject-desc {
     font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.75);
+    color: var(--color-surface);
     margin: 0 0 1.25rem;
     animation: subjectDescIn 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
@@ -429,7 +429,7 @@
     position: absolute;
     width: 4px;
     height: 4px;
-    background: white;
+    background: var(--color-surface);
     border-radius: 50%;
     box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.3);
     opacity: 0;
@@ -489,7 +489,7 @@
     position: absolute;
     font-family: 'Fira Mono', 'Courier New', monospace;
     font-weight: 700;
-    color: rgba(255, 255, 255, 0.08);
+    color: var(--color-surface);
     pointer-events: none;
     user-select: none;
     font-size: 1rem;
@@ -497,7 +497,7 @@
   }
 
   .subject-card:hover .code-sym {
-    color: rgba(255, 255, 255, 0.15);
+    color: var(--color-surface);
   }
 
   .sym-1 {

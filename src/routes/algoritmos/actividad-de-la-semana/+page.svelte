@@ -198,7 +198,7 @@
     gap: 0.4rem;
     background: transparent;
     border: none;
-    color: #64748b;
+    color: var(--color-text-secondary);
     padding: 0;
     font-size: 0.85rem;
     font-weight: 500;
@@ -208,7 +208,7 @@
   }
 
   .back-btn:hover {
-    color: #0f172a;
+    color: var(--color-text-primary);
   }
 
   .hero {
@@ -232,13 +232,13 @@
     font-size: 1.65rem;
     letter-spacing: -0.02em;
     margin: 0 0 0.4rem;
-    color: #0f172a;
+    color: var(--color-text-primary);
     font-weight: 700;
   }
 
   .hero-desc {
     font-size: 1rem;
-    color: #64748b;
+    color: var(--color-text-secondary);
     margin: 0;
   }
 
@@ -253,7 +253,7 @@
     margin-bottom: 2.5rem;
     font-size: 0.95rem;
     line-height: 1.5;
-    color: #166534;
+    color: var(--color-success-text);
   }
 
   .info-banner-icon {
@@ -272,14 +272,14 @@
   }
 
   .badge-propuesto {
-    background: #fef3c7;
-    color: #b45309;
+    background: var(--color-warning-bg);
+    color: var(--color-warning-text);
     border: 1px solid #fde68a;
   }
 
   .badge-resuelto {
-    background: #e0f2fe;
-    color: #0369a1;
+    background: var(--color-info-bg);
+    color: var(--color-info-text);
     border: 1px solid #bae6fd;
   }
 
@@ -301,10 +301,10 @@
     padding: 0.7rem 0.9rem;
     border-radius: 10px;
     border: 1px solid #e2e8f0;
-    background: #f8fafc;
+    background: var(--color-surface-alt);
     font-size: 0.88rem;
     font-weight: 700;
-    color: #475569;
+    color: var(--color-text-secondary);
     cursor: pointer;
   }
 
@@ -318,8 +318,8 @@
     width: 100%;
     margin-top: 0.5rem;
     padding: 0.6rem;
-    background: white;
-    color: #1d4ed8;
+    background: var(--color-surface);
+    color: var(--color-info-text);
     border: 1px dashed #93c5fd;
     border-radius: 8px;
     font-size: 0.85rem;
@@ -328,15 +328,15 @@
   }
 
   .analyze-btn:hover {
-    background: #eff6ff;
+    background: var(--color-info-bg);
   }
 
   .analysis-text {
     margin: 0.6rem 0 0 0;
     font-size: 0.85rem;
     line-height: 1.55;
-    color: #334155;
-    background: #f8fafc;
+    color: var(--color-text-primary);
+    background: var(--color-surface-alt);
     border: 1px solid #e2e8f0;
     border-radius: 8px;
     padding: 0.7rem 0.8rem;
@@ -345,7 +345,7 @@
   .problem-card {
     display: flex;
     flex-direction: column;
-    background: white;
+    background: var(--color-surface);
     border-radius: 16px;
     padding: 1.5rem;
     box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.025);
@@ -356,7 +356,7 @@
   .problem-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
-    border-color: #cbd5e1;
+    border-color: var(--color-border);
   }
 
   .problem-header {
@@ -368,14 +368,14 @@
 
   .problem-id {
     font-weight: 700;
-    color: #0f172a;
+    color: var(--color-text-primary);
     font-size: 1.1rem;
   }
 
   .problem-text {
     font-size: 0.95rem;
     line-height: 1.6;
-    color: #475569;
+    color: var(--color-text-secondary);
     flex: 1;
     margin: 0 0 1.5rem 0;
   }
@@ -389,8 +389,8 @@
   .solve-btn {
     width: 100%;
     padding: 0.75rem;
-    background: #f8fafc;
-    color: #0f172a;
+    background: var(--color-surface-alt);
+    color: var(--color-text-primary);
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     font-size: 0.9rem;

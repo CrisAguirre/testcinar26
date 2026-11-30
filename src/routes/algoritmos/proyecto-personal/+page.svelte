@@ -412,7 +412,7 @@
     gap: 0.4rem;
     background: transparent;
     border: none;
-    color: #64748b;
+    color: var(--color-text-secondary);
     padding: 0;
     font-size: 0.85rem;
     font-weight: 500;
@@ -444,13 +444,13 @@
 
   .hero h1 {
     font-size: 2.5rem;
-    color: #0f172a;
+    color: var(--color-text-primary);
     margin: 0 0 0.5rem 0;
     letter-spacing: -0.03em;
   }
 
   .hero p {
-    color: #64748b;
+    color: var(--color-text-secondary);
     font-size: 1.1rem;
     max-width: 600px;
     margin: 0 auto;
@@ -468,9 +468,9 @@
     padding: 1rem 1rem 1rem 3rem;
     border-radius: 12px;
     border: 1px solid #e2e8f0;
-    background: white;
+    background: var(--color-surface);
     font-size: 1rem;
-    color: #334155;
+    color: var(--color-text-primary);
     transition: all 0.2s;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
   }
@@ -497,7 +497,7 @@
   }
 
   .project-card {
-    background: white;
+    background: var(--color-surface);
     border-radius: 16px;
     border: 1px solid #e2e8f0;
     overflow: hidden;
@@ -510,7 +510,7 @@
   .project-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
-    border-color: #cbd5e1;
+    border-color: var(--color-border);
   }
 
   .card-header {
@@ -539,7 +539,7 @@
   .student-name {
     margin: 0;
     font-size: 1.15rem;
-    color: #0f172a;
+    color: var(--color-text-primary);
     font-weight: 600;
   }
 
@@ -565,7 +565,7 @@
 
   .idea-section p {
     margin: 0;
-    color: #475569;
+    color: var(--color-text-secondary);
     font-size: 0.95rem;
     line-height: 1.6;
   }
@@ -601,18 +601,18 @@
   }
 
   /* Tech Colors */
-  .tech-react { background: #eff6ff; color: #1e3a8a; border-color: #bfdbfe; }
-  .tech-angular { background: #fef2f2; color: #7f1d1d; border-color: #fecaca; }
-  .tech-vue { background: #f0fdf4; color: #14532d; border-color: #bbf7d0; }
-  .tech-node { background: #f8fafc; color: #334155; border-color: #cbd5e1; }
-  .tech-mongo { background: #f0fdfa; color: #134e4a; border-color: #bfdbfe; }
-  .tech-default { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+  .tech-react { background: var(--color-info-bg); color: var(--color-info-text); border-color: var(--color-border); }
+  .tech-angular { background: var(--color-error-bg); color: var(--color-error-text); border-color: var(--color-border); }
+  .tech-vue { background: var(--color-success-bg); color: var(--color-success-text); border-color: #bbf7d0; }
+  .tech-node { background: var(--color-surface-alt); color: var(--color-text-primary); border-color: var(--color-border); }
+  .tech-mongo { background: var(--color-success-bg); color: var(--color-success-text); border-color: var(--color-border); }
+  .tech-default { background: var(--color-surface-alt); color: var(--color-text-secondary); border-color: var(--color-border); }
 
   .no-results {
     grid-column: 1 / -1;
     text-align: center;
     padding: 4rem 2rem;
-    background: white;
+    background: var(--color-surface);
     border-radius: 16px;
     border: 1px dashed #cbd5e1;
   }
@@ -624,7 +624,7 @@
   }
 
   .no-results p {
-    color: #64748b;
+    color: var(--color-text-secondary);
     font-size: 1.1rem;
     margin: 0;
   }
@@ -650,8 +650,8 @@
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #047857;
-    background: white;
+    color: var(--color-success-text);
+    background: var(--color-surface);
     border: 1px solid #a7f3d0;
     padding: 0.3rem 0.9rem;
     border-radius: 999px;
@@ -661,13 +661,13 @@
   .carousel-head h2 {
     margin: 0 0 0.25rem;
     font-size: 1.6rem;
-    color: #0f172a;
+    color: var(--color-text-primary);
     letter-spacing: -0.02em;
   }
 
   .carousel-head p {
     margin: 0;
-    color: #64748b;
+    color: var(--color-text-secondary);
     font-size: 0.95rem;
   }
 
@@ -689,7 +689,7 @@
     max-width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    background: white;
+    background: var(--color-surface);
     border: 1px solid #e2e8f0;
     border-radius: 16px;
     padding: 1.5rem 3rem;
@@ -732,7 +732,7 @@
   .carousel-slide h3 {
     margin: 0 0 0.5rem;
     font-size: 1.25rem;
-    color: #0f172a;
+    color: var(--color-text-primary);
   }
 
   .slide-badge {
@@ -745,19 +745,19 @@
   }
 
   .slide-badge.done {
-    background: #dcfce7;
-    color: #166534;
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
     border: 1px solid #86efac;
   }
 
   .slide-badge.next {
-    background: #fef3c7;
-    color: #92400e;
+    background: var(--color-warning-bg);
+    color: var(--color-warning-text);
     border: 1px solid #fcd34d;
   }
 
   .slide-desc {
-    color: #475569;
+    color: var(--color-text-secondary);
     font-size: 0.95rem;
     line-height: 1.6;
     max-width: 560px;
@@ -777,8 +777,8 @@
   .carousel-slide li {
     font-size: 0.82rem;
     font-weight: 600;
-    color: #334155;
-    background: #f1f5f9;
+    color: var(--color-text-primary);
+    background: var(--color-surface-alt);
     border: 1px solid #e2e8f0;
     padding: 0.35rem 0.8rem;
     border-radius: 999px;
@@ -792,8 +792,8 @@
     height: 36px;
     border-radius: 50%;
     border: 1px solid #e2e8f0;
-    background: white;
-    color: #0f172a;
+    background: var(--color-surface);
+    color: var(--color-text-primary);
     font-size: 1.3rem;
     font-weight: 700;
     cursor: pointer;
@@ -826,7 +826,7 @@
     height: 10px;
     border-radius: 999px;
     border: none;
-    background: #cbd5e1;
+    background: var(--color-surface-alt);
     cursor: pointer;
     padding: 0;
     transition: transform 0.25s ease, background 0.25s ease;
@@ -840,7 +840,7 @@
 
   .carousel-progress {
     height: 6px;
-    background: #e2e8f0;
+    background: var(--color-surface-alt);
     border-radius: 999px;
     margin-top: 0.85rem;
     overflow: hidden;
@@ -871,14 +871,14 @@
   .progress-label {
     font-size: 0.78rem;
     font-weight: 700;
-    color: #334155;
+    color: var(--color-text-primary);
   }
 
   .progress-pct {
     font-size: 0.78rem;
     font-weight: 800;
-    color: #047857;
-    background: #dcfce7;
+    color: var(--color-success-text);
+    background: var(--color-success-bg);
     border: 1px solid #86efac;
     padding: 0.1rem 0.55rem;
     border-radius: 999px;
@@ -886,7 +886,7 @@
 
   .progress-bar {
     height: 8px;
-    background: #e2e8f0;
+    background: var(--color-surface-alt);
     border-radius: 999px;
     overflow: hidden;
   }
@@ -916,7 +916,7 @@
     justify-content: center;
     font-size: 0.68rem;
     font-weight: 800;
-    background: #f1f5f9;
+    background: var(--color-surface-alt);
     color: #94a3b8;
     border: 1px solid #e2e8f0;
   }

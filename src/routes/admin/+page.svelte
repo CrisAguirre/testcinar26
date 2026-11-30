@@ -138,7 +138,7 @@
 
   .banner-desc {
     font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.75);
+    color: var(--color-surface);
     margin: 0;
   }
 
@@ -148,7 +148,7 @@
     gap: 0.4rem;
     background: transparent;
     border: none;
-    color: rgba(255, 255, 255, 0.75);
+    color: var(--color-surface);
     padding: 0;
     font-size: 0.8rem;
     font-weight: 500;
@@ -208,10 +208,10 @@
     align-items: center;
     gap: 1rem;
     padding: 1.25rem 1.5rem;
-    background: white;
+    background: var(--color-surface);
     border-radius: 16px;
     text-decoration: none;
-    color: #0f172a;
+    color: var(--color-text-primary);
     border: 1px solid rgba(0, 0, 0, 0.06);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -262,7 +262,7 @@
 
   .card-desc {
     font-size: 0.8rem;
-    color: #64748b;
+    color: var(--color-text-secondary);
     flex: 1;
     min-width: 0;
   }
@@ -275,7 +275,7 @@
   }
 
   .card:hover .card-arrow {
-    color: #7c3aed;
+    color: var(--color-purple-text);
     transform: translateX(4px);
   }
 

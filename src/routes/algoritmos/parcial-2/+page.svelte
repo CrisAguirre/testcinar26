@@ -989,7 +989,7 @@
 
   .welcome-subtitle {
     text-align: center;
-    color: #888;
+    color: var(--color-text-secondary);
     margin: 0 0 1.5rem;
     font-size: 0.95rem;
   }
@@ -1005,7 +1005,7 @@
 
   .attempts-info {
     font-size: 0.9rem;
-    color: #666;
+    color: var(--color-text-secondary);
     margin: 0 0 1rem;
   }
 
@@ -1044,7 +1044,7 @@
   .attempt-number {
     font-size: 0.82rem;
     font-weight: 700;
-    color: #444;
+    color: var(--color-text-primary);
     margin-bottom: 0.2rem;
   }
 
@@ -1088,7 +1088,7 @@
 
   .window-info {
     font-size: 0.8rem;
-    color: #888;
+    color: var(--color-text-secondary);
     line-height: 1.6;
     background: var(--color-surface-alt);
     padding: 0.6rem 0.85rem;
@@ -1116,12 +1116,12 @@
 
   .attempt-label {
     font-weight: 700;
-    color: #444;
+    color: var(--color-text-primary);
     min-width: 80px;
   }
 
   .attempt-meta {
-    color: #888;
+    color: var(--color-text-secondary);
   }
 
   .no-attempts {
@@ -1160,7 +1160,7 @@
   .recommendations li {
     font-size: 0.92rem;
     line-height: 1.5;
-    color: #444;
+    color: var(--color-text-primary);
     padding-left: 0.25rem;
   }
 
@@ -1206,7 +1206,7 @@
 
   .question-counter {
     font-size: 0.85rem;
-    color: #888;
+    color: var(--color-text-secondary);
   }
 
   .exam-header-right {
@@ -1312,7 +1312,7 @@
 
   .question-tema {
     font-size: 0.78rem;
-    color: #888;
+    color: var(--color-text-secondary);
     font-weight: 600;
   }
 
@@ -1396,7 +1396,7 @@
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
-    color: #444;
+    color: var(--color-text-primary);
   }
 
   .nav-btn:hover:not(:disabled) {
@@ -1439,7 +1439,7 @@
   }
 
   .finish-info {
-    color: #666;
+    color: var(--color-text-secondary);
     margin: 0.5rem 0 1.5rem;
   }
 
@@ -1472,7 +1472,7 @@
 
   .summary-label {
     font-size: 0.82rem;
-    color: #888;
+    color: var(--color-text-secondary);
     font-weight: 600;
   }
 
@@ -1503,7 +1503,7 @@
 
   .review-num {
     font-weight: 600;
-    color: #444;
+    color: var(--color-text-primary);
   }
 
   .review-status {
@@ -1537,7 +1537,7 @@
 
   .score-label {
     font-size: 0.85rem;
-    color: #666;
+    color: var(--color-text-secondary);
     font-weight: 600;
     margin: 0.25rem 0 0.5rem;
   }

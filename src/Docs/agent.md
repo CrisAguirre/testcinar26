@@ -714,9 +714,10 @@ Retomar desde `C:\Users\USUARIO\Desktop\exams\testcinar26` con: `opencode -s ses
 - **Login**: inscripciones cargadas antes de navegar (`preloadAfterLogin`), sin F5; limpieza de stores al cerrar sesión.
 - **Modo oscuro**: superficies y textos por variables; sin grises ni colores de texto (todo blanco); banners y username blancos; login y "Servidor listo" legibles en claro.
 - **Editor DFD**: auto-fit + `ResizeObserver` + botón ⛶; `viewBox` recalculado con límites reales y padding de 40 px → N6/N7 completos y centrados.
+- **Feedback de resultados P2 (Algoritmos y DW2)**: `buildP2ExamData` guarda `isCorrect`; Inicio y Dashboard calculan correct/parcial/incorrect con fallback para envíos antiguos y soportan única, múltiple, asociación, abierta y DFD. Backfill aplicado a 3 grades de Algoritmos P2 (45 preguntas); intento de David: 13 correctas, 2 parciales, 0 incorrectas.
 
 ### Pendiente de despliegue
-- Backend y frontend: overrides de David/DEMO 2, correcciones de tema/login/banners y renderer DFD.
+- Backend y frontend: overrides de David/DEMO 2, correcciones de tema/login/banners, renderer DFD y feedback de resultados P2.
 - Sin commit ni push realizados.
 
 ### Pendiente de calificación
@@ -726,7 +727,7 @@ Retomar desde `C:\Users\USUARIO\Desktop\exams\testcinar26` con: `opencode -s ses
 
 ### Verificación técnica
 - Backend: **49/49 tests**, ESLint limpio.
-- Frontend: build OK; tests del P2 y DFD OK (incluye `extents.test.js`); Impeccable sin hallazgos en las páginas tocadas.
+- Frontend: build OK; tests del P2 **22/22**, DFD **37/37** (incluye `extents.test.js` y regresión de `isCorrect`); Impeccable sin hallazgos en las páginas tocadas.
 - Fallos preexistentes de entorno: `api.grades` contra backend vivo, `api.test.js`, `exam.test.js`, `parcial1_algo.test.js`, `examLock.test.js` (fechas antiguas).
 
 ### Cierre

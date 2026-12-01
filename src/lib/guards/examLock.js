@@ -116,17 +116,17 @@ export function isDW2P1LockedFor(user) {
   return !isDW2P1Open(user);
 }
 
-// Parcial 2 — Algoritmos: simulacro 01/12 08:00 → 02/12 18:30; evaluación 02/12 18:30-20:30.
-export const ALGO_P2_PREP_OPEN = new Date('2026-12-01T08:00:00-05:00');
-export const ALGO_P2_PREP_CLOSE = new Date('2026-12-02T18:30:00-05:00');
-export const ALGO_P2_EVAL_START = new Date('2026-12-02T18:30:00-05:00');
-export const ALGO_P2_EVAL_END = new Date('2026-12-02T20:30:00-05:00');
+// Parcial 2 — Algoritmos: simulacro 30/11 08:00 → 01/12 18:30; evaluación 01/12 18:30-20:30.
+export const ALGO_P2_PREP_OPEN = new Date('2026-11-30T08:00:00-05:00');
+export const ALGO_P2_PREP_CLOSE = new Date('2026-12-01T18:30:00-05:00');
+export const ALGO_P2_EVAL_START = new Date('2026-12-01T18:30:00-05:00');
+export const ALGO_P2_EVAL_END = new Date('2026-12-01T20:30:00-05:00');
 
-// Parcial 2 — DW2: simulacro 02/12 08:00 → 02/12 18:30; evaluación 03/12 18:30-20:30.
-export const DW2P2_PREP_OPEN = new Date('2026-12-02T08:00:00-05:00');
+// Parcial 2 — DW2: simulacro 01/12 08:00 → 02/12 18:30; evaluación 02/12 18:30-20:30.
+export const DW2P2_PREP_OPEN = new Date('2026-12-01T08:00:00-05:00');
 export const DW2P2_PREP_CLOSE = new Date('2026-12-02T18:30:00-05:00');
-export const DW2P2_EVAL_START = new Date('2026-12-03T18:30:00-05:00');
-export const DW2P2_EVAL_END = new Date('2026-12-03T20:30:00-05:00');
+export const DW2P2_EVAL_START = new Date('2026-12-02T18:30:00-05:00');
+export const DW2P2_EVAL_END = new Date('2026-12-02T20:30:00-05:00');
 
 /**
  * @param {'algo'|'dw2'} course

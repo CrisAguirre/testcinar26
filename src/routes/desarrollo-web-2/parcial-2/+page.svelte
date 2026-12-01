@@ -17,7 +17,7 @@
   const STORAGE_KEY = cfg.storageKey;
   const DETAIL_KEY = cfg.detailKey;
 
-  // Ventana propia: simulacro 02/12 08:00 → 18:30, evaluación 03/12 18:30-20:30.
+  // Ventana propia: simulacro 01/12 08:00 → 18:30, evaluación 02/12 18:30-20:30.
   let examLocked = $derived(isP2LockedFor('dw2', $currentUser));
   $effect(() => {
     if (!$currentUser) { goto('/login'); return; }
@@ -142,14 +142,14 @@
     if (window.kind === 'preparacion') {
       return {
         total: 1, used: Math.min(used, 1), remaining: Math.max(0, 1 - used),
-        windowLabel: 'Simulacro (02/12 08:00 → 18:30)', enabled: used < 1
+        windowLabel: 'Simulacro (01/12 08:00 → 18:30)', enabled: used < 1
       };
     }
     if (window.kind === 'evaluacion') {
       const usedInEval = Math.max(0, used - 1);
       return {
         total: 1, used: usedInEval, remaining: Math.max(0, 1 - usedInEval),
-        windowLabel: 'Evaluación (03/12, 18:30 - 20:30)', enabled: used < 2
+        windowLabel: 'Evaluación (02/12, 18:30 - 20:30)', enabled: used < 2
       };
     }
     return { total: 2, used, remaining: 0, windowLabel: 'Fuera de la ventana de examen', enabled: false };
@@ -533,7 +533,7 @@
             {#if isUnlimited}
               Dispones de <strong>intentos ilimitados</strong> como coordinador.
             {:else}
-              Dispones de <strong>2 intentos</strong>: <strong>1 Simulacro</strong> (02/12 desde las 8:00 a. m. hasta las 6:30 p. m.) y <strong>1 Evaluación</strong> (03/12 de 6:30 a 8:30 p. m.).
+              Dispones de <strong>2 intentos</strong>: <strong>1 Simulacro</strong> (01/12 desde las 8:00 a. m. hasta las 6:30 p. m.) y <strong>1 Evaluación</strong> (02/12 de 6:30 a 8:30 p. m.).
             {/if}
           </p>
           <div class="attempts-grid">
@@ -573,9 +573,9 @@
             {#if slots.windowLabel.includes('habilitados')}
               <strong>📅 Ventana habilitada:</strong> simulacro y evaluación disponibles hasta el cierre de tu ventana.<br>
             {:else}
-              <strong>📅 Simulacro:</strong> 02/12 de 8:00 a. m. a 6:30 p. m.<br>
+              <strong>📅 Simulacro:</strong> 01/12 de 8:00 a. m. a 6:30 p. m.<br>
             {/if}
-            <strong>📅 Evaluación:</strong> 03/12 de 6:30 a 8:30 p. m. (hora Colombia)
+            <strong>📅 Evaluación:</strong> 02/12 de 6:30 a 8:30 p. m. (hora Colombia)
           </div>
           {/if}
         </div>

@@ -28,42 +28,44 @@ const DAVID_SANTIAGO = { role: 'student', email: 'algo11@cinar.edu.co' };
 const DEMO2 = { role: 'student', email: 'demo2@cinar.edu.co' };
 
 describe('constantes del Parcial 2 (hora Colombia, UTC-5)', () => {
-  it('Algoritmos: simulacro 01/12 08:00 → 02/12 18:30 y evaluación 02/12 18:30-20:30', () => {
-    expect(ALGO_P2_PREP_OPEN.toISOString()).toBe('2026-12-01T13:00:00.000Z');
-    expect(ALGO_P2_PREP_CLOSE.toISOString()).toBe('2026-12-02T23:30:00.000Z');
-    expect(ALGO_P2_EVAL_START.toISOString()).toBe('2026-12-02T23:30:00.000Z');
-    expect(ALGO_P2_EVAL_END.toISOString()).toBe('2026-12-03T01:30:00.000Z');
+  it('Algoritmos: simulacro 30/11 08:00 → 01/12 18:30 y evaluación 01/12 18:30-20:30', () => {
+    expect(ALGO_P2_PREP_OPEN.toISOString()).toBe('2026-11-30T13:00:00.000Z');
+    expect(ALGO_P2_PREP_CLOSE.toISOString()).toBe('2026-12-01T23:30:00.000Z');
+    expect(ALGO_P2_EVAL_START.toISOString()).toBe('2026-12-01T23:30:00.000Z');
+    expect(ALGO_P2_EVAL_END.toISOString()).toBe('2026-12-02T01:30:00.000Z');
   });
 
-  it('DW2: simulacro 02/12 08:00 → 18:30 y evaluación 03/12 18:30-20:30', () => {
-    expect(DW2P2_PREP_OPEN.toISOString()).toBe('2026-12-02T13:00:00.000Z');
+  it('DW2: simulacro 01/12 08:00 → 18:30 y evaluación 02/12 18:30-20:30', () => {
+    expect(DW2P2_PREP_OPEN.toISOString()).toBe('2026-12-01T13:00:00.000Z');
     expect(DW2P2_PREP_CLOSE.toISOString()).toBe('2026-12-02T23:30:00.000Z');
-    expect(DW2P2_EVAL_START.toISOString()).toBe('2026-12-03T23:30:00.000Z');
-    expect(DW2P2_EVAL_END.toISOString()).toBe('2026-12-04T01:30:00.000Z');
+    expect(DW2P2_EVAL_START.toISOString()).toBe('2026-12-02T23:30:00.000Z');
+    expect(DW2P2_EVAL_END.toISOString()).toBe('2026-12-03T01:30:00.000Z');
   });
 });
 
 describe('getP2Window / isP2LockedFor', () => {
-  it('Algoritmos abre el simulacro el 01/12 y la evaluación el 02/12 a las 18:30', () => {
-    setTime('2026-11-30T23:59:59-05:00');
+  it('Algoritmos abre el simulacro el 30/11 y la evaluación el 01/12 a las 18:30', () => {
+    setTime('2026-11-30T07:59:59-05:00');
     expect(getP2Window('algo', ESTUDIANTE).kind).toBe('closed');
     expect(isP2LockedFor('algo', ESTUDIANTE)).toBe(true);
-    setTime('2026-12-01T08:00:00-05:00');
+    setTime('2026-11-30T08:00:00-05:00');
     expect(getP2Window('algo', ESTUDIANTE).kind).toBe('preparacion');
     expect(isP2LockedFor('algo', ESTUDIANTE)).toBe(false);
-    setTime('2026-12-02T18:30:00-05:00');
+    setTime('2026-12-01T18:30:00-05:00');
     expect(getP2Window('algo', ESTUDIANTE).kind).toBe('evaluacion');
-    setTime('2026-12-02T20:30:01-05:00');
+    setTime('2026-12-01T20:30:01-05:00');
     expect(getP2Window('algo', ESTUDIANTE).kind).toBe('closed');
   });
 
-  it('DW2 abre el simulacro el 02/12 y la evaluación el 03/12', () => {
-    setTime('2026-12-02T08:00:00-05:00');
+  it('DW2 abre el simulacro el 01/12 y la evaluación el 02/12', () => {
+    setTime('2026-12-01T08:00:00-05:00');
+    expect(getP2Window('dw2', ESTUDIANTE).kind).toBe('preparacion');
+    setTime('2026-12-02T18:29:59-05:00');
     expect(getP2Window('dw2', ESTUDIANTE).kind).toBe('preparacion');
     setTime('2026-12-02T18:30:00-05:00');
-    expect(getP2Window('dw2', ESTUDIANTE).kind).toBe('closed');
-    setTime('2026-12-03T18:30:00-05:00');
     expect(getP2Window('dw2', ESTUDIANTE).kind).toBe('evaluacion');
+    setTime('2026-12-02T20:30:01-05:00');
+    expect(getP2Window('dw2', ESTUDIANTE).kind).toBe('closed');
   });
 
   it('Jairo y David tienen simulacro anticipado desde el 29/11 (solo ellos)', () => {

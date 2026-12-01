@@ -17,7 +17,7 @@
   const STORAGE_KEY = cfg.storageKey;
   const DETAIL_KEY = cfg.detailKey;
 
-  // Ventana propia: simulacro 01/12 08:00 → 02/12 18:30, evaluación 02/12 18:30-20:30.
+  // Ventana propia: simulacro 30/11 08:00 → 01/12 18:30, evaluación 01/12 18:30-20:30.
   // Dos estudiantes tienen ventana anticipada configurada por correo (ver guards/examLock.js).
   let examLocked = $derived(isP2LockedFor('algo', $currentUser));
   $effect(() => {
@@ -151,7 +151,7 @@
     if (window.kind === 'preparacion') {
       return {
         total: 1, used: Math.min(used, 1), remaining: Math.max(0, 1 - used),
-        windowLabel: hasParcial2Override ? 'Simulacro (tu ventana habilitada)' : 'Simulacro (01/12 08:00 → 02/12 18:30)',
+        windowLabel: hasParcial2Override ? 'Simulacro (tu ventana habilitada)' : 'Simulacro (30/11 08:00 → 01/12 18:30)',
         enabled: used < 1
       };
     }
@@ -159,7 +159,7 @@
       const usedInEval = Math.max(0, used - 1);
       return {
         total: 1, used: usedInEval, remaining: Math.max(0, 1 - usedInEval),
-        windowLabel: 'Evaluación (02/12, 18:30 - 20:30)', enabled: used < 2
+        windowLabel: 'Evaluación (01/12, 18:30 - 20:30)', enabled: used < 2
       };
     }
     return { total: 2, used, remaining: 0, windowLabel: 'Fuera de la ventana de examen', enabled: false };
@@ -589,7 +589,7 @@
             {#if isUnlimited}
               Dispones de <strong>intentos ilimitados</strong> como coordinador.
             {:else}
-              Dispones de <strong>2 intentos</strong>: <strong>1 Simulacro</strong> (01/12 desde las 8:00 a. m.) y <strong>1 Evaluación</strong> (02/12 de 6:30 a 8:30 p. m.).
+              Dispones de <strong>2 intentos</strong>: <strong>1 Simulacro</strong> (30/11 desde las 8:00 a. m.) y <strong>1 Evaluación</strong> (01/12 de 6:30 a 8:30 p. m.).
             {/if}
           </p>
           <div class="attempts-grid">
@@ -629,11 +629,11 @@
             {#if slots.windowLabel.includes('habilitados')}
               <strong>📅 Ventana habilitada:</strong> simulacro y evaluación disponibles hasta el cierre de tu ventana.<br>
             {:else if hasParcial2Override}
-              <strong>📅 Simulacro:</strong> disponible en tu ventana habilitada hasta el 02/12 a las 6:30 p. m.<br>
+              <strong>📅 Simulacro:</strong> disponible en tu ventana habilitada hasta el 01/12 a las 6:30 p. m.<br>
             {:else}
-              <strong>📅 Simulacro:</strong> 01/12 desde las 8:00 a. m. hasta el 02/12 a las 6:30 p. m.<br>
+              <strong>📅 Simulacro:</strong> 30/11 desde las 8:00 a. m. hasta el 01/12 a las 6:30 p. m.<br>
             {/if}
-            <strong>📅 Evaluación:</strong> 02/12 de 6:30 a 8:30 p. m. (hora Colombia)
+            <strong>📅 Evaluación:</strong> 01/12 de 6:30 a 8:30 p. m. (hora Colombia)
           </div>
           {/if}
         </div>

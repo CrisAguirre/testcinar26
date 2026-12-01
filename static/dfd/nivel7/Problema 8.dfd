@@ -1,0 +1,99 @@
+ Dfd (c)
+1
+1
+1
+0
+0
+6
+2
+5
+stock
+1
+0
+8
+cantidad
+1
+0
+4
+1
+70
+'Inventario: 1 Stock inicial, 2 Despachar, 3 Ver existencias, 0 Salir'
+5
+1
+6
+opcion
+9
+1
+11
+opcion <> 0
+7
+0
+1
+10
+opcion = 1
+13
+5
+1
+5
+stock
+4
+1
+35
+'Stock inicial registrado: ', stock
+13
+7
+0
+1
+10
+opcion = 2
+13
+5
+1
+8
+cantidad
+7
+0
+1
+17
+stock >= cantidad
+4
+1
+32
+'No hay existencias suficientes'
+13
+6
+1
+5
+stock
+14
+stock-cantidad
+4
+1
+37
+'Despacho realizado. Quedan: ', stock
+13
+13
+7
+0
+1
+10
+opcion = 3
+13
+4
+1
+31
+'Existencias actuales: ', stock
+13
+4
+1
+2
+''
+5
+1
+6
+opcion
+11
+4
+1
+18
+'Fin del programa'

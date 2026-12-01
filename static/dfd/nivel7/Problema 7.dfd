@@ -1,0 +1,61 @@
+ Dfd (c)
+1
+1
+1
+0
+0
+4
+1
+28
+'Ingrese la clave de acceso'
+5
+1
+5
+clave
+7
+0
+1
+12
+clave = 2026
+4
+1
+18
+'Clave incorrecta'
+13
+4
+1
+18
+'Acceso concedido'
+4
+1
+26
+'Menu: 1 Saludar, 0 Salir'
+5
+1
+6
+opcion
+9
+1
+11
+opcion <> 0
+7
+0
+1
+10
+opcion = 1
+13
+4
+1
+29
+'Hola, bienvenido al sistema'
+13
+5
+1
+6
+opcion
+11
+4
+1
+19
+'Sesion finalizada'
+13

@@ -114,7 +114,14 @@
       void fitAfterRender();
     } catch (err) {
       console.error(err);
-      consoleOutput = ['--- Error al cargar el ejercicio: verifica Nivel 1 (1-16), Nivel 2 (1-22), Nivel 3 (1-12), Nivel 4 (1-10), Nivel 5 (1-10), Nivel 6 (1-8) o Nivel 7 (1-8) ---'];
+      // No dejar un esqueleto viejo que confunda: limpiar y avisar.
+      dfdContent = '';
+      currentFileName = 'ejercicio.dfd';
+      selectedPath = null;
+      editArmed = false;
+      executingPath = null;
+      liveVariables = {};
+      consoleOutput = [`--- No se pudo cargar ${nivel} Problema ${id}. Selecciona otro ejercicio o pulsa Nuevo. ---`];
     }
   }
   
@@ -933,7 +940,9 @@
       <h3>1️⃣ Componentes — arrastra o toca +</h3>
       <p class="sidebar-help">
         <strong>Para estudiantes:</strong> arrastra al lienzo y suelta en la zona azul <em>"+ soltar aquí"</em>.
-        O haz clic en <strong>+</strong> para agregar al final. Después haz clic en la figura para escribir sus datos.
+        O haz clic en <strong>+</strong> para agregar al final. Después haz clic en la figura para escribir sus datos.<br />
+        <strong>En tablet o celular:</strong> no uses arrastrar; <strong>toca</strong> el componente y se inserta
+        (si tienes una figura seleccionada, se inserta junto a ella).
       </p>
       <div class="palette">
         <div class="palette-item palette-static" title="Inicio y Fin se crean solos"><div class="palette-shape start"></div> Inicio/Fin <span class="palette-tag">auto</span></div>

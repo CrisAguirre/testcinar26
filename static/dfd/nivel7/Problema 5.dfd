@@ -1,0 +1,121 @@
+ Dfd (c)
+1
+1
+1
+0
+0
+6
+4
+5
+nota1
+1
+0
+5
+nota2
+1
+0
+5
+nota3
+1
+0
+8
+promedio
+1
+0
+4
+1
+73
+'Menu de notas: 1 Ingresar notas, 2 Ver aprobacion, 3 Reiniciar, 0 Salir'
+5
+1
+6
+opcion
+9
+1
+11
+opcion <> 0
+7
+0
+1
+10
+opcion = 1
+13
+5
+1
+17
+nota1,nota2,nota3
+6
+1
+8
+promedio
+21
+(nota1+nota2+nota3)/3
+4
+1
+22
+'Promedio: ', promedio
+13
+7
+0
+1
+10
+opcion = 2
+13
+7
+0
+1
+13
+promedio >= 3
+4
+1
+12
+'No aprueba'
+13
+4
+1
+9
+'Aprueba'
+13
+13
+7
+0
+1
+10
+opcion = 3
+13
+6
+4
+5
+nota1
+1
+0
+5
+nota2
+1
+0
+5
+nota3
+1
+0
+8
+promedio
+1
+0
+4
+1
+19
+'Notas reiniciadas'
+13
+4
+1
+2
+''
+5
+1
+6
+opcion
+11
+4
+1
+18
+'Fin del programa'

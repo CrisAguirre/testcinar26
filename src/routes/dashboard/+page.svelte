@@ -133,14 +133,40 @@
     showReview = true;
   }
 
+  const AUTO_TYPES = ['mc', 'multiple', 'association'];
+
+  function isAnswerCorrect(q: any): boolean {
+    if (q?.isCorrect !== undefined && q?.isCorrect !== null) return !!q.isCorrect;
+    if (q?.type === 'mc') return q.studentAnswer === q.correctAnswer;
+    const given = q?.studentAnswer;
+    const correct = q?.correctAnswer;
+    if (!Array.isArray(given) || !Array.isArray(correct) || given.length !== correct.length) return false;
+    if (q.type === 'association') return given.every((v: any, i: number) => v === correct[i]);
+    const a = [...given].sort();
+    const b = [...correct].sort();
+    return a.every((v: any, i: number) => v === b[i]);
+  }
+
+  function hasPartialCredit(q: any): boolean {
+    return Number(q?.points) > 0 && Number(q?.points) < Number(q?.maxPoints ?? 1);
+  }
+
+  function formatStudentAnswer(q: any): string {
+    const a = q?.studentAnswer;
+    if (a === undefined || a === null || a === '') return '—';
+    if (q?.type === 'multiple' && Array.isArray(a)) return a.map((i: number) => q.options?.[i] ?? i).join(' · ');
+    if (q?.type === 'association' && Array.isArray(a)) return a.map((ri: number, li: number) => `${q.left?.[li] ?? `A${li + 1}`} → ${q.right?.[ri] ?? ri}`).join(' · ');
+    return String(a);
+  }
+
   function getMcCorrectCount(data: any): number {
     if (!data?.questions) return 0;
-    return data.questions.filter((q: any) => q.type === 'mc' && q.isCorrect).length;
+    return data.questions.filter((q: any) => AUTO_TYPES.includes(q.type) && isAnswerCorrect(q)).length;
   }
 
   function getMcTotalCount(data: any): number {
     if (!data?.questions) return 0;
-    return data.questions.filter((q: any) => q.type === 'mc').length;
+    return data.questions.filter((q: any) => AUTO_TYPES.includes(q.type)).length;
   }
 
   function getOpenTotalCount(data: any): number {
@@ -321,31 +347,43 @@
             <div class="review-question {q.type === 'open' ? 'open-review' : ''}">
               <div class="review-q-header">
                 <span class="review-q-num">Pregunta {i + 1}</span>
-                <span class="review-q-badge {q.type === 'mc' ? 'badge-mc' : 'badge-open'}">
-                  {q.type === 'mc' ? 'Selección Múltiple' : 'Abierta'}
+                <span class="review-q-badge {AUTO_TYPES.includes(q.type) ? 'badge-mc' : 'badge-open'}">
+                  {q.type === 'mc' ? 'Selección única'
+                    : q.type === 'multiple' ? 'Selección múltiple'
+                    : q.type === 'association' ? 'Asociación'
+                    : q.type === 'dfd' ? 'Ejercicio DFD' : 'Abierta'}
                 </span>
                 <span class="review-q-tema">Tema {q.tema}</span>
               </div>
               <p class="review-q-text">{q.question}</p>
 
-              {#if q.type === 'mc'}
-                <div class="review-mc-options">
-                  {#each q.options as opt, oi}
-                    <div class="review-option {q.studentAnswer === oi ? 'review-selected' : ''} {oi === q.correctAnswer ? 'review-correct' : ''}">
-                      <span class="review-option-indicator">
-                        {#if oi === q.correctAnswer}✓{:else if q.studentAnswer === oi && !q.isCorrect}✗{:else}&bull;{/if}
-                      </span>
-                      <span>{opt}</span>
-                      {#if oi === q.correctAnswer}
-                        <span class="review-correct-label">Correcta</span>
-                      {/if}
-                    </div>
-                  {/each}
-                </div>
+              {#if AUTO_TYPES.includes(q.type)}
+                {#if q.type === 'mc'}
+                  <div class="review-mc-options">
+                    {#each q.options as opt, oi}
+                      <div class="review-option {q.studentAnswer === oi ? 'review-selected' : ''} {oi === q.correctAnswer ? 'review-correct' : ''}">
+                        <span class="review-option-indicator">
+                          {#if oi === q.correctAnswer}✓{:else if q.studentAnswer === oi && !isAnswerCorrect(q)}✗{:else}&bull;{/if}
+                        </span>
+                        <span>{opt}</span>
+                        {#if oi === q.correctAnswer}
+                          <span class="review-correct-label">Correcta</span>
+                        {/if}
+                      </div>
+                    {/each}
+                  </div>
+                {:else}
+                  <div class="review-open-answer">
+                    <strong>Respuesta del estudiante:</strong>
+                    <p class="review-student-answer">{formatStudentAnswer(q)}</p>
+                  </div>
+                {/if}
                 <div class="review-mc-result">
-                  {#if q.isCorrect}
+                  {#if isAnswerCorrect(q)}
                     <span class="result-correct">✓ Correcta</span>
-                  {:else if q.studentAnswer !== undefined && q.studentAnswer !== ''}
+                  {:else if hasPartialCredit(q)}
+                    <span class="result-graded">◐ Parcial</span>
+                  {:else if q.studentAnswer !== undefined && q.studentAnswer !== '' && !(Array.isArray(q.studentAnswer) && q.studentAnswer.length === 0)}
                     <span class="result-incorrect">✗ Incorrecta</span>
                   {:else}
                     <span class="result-unanswered">— Sin responder</span>

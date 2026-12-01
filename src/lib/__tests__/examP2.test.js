@@ -91,7 +91,9 @@ describe('respuestas y puntajes', () => {
     const answers = { 1: 2, 2: [0, 2], 3: [1, 0, 3, 2, 4], 4: 'texto' };
     const data = buildP2ExamData(questions, answers);
     expect(data).toHaveLength(4);
-    expect(data[0]).toMatchObject({ id: 1, type: 'mc', studentAnswer: 2, points: 1 });
+    expect(data[0]).toMatchObject({ id: 1, type: 'mc', studentAnswer: 2, points: 1, isCorrect: true });
+    expect(data[1]).toMatchObject({ id: 2, type: 'multiple', points: 1, isCorrect: true });
+    expect(data[2]).toMatchObject({ id: 3, type: 'association', points: 1, isCorrect: true });
     expect(data[1].options).toEqual(undefined);
     expect(data[2]).toMatchObject({ left: undefined, right: ['a', 'b', 'c', 'd', 'e'], points: 1 });
     expect(data[3]).toMatchObject({ openScore: null, openMaxScore: 5, points: 0 });

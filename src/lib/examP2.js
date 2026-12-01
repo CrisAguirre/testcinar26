@@ -157,6 +157,9 @@ export function buildP2ExamData(questions, answers, cfg = null, meta = {}) {
     correctAnswer: q.answer,
     studentAnswer: answers?.[q.id],
     points: scoreQuestionP2(q, answers?.[q.id]),
+    isCorrect: ['mc', 'multiple', 'association'].includes(q.type)
+      ? scoreQuestionP2(q, answers?.[q.id]) === 1
+      : undefined,
     maxPoints,
     openScore: null,
     openMaxScore: q.type === 'open' || q.type === 'dfd' ? maxPoints : undefined,

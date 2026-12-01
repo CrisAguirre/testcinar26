@@ -690,6 +690,18 @@ Retomar desde `C:\Users\USUARIO\Desktop\exams\testcinar26` con: `opencode -s ses
 - **Preguntas abiertas**: no hay pendientes en estudiantes reales. En DW2 P1 todas las abiertas están revisadas; solo quedan 25 abiertas sin calificar en registros de **administrador/demo** (`6ab46a47…`: 5; `6ad92c8b…`: 10; `6ad7a048…` demo2: 10). El Parcial 1 de Algoritmos no tiene preguntas abiertas (todas son MC + archivo).
 - **Harold Quiroz**: **no** tiene nota de `Desarrollo Web 2 - Parcial 1`. Sus notas son todas de Desarrollo Web 1 (P1×3, P2×2, Taller×3) y está inscrito en `desarrollo-web-1` y `desarrollo-web-2`; no hay evidencia de que haya presentado el P1 de DW2.
 
+## Corrección del feedback de respuestas (30/11/2026)
+
+**Síntoma**: en el resumen final el estudiante veía bien/mal correctamente, pero al consultar el intento después (Inicio/Detalle) las respuestas correctas aparecían como incorrectas. Reportado por David Santiago Erazo en su simulacro de Algoritmos P2.
+
+**Causa**: `buildP2ExamData` guardaba `points`/`correctAnswer`/`studentAnswer`, pero **no `isCorrect`**; las vistas de consulta (`+page.svelte` y `dashboard/+page.svelte`) decidían con `q.isCorrect` y además solo contemplaban `type === 'mc'`.
+
+**Cambios**:
+- `examP2.js` → `buildP2ExamData` guarda `isCorrect` para `mc`, `multiple` y `association` (comparación completa; los parciales conservan `points`).
+- `+page.svelte` y `dashboard/+page.svelte`: helper `isAnswerCorrect()` con **fallback** para envíos antiguos (compara `studentAnswer` vs `correctAnswer`, incluye arrays), `hasPartialCredit()` y `formatStudentAnswer()`. Ahora cubren única, múltiple, asociación, abierta y DFD, y muestran «◐ Parcial» cuando corresponde.
+- **Backfill en producción**: se recorrieron los 3 grades de `Algoritmos - Parcial 2` (45 preguntas auto) y se añadió `isCorrect`/`points`/`maxPoints` faltantes. El intento de David quedó con **13 correctas, 2 parciales, 0 incorrectas**. No había intentos de `Desarrollo Web 2 - Parcial 2` aún.
+- Test de regresión en `examP2.test.js` para `isCorrect` en los tres tipos.
+
 ## Estado final de la sesión (30/11/2026)
 
 ### Implementado y verificado

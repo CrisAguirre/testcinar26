@@ -93,12 +93,43 @@
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   }
 
+  const AUTO_TYPES = ['mc', 'multiple', 'association'];
+
+  function isAnswerCorrect(q: any): boolean {
+    if (q?.isCorrect !== undefined && q?.isCorrect !== null) return !!q.isCorrect;
+    // Compatibilidad con envíos antiguos que no guardaron isCorrect.
+    if (q?.type === 'mc') return q.studentAnswer === q.correctAnswer;
+    const given = q?.studentAnswer;
+    const correct = q?.correctAnswer;
+    if (!Array.isArray(given) || !Array.isArray(correct) || given.length !== correct.length) return false;
+    if (q.type === 'association') return given.every((v: any, i: number) => v === correct[i]);
+    const a = [...given].sort();
+    const b = [...correct].sort();
+    return a.every((v: any, i: number) => v === b[i]);
+  }
+
+  function hasPartialCredit(q: any): boolean {
+    return Number(q?.points) > 0 && Number(q?.points) < Number(q?.maxPoints ?? 1);
+  }
+
+  function formatStudentAnswer(q: any): string {
+    const a = q?.studentAnswer;
+    if (a === undefined || a === null || a === '') return '—';
+    if (q?.type === 'multiple' && Array.isArray(a)) {
+      return a.map((i: number) => q.options?.[i] ?? i).join(' · ');
+    }
+    if (q?.type === 'association' && Array.isArray(a)) {
+      return a.map((ri: number, li: number) => `${q.left?.[li] ?? `A${li + 1}`} → ${q.right?.[ri] ?? ri}`).join(' · ');
+    }
+    return String(a);
+  }
+
   function getMcCorrect(data: any): number {
-    return data?.questions?.filter((q: any) => q.type === 'mc' && q.isCorrect).length || 0;
+    return data?.questions?.filter((q: any) => AUTO_TYPES.includes(q.type) && isAnswerCorrect(q)).length || 0;
   }
 
   function getMcTotal(data: any): number {
-    return data?.questions?.filter((q: any) => q.type === 'mc').length || 0;
+    return data?.questions?.filter((q: any) => AUTO_TYPES.includes(q.type)).length || 0;
   }
 
   function getOpenReviewed(data: any): number {
@@ -218,15 +249,20 @@
               <div class="detail-question {q.type === 'open' ? 'open-q' : ''}">
                 <div class="detail-q-header">
                   <span class="detail-q-num">Pregunta {i + 1}</span>
-                  <span class="detail-q-badge {q.type === 'mc' ? 'badge-mc' : 'badge-open'}">
-                    {q.type === 'mc' ? 'Selección Múltiple' : 'Abierta'}
+                  <span class="detail-q-badge {AUTO_TYPES.includes(q.type) ? 'badge-mc' : 'badge-open'}">
+                    {q.type === 'mc' ? 'Selección única'
+                      : q.type === 'multiple' ? 'Selección múltiple'
+                      : q.type === 'association' ? 'Asociación'
+                      : q.type === 'dfd' ? 'Ejercicio DFD' : 'Abierta'}
                   </span>
                   <span class="detail-q-tema">Tema {q.tema}</span>
                   <span class="detail-q-result">
-                    {#if q.type === 'mc'}
-                      {#if q.isCorrect}
+                    {#if AUTO_TYPES.includes(q.type)}
+                      {#if isAnswerCorrect(q)}
                         <span class="result-correct">✓ Correcto</span>
-                      {:else if q.studentAnswer !== undefined && q.studentAnswer !== ''}
+                      {:else if hasPartialCredit(q)}
+                        <span class="result-graded">◐ Parcial</span>
+                      {:else if q.studentAnswer !== undefined && q.studentAnswer !== '' && !(Array.isArray(q.studentAnswer) && q.studentAnswer.length === 0)}
                         <span class="result-incorrect">✗ Incorrecto</span>
                       {:else}
                         <span class="result-unanswered">— Sin responder</span>
@@ -247,7 +283,7 @@
                     {#each q.options as opt, oi}
                       <div class="detail-option {q.studentAnswer === oi ? 'selected' : ''} {oi === q.correctAnswer ? 'correct' : ''}">
                         <span class="detail-option-indicator">
-                          {#if oi === q.correctAnswer}✓{:else if q.studentAnswer === oi && !q.isCorrect}✗{:else}&bull;{/if}
+                          {#if oi === q.correctAnswer}✓{:else if q.studentAnswer === oi && !isAnswerCorrect(q)}✗{:else}&bull;{/if}
                         </span>
                         <span>{opt}</span>
                         {#if oi === q.correctAnswer}
@@ -259,7 +295,7 @@
                 {:else}
                   <div class="detail-open-answer">
                     <strong>Tu respuesta:</strong>
-                    <p class="detail-student-answer">{q.studentAnswer || '—'}</p>
+                    <p class="detail-student-answer">{formatStudentAnswer(q)}</p>
                   </div>
                   {#if q.openScore !== null && q.openScore !== undefined}
                     <div class="detail-open-graded">

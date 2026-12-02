@@ -691,6 +691,7 @@ Retomar desde `C:\Users\USUARIO\Desktop\exams\testcinar26` con: `opencode -s ses
 - **Otras prácticas aún sin `dfdReview`**: Oscar Alexander Rodríguez Insuasti, intento 1 (`6ad802ff7cb980f61a222edb`, 14/20) y Jairo Granja Bravo, intento 1 (`6ad830defe8e65cbbf03a230`, 10/20). Quedan pendientes de corrección docente.
 - **Preguntas abiertas**: no hay pendientes en estudiantes reales. En DW2 P1 todas las abiertas están revisadas; solo quedan 25 abiertas sin calificar en registros de **administrador/demo** (`6ab46a47…`: 5; `6ad92c8b…`: 10; `6ad7a048…` demo2: 10). El Parcial 1 de Algoritmos no tiene preguntas abiertas (todas son MC + archivo).
 - **Harold Quiroz**: **no** tiene nota de `Desarrollo Web 2 - Parcial 1`. Sus notas son todas de Desarrollo Web 1 (P1×3, P2×2, Taller×3) y está inscrito en `desarrollo-web-1` y `desarrollo-web-2`; no hay evidencia de que haya presentado el P1 de DW2.
+- **Reinicio de intentos — Johan Sebastián Rodríguez (01/12/2026)**: se eliminaron sus **2 grades de `Algoritmos - Parcial 2`** (ambos 4.7/35, intento 1 duplicado) y su entrega DFD P2 (`q101`). Se conservaron Taller 1 (4/5) y los dos P1 (19/20). Respaldo en `%TEMP%\opencode\johan-p2-backup-*.json`. El contador del frontend se reinicia al detectar `serverAttempts===0`; si aparece un borrador guardado, debe elegir **Cancelar** para empezar limpio.
 
 ## Corrección del feedback de respuestas (30/11/2026)
 

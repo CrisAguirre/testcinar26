@@ -29,7 +29,9 @@ export const STUDENT_EXAM_OVERRIDES = {
   'g.ojeda@cinar.edu.co': {
     algoP1Open: new Date('2026-11-14T00:00:00-05:00'),
     algoP1Close: new Date('2026-11-22T23:59:59-05:00'),
-    algoP1MaxAttempts: 2
+    algoP1MaxAttempts: 2,
+    algoP2EvalStart: new Date('2026-12-01T18:30:00-05:00'),
+    algoP2EvalEnd: new Date('2026-12-02T23:59:59-05:00')
   },
   'h.quiroz@cinar.edu.co': {
     dw2P1Open: new Date('2026-11-14T00:00:00-05:00'),
@@ -116,11 +118,11 @@ export function isDW2P1LockedFor(user) {
   return !isDW2P1Open(user);
 }
 
-// Parcial 2 — Algoritmos: simulacro 30/11 08:00 → 01/12 18:30; evaluación 01/12 18:30-20:30.
+// Parcial 2 — Algoritmos: simulacro 30/11 08:00 → 01/12 18:30; evaluación 01/12 desde 18:30 hasta medianoche.
 export const ALGO_P2_PREP_OPEN = new Date('2026-11-30T08:00:00-05:00');
 export const ALGO_P2_PREP_CLOSE = new Date('2026-12-01T18:30:00-05:00');
 export const ALGO_P2_EVAL_START = new Date('2026-12-01T18:30:00-05:00');
-export const ALGO_P2_EVAL_END = new Date('2026-12-01T20:30:00-05:00');
+export const ALGO_P2_EVAL_END = new Date('2026-12-01T23:59:59-05:00');
 
 // Parcial 2 — DW2: simulacro 01/12 08:00 → 02/12 18:30; evaluación 02/12 18:30-20:30.
 export const DW2P2_PREP_OPEN = new Date('2026-12-01T08:00:00-05:00');
@@ -154,9 +156,15 @@ export function getP2Window(course, user = null, now = new Date()) {
   const prepOpen = isAlgo
     ? (override?.algoP2PrepOpen ?? ALGO_P2_PREP_OPEN)
     : (override?.dw2P2PrepOpen ?? DW2P2_PREP_OPEN);
-  const prepClose = isAlgo ? ALGO_P2_PREP_CLOSE : DW2P2_PREP_CLOSE;
-  const evalStart = isAlgo ? ALGO_P2_EVAL_START : DW2P2_EVAL_START;
-  const evalEnd = isAlgo ? ALGO_P2_EVAL_END : DW2P2_EVAL_END;
+  const prepClose = isAlgo
+    ? (override?.algoP2PrepClose ?? ALGO_P2_PREP_CLOSE)
+    : DW2P2_PREP_CLOSE;
+  const evalStart = isAlgo
+    ? (override?.algoP2EvalStart ?? ALGO_P2_EVAL_START)
+    : DW2P2_EVAL_START;
+  const evalEnd = isAlgo
+    ? (override?.algoP2EvalEnd ?? ALGO_P2_EVAL_END)
+    : DW2P2_EVAL_END;
 
   if (ms >= prepOpen.getTime() && ms < prepClose.getTime()) {
     return { kind: 'preparacion', label: 'Simulacro' };

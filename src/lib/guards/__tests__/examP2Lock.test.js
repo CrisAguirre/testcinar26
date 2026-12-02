@@ -26,13 +26,14 @@ const JAIRON = { role: 'student', email: 'algo5@cinar.edu.co' };
 const DAVID = { role: 'student', email: 'algo10@cinar.edu.co' };
 const DAVID_SANTIAGO = { role: 'student', email: 'algo11@cinar.edu.co' };
 const DEMO2 = { role: 'student', email: 'demo2@cinar.edu.co' };
+const ANDRES_OJEDA = { role: 'student', email: 'g.ojeda@cinar.edu.co' };
 
 describe('constantes del Parcial 2 (hora Colombia, UTC-5)', () => {
-  it('Algoritmos: simulacro 30/11 08:00 → 01/12 18:30 y evaluación 01/12 18:30-20:30', () => {
+  it('Algoritmos: simulacro 30/11 08:00 → 01/12 18:30 y evaluación 01/12 18:30 → medianoche', () => {
     expect(ALGO_P2_PREP_OPEN.toISOString()).toBe('2026-11-30T13:00:00.000Z');
     expect(ALGO_P2_PREP_CLOSE.toISOString()).toBe('2026-12-01T23:30:00.000Z');
     expect(ALGO_P2_EVAL_START.toISOString()).toBe('2026-12-01T23:30:00.000Z');
-    expect(ALGO_P2_EVAL_END.toISOString()).toBe('2026-12-02T01:30:00.000Z');
+    expect(ALGO_P2_EVAL_END.toISOString()).toBe('2026-12-02T04:59:59.000Z');
   });
 
   it('DW2: simulacro 01/12 08:00 → 18:30 y evaluación 02/12 18:30-20:30', () => {
@@ -44,7 +45,7 @@ describe('constantes del Parcial 2 (hora Colombia, UTC-5)', () => {
 });
 
 describe('getP2Window / isP2LockedFor', () => {
-  it('Algoritmos abre el simulacro el 30/11 y la evaluación el 01/12 a las 18:30', () => {
+  it('Algoritmos abre el simulacro el 30/11 y la evaluación el 01/12 hasta medianoche', () => {
     setTime('2026-11-30T07:59:59-05:00');
     expect(getP2Window('algo', ESTUDIANTE).kind).toBe('closed');
     expect(isP2LockedFor('algo', ESTUDIANTE)).toBe(true);
@@ -53,7 +54,9 @@ describe('getP2Window / isP2LockedFor', () => {
     expect(isP2LockedFor('algo', ESTUDIANTE)).toBe(false);
     setTime('2026-12-01T18:30:00-05:00');
     expect(getP2Window('algo', ESTUDIANTE).kind).toBe('evaluacion');
-    setTime('2026-12-01T20:30:01-05:00');
+    setTime('2026-12-01T23:59:59-05:00');
+    expect(getP2Window('algo', ESTUDIANTE).kind).toBe('evaluacion');
+    setTime('2026-12-02T00:00:01-05:00');
     expect(getP2Window('algo', ESTUDIANTE).kind).toBe('closed');
   });
 
@@ -84,6 +87,15 @@ describe('getP2Window / isP2LockedFor', () => {
     expect(getP2Window('algo', DAVID_SANTIAGO).kind).toBe('habilitado');
     setTime('2026-12-02T00:00:01-05:00');
     expect(getP2Window('algo', DAVID_SANTIAGO).kind).toBe('closed');
+  });
+
+  it('Andrés Ojeda tiene la evaluación P2 extendida hasta el 02/12 a medianoche', () => {
+    setTime('2026-12-01T19:00:00-05:00');
+    expect(getP2Window('algo', ANDRES_OJEDA).kind).toBe('evaluacion');
+    setTime('2026-12-02T23:00:00-05:00');
+    expect(getP2Window('algo', ANDRES_OJEDA).kind).toBe('evaluacion');
+    setTime('2026-12-03T00:00:01-05:00');
+    expect(getP2Window('algo', ANDRES_OJEDA).kind).toBe('closed');
   });
 
   it('DEMO 2 tiene simulacro y evaluación de DW2 habilitados hasta el 01/12', () => {

@@ -180,9 +180,35 @@
 
   function getTotalOpenMax(): number {
     if (!reviewData?.questions) return 0;
-    return reviewData.questions
-      .filter((q: any) => q.type === 'open')
-      .reduce((a: number, q: any) => a + (q.openMaxScore || 5), 0);
+    // Escala manual de las abiertas: 0-5 cada una.
+    return reviewData.questions.filter((q: any) => q.type === 'open').length * 5;
+  }
+
+  function getAutoPoints(data: any): number {
+    if (!data?.questions) return 0;
+    return data.questions.reduce((sum: number, q: any) => {
+      if (q.type === 'open' || q.type === 'dfd') return sum;
+      if (q.points !== undefined && q.points !== null) return sum + Number(q.points);
+      return sum + (isAnswerCorrect(q) ? 1 : 0);
+    }, 0);
+  }
+
+  function getOpenWeightedScore(data: any): number {
+    if (!data?.questions) return 0;
+    return data.questions.reduce((sum: number, q: any) => {
+      if (q.type !== 'open') return sum;
+      const raw = Number(openScores[q.id]) || 0;
+      const weight = Number(q.maxPoints ?? 5);
+      return sum + (raw / 5) * weight;
+    }, 0);
+  }
+
+  function getTotalMaxPoints(data: any): number {
+    if (!data?.questions) return 0;
+    return data.questions.reduce((sum: number, q: any) => {
+      const fallback = (q.type === 'open' || q.type === 'dfd') ? 5 : 1;
+      return sum + Number(q.maxPoints ?? fallback);
+    }, 0);
   }
 
   function getOpenReviewedCount(data: any): number {
@@ -195,25 +221,30 @@
     savingReview = true;
 
     try {
-      const mcCorrect = getMcCorrectCount(reviewData);
-      const mcTotal = getMcTotalCount(reviewData);
       const openScore = getTotalOpenScore();
       const openMax = getTotalOpenMax();
+      const autoPoints = getAutoPoints(reviewData);
+      const openWeighted = getOpenWeightedScore(reviewData);
+      const totalMax = getTotalMaxPoints(reviewData);
 
       for (const q of reviewData.questions) {
         if (q.type === 'open') {
-          q.openScore = openScores[q.id] || 0;
+          const raw = Number(openScores[q.id]) || 0;
+          const weight = Number(q.maxPoints ?? 5);
+          q.openScore = raw; // escala manual 0-5
+          q.points = Math.round((raw / 5) * weight * 100) / 100;
         }
       }
 
       const baseComment = reviewGrade.comments?.replace(/\s*\|\s*Revisado.*$/, '') || '';
-      const reviewNote = ` | Revisado - Abiertas: ${openScore}/${openMax}`;
+      const reviewNote = ` | Revisado - Abiertas (0-5): ${openScore}/${openMax}`;
+      const finalScore = Math.round((autoPoints + openWeighted) * 10) / 10;
 
       await gradesApi.update(reviewGrade._id, {
         student: reviewGrade.student?._id || reviewGrade.student,
         subject: reviewGrade.subject,
-        score: mcCorrect + openScore,
-        max_score: mcTotal + openMax,
+        score: finalScore,
+        max_score: Math.round(totalMax * 10) / 10,
         period: reviewGrade.period,
         comments: baseComment + reviewNote,
         examData: JSON.stringify(reviewData)
@@ -337,7 +368,7 @@
             <div class="review-summary-label">Abiertas {getOpenReviewedCount(reviewData) > 0 ? `(revisadas: ${getOpenReviewedCount(reviewData)})` : '(por revisar)'}</div>
           </div>
           <div class="review-summary-card">
-            <div class="review-summary-value">{getMcCorrectCount(reviewData) + getTotalOpenScore()}/{getMcTotalCount(reviewData) + getTotalOpenMax()}</div>
+            <div class="review-summary-value">{Math.round((getAutoPoints(reviewData) + getOpenWeightedScore(reviewData)) * 10) / 10}/{Math.round(getTotalMaxPoints(reviewData) * 10) / 10}</div>
             <div class="review-summary-label">Total</div>
           </div>
         </div>
@@ -394,19 +425,23 @@
                   <strong>Respuesta del estudiante:</strong>
                   <p class="review-student-answer">{q.studentAnswer || '—'}</p>
                 </div>
-                <div class="review-open-score">
-                  <label>
-                    Calificación (0-{q.openMaxScore || 5}):
-                    <input
-                      type="number"
-                      min="0"
-                      max={q.openMaxScore || 5}
-                      bind:value={openScores[q.id]}
-                      oninput={() => openScores[q.id] = Math.min(Math.max(Number(openScores[q.id]) || 0, 0), q.openMaxScore || 5)}
-                    />
-                    <span class="open-max">/ {q.openMaxScore || 5}</span>
-                  </label>
-                </div>
+                {#if q.type === 'open'}
+                  <div class="review-open-score">
+                    <label>
+                      Calificación (0-5):
+                      <input
+                        type="number"
+                        min="0"
+                        max="5"
+                        bind:value={openScores[q.id]}
+                        oninput={() => openScores[q.id] = Math.min(Math.max(Number(openScores[q.id]) || 0, 0), 5)}
+                      />
+                      <span class="open-max">/ 5</span>
+                    </label>
+                  </div>
+                {:else if q.type === 'dfd'}
+                  <div class="review-open-pending">⏳ Ejercicio DFD: revisión aparte por el docente.</div>
+                {/if}
               {/if}
             </div>
           {/each}

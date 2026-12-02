@@ -162,7 +162,9 @@ export function buildP2ExamData(questions, answers, cfg = null, meta = {}) {
       : undefined,
     maxPoints,
     openScore: null,
-    openMaxScore: q.type === 'open' || q.type === 'dfd' ? maxPoints : undefined,
+    // Las abiertas se califican manualmente en escala 0-5; `maxPoints` conserva
+    // el peso real de la pregunta (p. ej. 10/19 en Algoritmos P2).
+    openMaxScore: q.type === 'open' ? 5 : q.type === 'dfd' ? maxPoints : undefined,
     rubric: q.rubric,
     optional: q.variant === 'torres-hanoi'
     };

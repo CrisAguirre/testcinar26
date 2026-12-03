@@ -27,6 +27,8 @@ const DAVID = { role: 'student', email: 'algo10@cinar.edu.co' };
 const DAVID_SANTIAGO = { role: 'student', email: 'algo11@cinar.edu.co' };
 const DEMO2 = { role: 'student', email: 'demo2@cinar.edu.co' };
 const ANDRES_OJEDA = { role: 'student', email: 'g.ojeda@cinar.edu.co' };
+const DIEGO_AZAIN = { role: 'student', email: 'd.azain@cinar.edu.co' };
+const HAROLD = { role: 'student', email: 'h.quiroz@cinar.edu.co' };
 
 describe('constantes del Parcial 2 (hora Colombia, UTC-5)', () => {
   it('Algoritmos: simulacro 30/11 08:00 → 01/12 18:30 y evaluación 01/12 18:30 → medianoche', () => {
@@ -96,6 +98,17 @@ describe('getP2Window / isP2LockedFor', () => {
     expect(getP2Window('algo', ANDRES_OJEDA).kind).toBe('evaluacion');
     setTime('2026-12-03T00:00:01-05:00');
     expect(getP2Window('algo', ANDRES_OJEDA).kind).toBe('closed');
+  });
+
+  it('Diego Azain y Harold Quiroz tienen DW2 P2 hasta el 03/12 a medianoche', () => {
+    for (const user of [DIEGO_AZAIN, HAROLD]) {
+      setTime('2026-12-02T21:00:00-05:00');
+      expect(getP2Window('dw2', user).kind).toBe('habilitado');
+      setTime('2026-12-03T23:59:59-05:00');
+      expect(getP2Window('dw2', user).kind).toBe('habilitado');
+      setTime('2026-12-04T00:00:01-05:00');
+      expect(getP2Window('dw2', user).kind).toBe('closed');
+    }
   });
 
   it('DEMO 2 tiene simulacro y evaluación de DW2 habilitados hasta el 01/12', () => {

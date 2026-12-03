@@ -26,6 +26,10 @@ export const ALGO_P1_CLOSE = new Date('2026-10-28T23:59:59-05:00');
 // Andrés Ojeda (Algoritmos Parcial 1): del sábado 14 al domingo 22 de noviembre de 2026 a medianoche (hora Colombia).
 // Harold Quiroz (Desarrollo Web 2 Parcial 1): del sábado 14 al domingo 22 de noviembre de 2026 a medianoche (hora Colombia).
 export const STUDENT_EXAM_OVERRIDES = {
+  'd.azain@cinar.edu.co': {
+    dw2P2BothOpen: new Date('2026-12-02T00:00:00-05:00'),
+    dw2P2BothClose: new Date('2026-12-03T23:59:59-05:00')
+  },
   'g.ojeda@cinar.edu.co': {
     algoP1Open: new Date('2026-11-14T00:00:00-05:00'),
     algoP1Close: new Date('2026-11-22T23:59:59-05:00'),
@@ -36,7 +40,9 @@ export const STUDENT_EXAM_OVERRIDES = {
   'h.quiroz@cinar.edu.co': {
     dw2P1Open: new Date('2026-11-14T00:00:00-05:00'),
     dw2P1Close: new Date('2026-11-22T23:59:59-05:00'),
-    dw2P1MaxAttempts: 4
+    dw2P1MaxAttempts: 4,
+    dw2P2BothOpen: new Date('2026-12-02T00:00:00-05:00'),
+    dw2P2BothClose: new Date('2026-12-03T23:59:59-05:00')
   },
   // Simulacro anticipado del Parcial 2 de Algoritmos (desde 29/11/2026).
   'algo5@cinar.edu.co': { algoP2PrepOpen: new Date('2026-11-29T00:00:00-05:00') },

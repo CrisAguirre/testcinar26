@@ -4,7 +4,7 @@
   import { currentUser } from '$lib/stores/auth';
   import { onMount, onDestroy } from 'svelte';
   import { goto } from '$app/navigation';
-  import { isP2LockedFor, getP2Window } from '$lib/guards/examLock';
+  import { isP2LockedFor, getP2Window, getStudentOverride } from '$lib/guards/examLock';
   import {
     P2_CONFIG, formatTimeP2, getAttemptLabelP2, getAttemptTypeP2, isAnsweredP2,
     scoreExamP2, buildP2ExamData, getLocalAttemptsP2, getSyncQueueP2,
@@ -145,7 +145,7 @@
       : getP2Window('algo', $currentUser, getNow());
 
     if (window.kind === 'habilitado') {
-      const max = srvMaxAttempts ?? 2;
+      const max = srvMaxAttempts ?? getStudentOverride($currentUser)?.algoP2MaxAttempts ?? 2;
       return {
         total: max, used, remaining: Math.max(0, max - used),
         windowLabel: 'Simulacro y evaluación habilitados', enabled: used < max

@@ -79,6 +79,7 @@
   let srvWindowKind = $state<string | null>(null);
   let srvEvalStart = $state<number | null>(null);
   let srvEvalEnd = $state<number | null>(null);
+  let srvMaxAttempts = $state<number | null>(null);
   let hasParcial2Override = $state(false);
 
   function getNow(): Date {
@@ -96,6 +97,7 @@
         srvWindowKind = w.kind;
         srvEvalStart = w.evalStart;
         srvEvalEnd = w.evalEnd;
+        srvMaxAttempts = typeof w.maxAttempts === 'number' ? w.maxAttempts : null;
         hasParcial2Override = !!sched.algoP2.override;
       }
     } catch {}
@@ -143,9 +145,10 @@
       : getP2Window('algo', $currentUser, getNow());
 
     if (window.kind === 'habilitado') {
+      const max = srvMaxAttempts ?? 2;
       return {
-        total: 2, used, remaining: Math.max(0, 2 - used),
-        windowLabel: 'Simulacro y evaluación habilitados', enabled: used < 2
+        total: max, used, remaining: Math.max(0, max - used),
+        windowLabel: 'Simulacro y evaluación habilitados', enabled: used < max
       };
     }
     if (window.kind === 'preparacion') {
@@ -588,11 +591,33 @@
           <p class="attempts-info">
             {#if isUnlimited}
               Dispones de <strong>intentos ilimitados</strong> como coordinador.
+            {:else if srvWindowKind === 'habilitado'}
+              Dispones de <strong>{slots.total} {slots.total === 1 ? 'intento' : 'intentos'}</strong> en tu ventana habilitada.
             {:else}
               Dispones de <strong>2 intentos</strong>: <strong>1 Simulacro</strong> (30/11 desde las 8:00 a. m.) y <strong>1 Evaluación</strong> (01/12 desde las 6:30 p. m. hasta medianoche).
             {/if}
           </p>
           <div class="attempts-grid">
+            {#if srvWindowKind === 'habilitado' && !isUnlimited}
+              {#each Array(Math.max(1, Math.min(slots.total, 10))) as _, i}
+                {@const num = i + 1}
+                {@const isUsed = getAttemptCount() >= num}
+                {@const isAvailable = !isUsed && slots.enabled}
+                <div class="attempt-card {isAvailable ? 'available' : (isUsed ? 'used' : 'blocked')}">
+                  <div class="attempt-number">{getAttemptLabelP2(num)}</div>
+                  <div class="attempt-type-badge {i === 0 ? 'prep' : 'eval'}">{i === 0 ? 'Simulacro' : (i === 1 ? 'Evaluación' : 'Adicional')}</div>
+                  <div class="attempt-status">
+                    {#if isUsed}
+                      <span class="used-badge">✓ Utilizado</span>
+                    {:else if isAvailable}
+                      <span class="ready-badge">Disponible</span>
+                    {:else}
+                      <span class="blocked-badge">Bloqueado</span>
+                    {/if}
+                  </div>
+                </div>
+              {/each}
+            {:else}
             <div class="attempt-card {isUnlimited || slots.enabled ? 'available' : (getAttemptCount() >= 1 ? 'used' : 'blocked')}">
               <div class="attempt-number">{getAttemptLabelP2(1)}</div>
               <div class="attempt-type-badge prep">Simulacro</div>
@@ -623,6 +648,7 @@
                 {/if}
               </div>
             </div>
+            {/if}
           </div>
           {#if !isUnlimited}
           <div class="window-info">

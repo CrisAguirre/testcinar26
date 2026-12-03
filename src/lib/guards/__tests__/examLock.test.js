@@ -33,9 +33,9 @@ const ESTUDIANTE = { role: 'student' };
 const ADMIN = { role: 'admin' };
 
 describe('constantes de fecha (hora Colombia, UTC-5)', () => {
-  it('Algoritmos P1: 19/10 00:00 → 25/10 23:59:59', () => {
+  it('Algoritmos P1: 19/10 00:00 → 28/10 23:59:59', () => {
     expect(ALGO_P1_OPEN.toISOString()).toBe('2026-10-19T05:00:00.000Z');
-    expect(ALGO_P1_CLOSE.toISOString()).toBe('2026-10-26T04:59:59.000Z');
+    expect(ALGO_P1_CLOSE.toISOString()).toBe('2026-10-29T04:59:59.000Z');
   });
 
   it('DW2 P1: prep 8–13/10 y evaluación del 19 al 21/10 (hasta medianoche)', () => {
@@ -57,16 +57,16 @@ describe('constantes de fecha (hora Colombia, UTC-5)', () => {
 });
 
 describe('isAlgoP1Open / isAlgoP1LockedFor', () => {
-  it('abre exactamente el 19/10 00:00 y cierra al terminar el 25/10', () => {
+  it('abre exactamente el 19/10 00:00 y cierra al terminar el 28/10', () => {
     setTime('2026-10-18T23:59:59-05:00');
     expect(isAlgoP1Open()).toBe(false);
     setTime('2026-10-19T00:00:00-05:00');
     expect(isAlgoP1Open()).toBe(true);
     setTime('2026-10-20T12:00:00-05:00');
     expect(isAlgoP1Open()).toBe(true);
-    setTime('2026-10-25T23:59:59-05:00');
+    setTime('2026-10-28T23:59:59-05:00');
     expect(isAlgoP1Open()).toBe(true);
-    setTime('2026-10-26T00:00:00-05:00');
+    setTime('2026-10-29T00:00:00-05:00');
     expect(isAlgoP1Open()).toBe(false);
   });
 
@@ -169,20 +169,20 @@ describe('Habilitaciones especiales de estudiantes (Andrés Ojeda y Harold Quiro
     expect(isAlgoP1LockedFor(ANDRES)).toBe(true);
   });
 
-  it('Harold Quiroz: habilitado en Parcial 1 de DW2 del 14/11 al 22/11 23:59:59', () => {
-    setTime('2026-11-13T23:59:59-05:00');
+  it('Harold Quiroz: habilitado en Parcial 1 de DW2 del 03/12 al 04/12 23:59:59', () => {
+    setTime('2026-12-02T23:59:59-05:00');
     expect(isDW2P1LockedFor(HAROLD)).toBe(true);
 
-    setTime('2026-11-14T00:00:00-05:00');
+    setTime('2026-12-03T00:00:00-05:00');
     expect(isDW2P1LockedFor(HAROLD)).toBe(false);
 
-    setTime('2026-11-18T12:00:00-05:00');
+    setTime('2026-12-04T12:00:00-05:00');
     expect(isDW2P1LockedFor(HAROLD)).toBe(false);
 
-    setTime('2026-11-22T23:59:59-05:00');
+    setTime('2026-12-04T23:59:59-05:00');
     expect(isDW2P1LockedFor(HAROLD)).toBe(false);
 
-    setTime('2026-11-23T00:00:00-05:00');
+    setTime('2026-12-05T00:00:00-05:00');
     expect(isDW2P1LockedFor(HAROLD)).toBe(true);
   });
 });

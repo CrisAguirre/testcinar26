@@ -698,6 +698,21 @@ Retomar desde `C:\Users\USUARIO\Desktop\exams\testcinar26` con: `opencode -s ses
 - **DW2 P2 — Diego Azain y Harold Quiroz (02/12/2026)**: ambos tenían **2 intentos anulados** por 3 cambios de pestaña. Se eliminaron sus 4 grades de `Desarrollo Web 2 - Parcial 2` (respaldos en `%TEMP%\opencode\dw2-p2-*`) y se les habilitaron **simulacro y evaluación simultáneos** hasta el **03/12/2026 23:59:59** con `dw2P2BothOpen/BothClose` → `kind: 'habilitado'`, máximo 2 intentos. Tests backend 51/51, guardas P2 10/10, build OK. **Requiere desplegar** para producción.
   - **Limitación importante**: el P2 de Algoritmos **no guarda borradores en el servidor** (solo `localStorage`). El progreso actual de Andrés está en el navegador de su celular; **no se puede transferir automáticamente al computador**. Para no perderlo debe continuar en el mismo celular/navegador. El DFD puede crearlo en el computador y enviarlo al celular (Drive/WhatsApp) para subirlo en la misma pestaña del examen. Implementar borradores en la nube para Algo P2 queda como mejora pendiente.
 
+## Calificación manual de todos los parciales (03/12/2026)
+
+Criterio: **un estudiante = una nota = su último intento disponible** (si solo hizo uno, ese es el definitivo, aunque sea simulacro o anulado). Abiertas en escala 0–5; DFD por archivo. Respaldos en `%TEMP%\opencode\*-before-*.json`.
+
+- **Algoritmos P2** (máx. 35): Narváez 8.9, Jairo 8.7, David Erazo 17, Brayan 15.7, Juan Carlos 7.3, Iván 7.9, Julián 8.5, Andrés Ojeda 9.5, Andrea 9.3, Johan 15.4, Oscar 19. DFD Número mágico leído desde archivo (Oscar 9, David Erazo 7, Brayan y Johan 6 desde escritorio); el `Problema 1 del Nivel 1` se trató como dummy (0). Hanoi todos 0.
+- **DW2 P2** (máx. 54 = 24 auto + 30 abiertas): Meza 43.6, Jairo Zambrano 51.3, Jeison 52.9, Harold 49.9.
+- **DW1 P2**: David García 19/24, Jairo Zambrano 26/29, Harold 3/8.
+- DW1 P1 y DW2 P1 ya estaban revisadas (solo quedaban registros admin/demo, no estudiantes).
+- **Editor DFD (Iván/Verónica)**: en táctiles el HTML5 drag no insertaba. Se desactiva el arrastre en dispositivos touch (`draggable={!isTouch}`) y el toque del componente lo inserta; se añadió ayuda en la paleta. Pendiente de commit/deploy del frontend (`src/routes/algoritmos/dfd/+page.svelte`).
+- **Intentos adicionales (03/12/2026)**: ventana de excepción solo hasta el **04/12/2026 23:59:59**:
+  - **Iván Guancha** (`algo3@cinar.edu.co`): Algoritmos P2 con `algoP2BothOpen/BothClose` y `algoP2MaxAttempts: 3` (ya tenía 2 intentos anulados).
+  - **Claudia Verónica Angulo** (`algo1@cinar.edu.co`): Algoritmos P2 con el mismo mecanismo y `algoP2MaxAttempts: 1` (no registraba intentos).
+  - **Harold Quiroz** (`h.quiroz@cinar.edu.co`): DW2 P1 con `dw2P1Open/Close` del 03/12 al 04/12 y `dw2P1MaxAttempts: 1`.
+  - Frontend: la página de Algo P2 lee `maxAttempts` del servidor y pinta las tarjetas de intento dinámicamente; DW2 P1 usa `dw2P1MaxAttempts` del override. Tests backend 31/31, guardas frontend 14/14, build OK. **Requiere deploy** (push a `main`).
+
 ## Corrección del feedback de respuestas (30/11/2026)
 
 **Síntoma**: en el resumen final el estudiante veía bien/mal correctamente, pero al consultar el intento después (Inicio/Detalle) las respuestas correctas aparecían como incorrectas. Reportado por David Santiago Erazo en su simulacro de Algoritmos P2.

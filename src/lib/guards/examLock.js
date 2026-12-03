@@ -38,11 +38,24 @@ export const STUDENT_EXAM_OVERRIDES = {
     algoP2EvalEnd: new Date('2026-12-02T23:59:59-05:00')
   },
   'h.quiroz@cinar.edu.co': {
-    dw2P1Open: new Date('2026-11-14T00:00:00-05:00'),
-    dw2P1Close: new Date('2026-11-22T23:59:59-05:00'),
-    dw2P1MaxAttempts: 4,
+    // DW2 P1: un intento adicional solo hasta el 04/12/2026 a medianoche.
+    dw2P1Open: new Date('2026-12-03T00:00:00-05:00'),
+    dw2P1Close: new Date('2026-12-04T23:59:59-05:00'),
+    dw2P1MaxAttempts: 1,
     dw2P2BothOpen: new Date('2026-12-02T00:00:00-05:00'),
     dw2P2BothClose: new Date('2026-12-03T23:59:59-05:00')
+  },
+  // Un intento adicional de Algoritmos P2, solo hasta el 04/12/2026 a medianoche.
+  // Iván ya tiene 2 intentos anulados (3.º permitido); Verónica no registra intentos (1.º).
+  'algo3@cinar.edu.co': {
+    algoP2BothOpen: new Date('2026-12-03T00:00:00-05:00'),
+    algoP2BothClose: new Date('2026-12-04T23:59:59-05:00'),
+    algoP2MaxAttempts: 3
+  },
+  'algo1@cinar.edu.co': {
+    algoP2BothOpen: new Date('2026-12-03T00:00:00-05:00'),
+    algoP2BothClose: new Date('2026-12-04T23:59:59-05:00'),
+    algoP2MaxAttempts: 1
   },
   // Simulacro anticipado del Parcial 2 de Algoritmos (desde 29/11/2026).
   'algo5@cinar.edu.co': { algoP2PrepOpen: new Date('2026-11-29T00:00:00-05:00') },

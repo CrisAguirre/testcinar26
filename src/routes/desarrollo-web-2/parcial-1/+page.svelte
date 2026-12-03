@@ -161,12 +161,13 @@
     const override = getStudentOverride($currentUser);
     if (override?.dw2P1Open && override?.dw2P1Close) {
       if (now >= override.dw2P1Open && now <= override.dw2P1Close) {
+        const max = override.dw2P1MaxAttempts || 4;
         return {
-          total: 4,
+          total: max,
           used,
-          remaining: Math.max(0, 4 - used),
-          windowLabel: 'Habilitación especial: hasta el domingo 22 de noviembre (medianoche)',
-          enabled: used < 4
+          remaining: Math.max(0, max - used),
+          windowLabel: 'Habilitación especial activa',
+          enabled: used < max
         };
       }
     }
@@ -865,12 +866,32 @@
             {#if isUnlimited}
               Dispones de <strong>intentos ilimitados</strong> como coordinador.
             {:else if getStudentOverride($currentUser)?.dw2P1Close}
-              Dispones de <strong>habilitación especial</strong> hasta el domingo 22 de noviembre a medianoche (máximo 4 intentos).
+              Dispones de <strong>habilitación especial</strong> hasta el 04/12/2026 a medianoche (máximo {getStudentOverride($currentUser)?.dw2P1MaxAttempts || 4} {getStudentOverride($currentUser)?.dw2P1MaxAttempts === 1 ? 'intento' : 'intentos'}).
             {:else}
               Dispones de <strong>4 intentos</strong> en total: <strong>2 de Preparación</strong> (hasta el 13/10) y <strong>2 de Evaluación</strong> (del 19 al 21/10, hasta medianoche).
             {/if}
           </p>
           <div class="attempts-grid">
+            {#if inOverride && !isUnlimited}
+              {#each Array(Math.max(1, Math.min(slots.total, 10))) as _, i}
+                {@const num = i + 1}
+                {@const isUsed = getAttemptCount() >= num}
+                {@const isAvailable = !isUsed && slots.enabled}
+                <div class="attempt-card {isAvailable ? 'available' : (isUsed ? 'used' : 'blocked')}">
+                  <div class="attempt-number">{getAttemptLabel(num)}</div>
+                  <div class="attempt-type-badge {i === 0 ? 'prep' : 'eval'}">{i === 0 ? 'Preparación' : 'Evaluación'}</div>
+                  <div class="attempt-status">
+                    {#if isUsed}
+                      <span class="used-badge">✓ Utilizado</span>
+                    {:else if isAvailable}
+                      <span class="ready-badge">Disponible</span>
+                    {:else}
+                      <span class="blocked-badge">—</span>
+                    {/if}
+                  </div>
+                </div>
+              {/each}
+            {:else}
             <div class="attempt-card {isUnlimited || ((inPrepWindow || inOverride) && getAttemptCount() < 1) ? 'available' : (getAttemptCount() >= 1 ? 'used' : 'blocked')}">
               <div class="attempt-number">{getAttemptLabel(1)}</div>
               <div class="attempt-type-badge prep">Preparación</div>
@@ -931,11 +952,12 @@
                 {/if}
               </div>
             </div>
+            {/if}
           </div>
           {#if !isUnlimited}
           <div class="window-info">
             {#if getStudentOverride($currentUser)?.dw2P1Close}
-              <strong>📅 Habilitación especial:</strong> Del sábado 14 al domingo 22 de noviembre de 2026, hasta medianoche<br>
+              <strong>📅 Habilitación especial:</strong> Hasta el 04/12/2026 a medianoche<br>
             {:else}
               <strong>📅 Preparación (Intentos 1-2):</strong> Hasta el martes 13/10, 23:59 (finalizada)<br>
               <strong>📅 Evaluación (Intentos 3-4):</strong> Del lunes 19/10 al miércoles 21/10, hasta medianoche<br>

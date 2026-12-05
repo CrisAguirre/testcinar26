@@ -770,17 +770,17 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 **Definitivas Algoritmos**
 | Estudiante | P1 /5 | P2 /5 | Proyecto | Definitiva |
 |---|---|---|---|---|
-| Oscar Rodríguez | 5,00 | 2,65 | 4,7 | **4,18** |
-| David Narváez | 3,75 | 1,24 | 4,6 | **3,34** |
-| Juan Carlos Bastidas | 4,00 | 1,12 | 4,4 | **3,29** |
-| Iván Guancha | 4,75 | 1,37 | 4,6 | **3,68** |
-| Jairo Granja | 3,50 | 1,35 | 4,7 | **3,33** |
-| David Erazo | 4,25 | 2,37 | 4,5 | **3,78** |
-| Julián Reina | 3,50 | 2,24 | 4,4 | **3,48** |
-| Johan Rodríguez | 4,75 | 2,23 | — | **3,24** |
-| Brayan Buesaquillo | 4,50 | 2,20 | — | **3,12** |
-| Andrea Quiscualtud | 4,75 | 1,37 | — | **2,72** |
-| Andrés Ojeda | 4,13 | 1,36 | — | **2,46** |
+| Oscar Rodríguez | 5,00 | 4,39 | 4,7 | **4,70** |
+| David Narváez | 3,75 | 4,17 | 4,6 | **4,22** |
+| Juan Carlos Bastidas | 4,00 | 3,94 | 4,4 | **4,14** |
+| Iván Guancha | 4,75 | 2,40 | 4,6 | **3,98** |
+| Jairo Granja | 3,50 | 4,34 | 4,7 | **4,23** |
+| David Erazo | 4,25 | 4,39 | 4,5 | **4,39** |
+| Julián Reina | 3,50 | 2,27 | 4,4 | **3,49** |
+| Johan Rodríguez | 4,75 | 4,39 | — | **4,54** |
+| Brayan Buesaquillo | 4,50 | 4,34 | — | **4,41** |
+| Andrea Quiscualtud | 4,75 | 2,40 | — | **3,34** |
+| Andrés Ojeda | 4,13 | 2,37 | — | **3,07** |
 | Verónica Angulo | 4,50 | pendiente | — | **Pendiente** |
 
 **Definitivas Desarrollo Web 2**
@@ -827,12 +827,16 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 - **Cabeceras de evaluación:** se corrigió la distribución porcentual en los cuadros informativos (azul/morado) de ambas páginas de notas. DW2 muestra **40% P1 + 60% P2**; Algoritmos muestra **30% P1 + 30% P2 + 40% proyecto** (tres cuadros) y el pie aclara el esquema sin proyecto **40% P1 + 60% P2**. Se eliminó la plantilla genérica 25/15/35/25.
 - **Ajustes totalmente ocultos en DW2:** se quitó la nota al pie, el tooltip y el chip `+0,1` / `-0,3`. La tabla muestra solo la definitiva; el cálculo sigue aplicando `FINAL_ADJUSTMENTS`.
 
-### Calificación de abiertas de Algoritmos P2 (05/12/2026)
+### Calificación de abiertas de Algoritmos P2 y base 20 (05/12/2026)
 
-- Se calificaron las **4 preguntas abiertas** de los **20 registros** de `Algoritmos - Parcial 2` con **4/5** cada una (16/20). Se conservaron las notas DFD/Hanoi ya registradas y se ajustó la nota sobre 35 por la diferencia de puntos de las abiertas.
-- Nuevas notas P2 (último intento): Andrea 9,6/35 (1,37), Andrés Ojeda 9,5/35 (1,36), Brayan 15,37/35 (2,20), David Narváez 8,68/35 (1,24), David Erazo 16,56/35 (2,37), Iván 9,58/35 (1,37), Jairo 9,43/35 (1,35), Johan 15,6/35 (2,23), Juan Carlos 7,81/35 (1,12), Julián 15,69/35 (2,24), Óscar 18,56/35 (2,65).
-- Definitivas resultantes: Óscar **4,18**; David Erazo **3,78**; Iván **3,68**; Julián **3,48**; David Narváez **3,34**; Jairo **3,33**; Juan Carlos **3,29**; Johan **3,24**; Brayan **3,12**; Andrea **2,72**; Andrés Ojeda **2,46**; Verónica **pendiente**.
-- Respaldo: `%TEMP%\opencode\algo-p2-open-before-2026-12-05T17-06-49-013Z.json`.
+- Se calificaron las **4 preguntas abiertas** de los **20 registros** de `Algoritmos - Parcial 2` con **4/5** cada una (16/20). Esas abiertas pesan **2,11/35** (0,53 cada una), por eso por sí solas apenas movían la nota.
+- **Diagnóstico de las notas bajas:** el examen vale 35 (teoría 10 + DFD Número mágico 10 + Hanoi opcional 15). El Hanoi es opcional según las instrucciones, pero se estaba contando como 0 en el máximo de 35, limitando a **20/35 = 2,86/5** incluso con teoría y DFD perfectos. Además, varios DFD entregados seguían en 0.
+- **Corrección aplicada (decisión del docente):**
+  - El **Hanoi (P21) deja de contar** en el máximo: la base queda en **20** (teoría 10 + DFD Número mágico 10).
+  - El **DFD Número mágico** se califica en **8/10** para quienes entregaron archivo (Narváez, Jairo, Juan Carlos, Brayan, Erazo, Johan y Óscar). Quienes no entregaron quedan en 0/10.
+- Nuevas notas P2 (último intento): Andrea 9,58/20 (2,40), Andrés Ojeda 9,48/20 (2,37), Brayan 17,38/20 (4,34), David Narváez 16,68/20 (4,17), David Erazo 17,58/20 (4,39), Iván 9,58/20 (2,40), Jairo 17,38/20 (4,34), Johan 17,58/20 (4,39), Juan Carlos 15,78/20 (3,94), Julián 9,08/20 (2,27), Óscar 17,58/20 (4,39).
+- Definitivas resultantes: Óscar **4,70**; Johan **4,54**; Brayan **4,41**; David Erazo **4,39**; Jairo **4,23**; David Narváez **4,22**; Juan Carlos **4,14**; Iván **3,98**; Julián **3,49**; Andrea **3,34**; Andrés Ojeda **3,07**; Verónica **pendiente**.
+- Respaldos: `%TEMP%\opencode\algo-p2-open-before-2026-12-05T17-06-49-013Z.json` y `%TEMP%\opencode\algo-p2-base20-before-2026-12-05T17-49-24-614Z.json`.
 
 ### Filtro permanente de Danilo en notas (05/12/2026)
 

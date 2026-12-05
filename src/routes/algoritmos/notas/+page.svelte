@@ -11,7 +11,8 @@
     scale5,
     pctClass,
     scaleClass,
-    defClass
+    defClass,
+    isP2Pending
   } from '$lib/data/notasCurso';
   import {
     PROYECTO_PERSONAL_META,
@@ -36,6 +37,7 @@
     max: number | null;
     pct: number | null;
     scale5: number | null;
+    pending?: boolean;
   }
 
   interface TotalRow {
@@ -93,7 +95,10 @@
         .sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1));
 
       p2Rows = roster
-        .map((s) => examRow(s, p2Map.get(s.email)))
+        .map((s) => {
+          const pending = isP2Pending(s.email);
+          return { ...examRow(s, pending ? null : p2Map.get(s.email)), pending };
+        })
         .sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1));
 
       projectRows = roster
@@ -104,7 +109,8 @@
       totalRows = roster
         .map((s) => {
           const p1 = scale5(p1Map.get(s.email));
-          const p2 = scale5(p2Map.get(s.email));
+          const pendingP2 = isP2Pending(s.email);
+          const p2 = pendingP2 ? null : scale5(p2Map.get(s.email));
           const project = getProjectGrade(s.email);
           let definitiva: number | null = null;
           if (p1 !== null && p2 !== null) {
@@ -113,7 +119,13 @@
                 ? 0.3 * p1 + 0.3 * p2 + 0.4 * project
                 : 0.4 * p1 + 0.6 * p2;
           }
-          const missing = p1 === null ? 'Sin P1' : p2 === null ? 'Sin P2' : '—';
+          const missing = p1 === null
+            ? 'Sin P1'
+            : pendingP2
+              ? 'Algoritmo pendiente (chat)'
+              : p2 === null
+                ? 'Sin P2'
+                : '—';
           return { email: s.email, name: s.name, p1, p2, project, definitiva, missing };
         })
         .sort((a, b) => {
@@ -139,11 +151,13 @@
   }
 
   let p1Presented = $derived(p1Rows.filter((s) => s.score !== null).length);
-  let p2Presented = $derived(p2Rows.filter((s) => s.score !== null).length);
+  let p2Graded = $derived(p2Rows.filter((s) => s.score !== null));
+  let p2Presented = $derived(p2Graded.length);
+  let p2Pending = $derived(p2Rows.filter((s) => s.pending).length);
   let p1AvgPct = $derived(p1Rows.length > 0 ? p1Rows.reduce((s, r) => s + (r.pct ?? 0), 0) / p1Rows.length : 0);
   let p1AvgScale = $derived(p1Rows.length > 0 ? p1Rows.reduce((s, r) => s + (r.scale5 ?? 0), 0) / p1Rows.length : 0);
-  let p2AvgPct = $derived(p2Rows.length > 0 ? p2Rows.reduce((s, r) => s + (r.pct ?? 0), 0) / p2Rows.length : 0);
-  let p2AvgScale = $derived(p2Rows.length > 0 ? p2Rows.reduce((s, r) => s + (r.scale5 ?? 0), 0) / p2Rows.length : 0);
+  let p2AvgPct = $derived(p2Graded.length > 0 ? p2Graded.reduce((s, r) => s + (r.pct ?? 0), 0) / p2Graded.length : 0);
+  let p2AvgScale = $derived(p2Graded.length > 0 ? p2Graded.reduce((s, r) => s + (r.scale5 ?? 0), 0) / p2Graded.length : 0);
   let projectAvg = $derived(projectRows.length > 0 ? projectRows.reduce((s, r) => s + r.grade, 0) / projectRows.length : 0);
   let totalAprobados = $derived(totalRows.filter((r) => r.definitiva !== null && r.definitiva >= 3).length);
   let totalReprobados = $derived(totalRows.filter((r) => r.definitiva !== null && r.definitiva < 3).length);
@@ -403,7 +417,9 @@
                 {/if}
               </td>
               <td class="col-pct">
-                {#if s.pct !== null}
+                {#if s.pending}
+                  <span class="missing">Algoritmo pendiente (chat)</span>
+                {:else if s.pct !== null}
                   <span class="pct-badge {pctClass(s.pct)}">{s.pct.toFixed(1)}%</span>
                 {:else}
                   <span class="missing">No presentó</span>
@@ -422,6 +438,14 @@
       </table>
     </div>
 
+    {#if p2Rows.some((s) => s.pending)}
+      <p class="table-note">
+        ⏳ Algoritmo pendiente de revisión por chat:
+        {p2Rows.filter((s) => s.pending).map((s) => s.name).join(', ')}.
+        La nota se registrará cuando el docente la revise.
+      </p>
+    {/if}
+
     <div class="summary-bar">
       <div class="summary-item">
         <span class="summary-label">Presentaron</span>
@@ -429,7 +453,7 @@
       </div>
       <div class="summary-item">
         <span class="summary-label">No presentaron</span>
-        <span class="summary-value">{p2Rows.length - p2Presented}</span>
+        <span class="summary-value">{p2Rows.length - p2Presented - p2Pending}</span>
       </div>
       <div class="summary-item">
         <span class="summary-label">Promedio grupo</span>

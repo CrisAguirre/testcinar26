@@ -773,14 +773,14 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 | Oscar Rodríguez | 5,00 | 4,39 | 4,7 | **4,70** |
 | David Narváez | 3,75 | 4,17 | 4,6 | **4,22** |
 | Juan Carlos Bastidas | 4,00 | 3,94 | 4,4 | **4,14** |
-| Iván Guancha | 4,75 | 2,40 | 4,6 | **3,98** |
+| Iván Guancha | 4,75 | 3,50 | 4,6 | **4,31** |
 | Jairo Granja | 3,50 | 4,34 | 4,7 | **4,23** |
 | David Erazo | 4,25 | 4,39 | 4,5 | **4,39** |
-| Julián Reina | 3,50 | 2,27 | 4,4 | **3,49** |
+| Julián Reina | 3,50 | 3,50 | 4,4 | **3,86** |
 | Johan Rodríguez | 4,75 | 4,39 | — | **4,54** |
 | Brayan Buesaquillo | 4,50 | 4,34 | — | **4,41** |
-| Andrea Quiscualtud | 4,75 | 2,40 | — | **3,34** |
-| Andrés Ojeda | 4,13 | 2,37 | — | **3,07** |
+| Andrea Quiscualtud | 4,75 | pendiente | — | **Pendiente** |
+| Andrés Ojeda | 4,13 | pendiente | — | **Pendiente** |
 | Verónica Angulo | 4,50 | pendiente | — | **Pendiente** |
 
 **Definitivas Desarrollo Web 2**
@@ -842,11 +842,9 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 
 - El seed del backend vuelve a inscribir en `algoritmos` a todo estudiante que no esté en DW2, incluido Danilo. Para que no aparezca en las tablas de notas, se añadió `da.lopez@cinar.edu.co` a `RETIRED_EMAILS` en `src/lib/data/notasCurso.ts`. Los demos/test siguen filtrados por correo y nombre.
 
-### Habilitación de Algoritmos P2 para Verónica, Iván y Julián (05/12/2026)
+### Algoritmos P2: Verónica habilitada; Iván/Julián 3,5 y Andrés/Andrea pendientes (05/12/2026)
 
-- Se extendió la ventana de **Algoritmos - Parcial 2** hasta el **domingo 06/12/2026 a las 23:59:59 (hora Colombia)** para:
-  - **Verónica Angulo** (`algo1@cinar.edu.co`): no registra intentos; se le permite **1**.
-  - **Iván Guancha** (`algo3@cinar.edu.co`): tiene 2 intentos; se le permite el **3.º**.
-  - **Julián Reina** (`jd.reina@cinar.edu.co`): tiene 2 intentos; se le permite el **3.º**.
-- **Motivo:** Verónica no ha presentado; Iván y Julián tienen la P2 baja porque **no entregaron el DFD Número mágico** (0/10), que es la parte con más peso dentro de la base de 20.
-- Cambios en backend (`src/config/schedule.js` + test) y frontend (`src/lib/guards/examLock.js` + test). Tests: backend **31/31**, frontend **11/11**.
+- **Único acceso especial:** **Verónica Angulo** (`algo1@cinar.edu.co`) puede presentar el **Parcial 2 completo** hasta el **domingo 06/12/2026 a las 23:59:59 (hora Colombia)**, con **1 intento**. Iván y Julián ya no tienen acceso extendido.
+- **Iván Guancha** (`algo3@cinar.edu.co`) y **Julián Reina** (`jd.reina@cinar.edu.co`): el docente les asignó **3,5/5** directamente en `Algoritmos - Parcial 2`, sin necesidad de presentar. El algoritmo/DFD se revisa por chat. Sus definitivas quedan Iván **4,31** y Julián **3,86**.
+- **Andrés Ojeda** (`g.ojeda@cinar.edu.co`) y **Andrea Lisseth Quiscualtud** (`algo2@cinar.edu.co`): su **algoritmo está pendiente de revisión por chat**, así que su P2 se muestra como **pendiente** (no se usa la nota provisional con DFD en 0) y su definitiva queda pendiente.
+- Implementación: `PENDING_P2_EMAILS`/`isP2Pending` en `src/lib/data/notasCurso.ts`; la tabla P2 y el cuadro total de Algoritmos muestran «Algoritmo pendiente (chat)». Se revirtieron los accesos de Iván y Julián en backend (`src/config/schedule.js`) y frontend (`src/lib/guards/examLock.js`). Tests: backend **31/31**, frontend **11/11**.

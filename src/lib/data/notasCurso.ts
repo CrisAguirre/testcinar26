@@ -58,6 +58,18 @@ export function isRealStudent(person: GradeStudent | null | undefined): boolean 
   return true;
 }
 
+// Algoritmos P2: estudiantes cuyo componente práctico (DFD/algoritmo) se
+// revisa por chat. Su P2 se muestra como pendiente hasta que el docente
+// registre la nota definitiva.
+export const PENDING_P2_EMAILS = new Set([
+  'g.ojeda@cinar.edu.co',
+  'algo2@cinar.edu.co'
+]);
+
+export function isP2Pending(email: string | null | undefined): boolean {
+  return PENDING_P2_EMAILS.has(String(email || '').trim().toLowerCase());
+}
+
 export function parseExamData(grade: GradeLike | null | undefined): Record<string, unknown> {
   try {
     const raw = grade?.examData;

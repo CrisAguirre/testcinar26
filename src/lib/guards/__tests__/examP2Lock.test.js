@@ -114,12 +114,16 @@ describe('getP2Window / isP2LockedFor', () => {
     }
   });
 
-  it('Verónica, Iván y Julián tienen Algoritmos P2 hasta el 06/12 a medianoche', () => {
-    for (const user of [VERONICA, IVAN, JULIAN]) {
-      setTime('2026-12-06T23:59:59-05:00');
-      expect(getP2Window('algo', user).kind).toBe('habilitado');
-      expect(isP2LockedFor('algo', user)).toBe(false);
-      setTime('2026-12-07T00:00:01-05:00');
+  it('Verónica tiene Algoritmos P2 hasta el 06/12; Iván y Julián no', () => {
+    setTime('2026-12-06T23:59:59-05:00');
+    expect(getP2Window('algo', VERONICA).kind).toBe('habilitado');
+    expect(isP2LockedFor('algo', VERONICA)).toBe(false);
+    setTime('2026-12-07T00:00:01-05:00');
+    expect(getP2Window('algo', VERONICA).kind).toBe('closed');
+    expect(isP2LockedFor('algo', VERONICA)).toBe(true);
+
+    setTime('2026-12-06T10:00:00-05:00');
+    for (const user of [IVAN, JULIAN]) {
       expect(getP2Window('algo', user).kind).toBe('closed');
       expect(isP2LockedFor('algo', user)).toBe(true);
     }

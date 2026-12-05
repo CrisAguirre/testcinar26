@@ -45,22 +45,13 @@ export const STUDENT_EXAM_OVERRIDES = {
     dw2P2BothOpen: new Date('2026-12-02T00:00:00-05:00'),
     dw2P2BothClose: new Date('2026-12-03T23:59:59-05:00')
   },
-  // Algoritmos P2 habilitado hasta el domingo 06/12/2026 a medianoche (hora Colombia):
-  // Verónica (sin intentos), Iván (2 intentos) y Julián (2 intentos).
-  'algo3@cinar.edu.co': {
-    algoP2BothOpen: new Date('2026-12-03T00:00:00-05:00'),
-    algoP2BothClose: new Date('2026-12-06T23:59:59-05:00'),
-    algoP2MaxAttempts: 3
-  },
+  // Único acceso especial de Algoritmos P2: Verónica (sin intentos) hasta el
+  // domingo 06/12/2026 a medianoche (hora Colombia). Iván y Julián quedan
+  // calificados manualmente con 3,5/5 y no tienen acceso.
   'algo1@cinar.edu.co': {
     algoP2BothOpen: new Date('2026-12-03T00:00:00-05:00'),
     algoP2BothClose: new Date('2026-12-06T23:59:59-05:00'),
     algoP2MaxAttempts: 1
-  },
-  'jd.reina@cinar.edu.co': {
-    algoP2BothOpen: new Date('2026-12-05T00:00:00-05:00'),
-    algoP2BothClose: new Date('2026-12-06T23:59:59-05:00'),
-    algoP2MaxAttempts: 3
   },
   // Simulacro anticipado del Parcial 2 de Algoritmos (desde 29/11/2026).
   'algo5@cinar.edu.co': { algoP2PrepOpen: new Date('2026-11-29T00:00:00-05:00') },

@@ -786,11 +786,11 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 **Definitivas Desarrollo Web 2**
 | Estudiante | P1 /5 | P2 /5 | Definitiva |
 |---|---|---|---|
-| Jairo Zambrano | 4,58 | 4,75 | **4,68** |
 | Jeison Martínez | 4,25 | 4,90 | **4,74** (+0,1 evento) |
+| Jairo Zambrano | 4,58 | 4,75 | **4,68** |
+| Harold Quiroz | 4,17 | 4,62 | **4,44** |
 | David García | 4,25 | 4,28 | **4,27** |
 | Meza León | 4,50 | 4,04 | **4,22** |
-| Harold Quiroz | 4,17 | 4,62 | **4,44** |
 | Diego Azain | 4,08 | 3,76 | **3,89** |
 
 - **Harold Quiroz:** su P1 se corrigió. El intento de «Preparación» del 04/12 sí tenía las 10 respuestas abiertas; se calificaron **4/5 cada una** (40/50) y el P1 quedó en **50/60** (MC 10/10). Definitiva: 0,4 × 4,17 + 0,6 × 4,62 = **4,44**.

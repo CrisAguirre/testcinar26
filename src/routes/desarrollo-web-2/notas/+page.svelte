@@ -10,7 +10,8 @@
     scale5,
     pctClass,
     scaleClass,
-    defClass
+    defClass,
+    getFinalBonus
   } from '$lib/data/notasCurso';
 
   const P1_SUBJECT = 'Desarrollo Web 2 - Parcial 1';
@@ -37,6 +38,9 @@
     p1: number | null;
     p2: number | null;
     definitiva: number | null;
+    base: number | null;
+    bonus: number;
+    bonusReason: string | null;
     missing: string;
     p1Incomplete: boolean;
   }
@@ -94,12 +98,27 @@
           const p2 = scale5(p2Map.get(s.email));
           const p1Incomplete = !!p1Grade && Number(p1Grade.max_score) < P1_MAX;
           const p1 = p1Incomplete ? 0 : p1Raw;
+          const bonusInfo = getFinalBonus(s.email);
+          const bonus = bonusInfo?.points ?? 0;
+          let base: number | null = null;
           let definitiva: number | null = null;
           if (p1 !== null && p2 !== null) {
-            definitiva = 0.4 * p1 + 0.6 * p2;
+            base = 0.4 * p1 + 0.6 * p2;
+            definitiva = Math.min(5, base + bonus);
           }
           const missing = p1Raw === null ? 'Sin P1' : p2 === null ? 'Sin P2' : '—';
-          return { email: s.email, name: s.name, p1, p2, definitiva, missing, p1Incomplete };
+          return {
+            email: s.email,
+            name: s.name,
+            p1,
+            p2,
+            base,
+            bonus,
+            bonusReason: bonusInfo?.reason ?? null,
+            definitiva,
+            missing,
+            p1Incomplete
+          };
         })
         .sort((a, b) => {
           if (a.definitiva === null && b.definitiva === null) return a.name.localeCompare(b.name, 'es');
@@ -362,7 +381,7 @@
     <div class="header section-gap">
       <span class="header-icon">🏁</span>
       <h1>Cuadro total — Definitiva</h1>
-      <p class="header-desc">Definitiva = 40% Parcial 1 + 60% Parcial 2. Cada parcial se lleva a escala 0–5.</p>
+      <p class="header-desc">Definitiva = 40% Parcial 1 + 60% Parcial 2, más bonificaciones por eventos cuando aplica. Cada parcial se lleva a escala 0–5.</p>
     </div>
 
     <div class="table-container">

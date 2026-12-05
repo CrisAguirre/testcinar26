@@ -117,6 +117,24 @@ export function scale5(grade: GradeLike | null | undefined): number | null {
   return (score / max) * 5;
 }
 
+export interface FinalBonus {
+  points: number;
+  reason: string;
+}
+
+/**
+ * Bonificaciones manuales que se suman a la definitiva (no a P1/P2).
+ * La definitiva final se limita a 5.00.
+ */
+export const FINAL_BONUSES: Record<string, FinalBonus> = {
+  'jeison.martinez@cinar.edu.co': { points: 0.1, reason: 'Asistencia a evento' }
+};
+
+export function getFinalBonus(email: string | null | undefined): FinalBonus | null {
+  const key = String(email || '').trim().toLowerCase();
+  return FINAL_BONUSES[key] ?? null;
+}
+
 /**
  * Construye el listado real de estudiantes del curso combinando matrículas
  * (si están disponibles) y estudiantes con alguna nota registrada.

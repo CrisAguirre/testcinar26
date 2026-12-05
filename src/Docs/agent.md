@@ -841,3 +841,12 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 ### Filtro permanente de Danilo en notas (05/12/2026)
 
 - El seed del backend vuelve a inscribir en `algoritmos` a todo estudiante que no esté en DW2, incluido Danilo. Para que no aparezca en las tablas de notas, se añadió `da.lopez@cinar.edu.co` a `RETIRED_EMAILS` en `src/lib/data/notasCurso.ts`. Los demos/test siguen filtrados por correo y nombre.
+
+### Habilitación de Algoritmos P2 para Verónica, Iván y Julián (05/12/2026)
+
+- Se extendió la ventana de **Algoritmos - Parcial 2** hasta el **domingo 06/12/2026 a las 23:59:59 (hora Colombia)** para:
+  - **Verónica Angulo** (`algo1@cinar.edu.co`): no registra intentos; se le permite **1**.
+  - **Iván Guancha** (`algo3@cinar.edu.co`): tiene 2 intentos; se le permite el **3.º**.
+  - **Julián Reina** (`jd.reina@cinar.edu.co`): tiene 2 intentos; se le permite el **3.º**.
+- **Motivo:** Verónica no ha presentado; Iván y Julián tienen la P2 baja porque **no entregaron el DFD Número mágico** (0/10), que es la parte con más peso dentro de la base de 20.
+- Cambios en backend (`src/config/schedule.js` + test) y frontend (`src/lib/guards/examLock.js` + test). Tests: backend **31/31**, frontend **11/11**.

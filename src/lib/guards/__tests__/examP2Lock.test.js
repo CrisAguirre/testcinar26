@@ -20,7 +20,7 @@ const setTime = (iso) => {
 
 afterEach(() => vi.useRealTimers());
 
-const ESTUDIANTE = { role: 'student', email: 'algo1@cinar.edu.co' };
+const ESTUDIANTE = { role: 'student', email: 'algo2@cinar.edu.co' };
 const ADMIN = { role: 'admin' };
 const JAIRON = { role: 'student', email: 'algo5@cinar.edu.co' };
 const DAVID = { role: 'student', email: 'algo10@cinar.edu.co' };
@@ -29,6 +29,9 @@ const DEMO2 = { role: 'student', email: 'demo2@cinar.edu.co' };
 const ANDRES_OJEDA = { role: 'student', email: 'g.ojeda@cinar.edu.co' };
 const DIEGO_AZAIN = { role: 'student', email: 'd.azain@cinar.edu.co' };
 const HAROLD = { role: 'student', email: 'h.quiroz@cinar.edu.co' };
+const VERONICA = { role: 'student', email: 'algo1@cinar.edu.co' };
+const IVAN = { role: 'student', email: 'algo3@cinar.edu.co' };
+const JULIAN = { role: 'student', email: 'jd.reina@cinar.edu.co' };
 
 describe('constantes del Parcial 2 (hora Colombia, UTC-5)', () => {
   it('Algoritmos: simulacro 30/11 08:00 → 01/12 18:30 y evaluación 01/12 18:30 → medianoche', () => {
@@ -108,6 +111,17 @@ describe('getP2Window / isP2LockedFor', () => {
       expect(getP2Window('dw2', user).kind).toBe('habilitado');
       setTime('2026-12-04T00:00:01-05:00');
       expect(getP2Window('dw2', user).kind).toBe('closed');
+    }
+  });
+
+  it('Verónica, Iván y Julián tienen Algoritmos P2 hasta el 06/12 a medianoche', () => {
+    for (const user of [VERONICA, IVAN, JULIAN]) {
+      setTime('2026-12-06T23:59:59-05:00');
+      expect(getP2Window('algo', user).kind).toBe('habilitado');
+      expect(isP2LockedFor('algo', user)).toBe(false);
+      setTime('2026-12-07T00:00:01-05:00');
+      expect(getP2Window('algo', user).kind).toBe('closed');
+      expect(isP2LockedFor('algo', user)).toBe(true);
     }
   });
 

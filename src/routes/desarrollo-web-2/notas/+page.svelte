@@ -39,7 +39,6 @@
     p2: number | null;
     definitiva: number | null;
     base: number | null;
-    adjustment: number;
     missing: string;
     p1Incomplete: boolean;
   }
@@ -112,7 +111,6 @@
             p1,
             p2,
             base,
-            adjustment,
             definitiva,
             missing,
             p1Incomplete
@@ -367,7 +365,7 @@
     <div class="header section-gap">
       <span class="header-icon">🏁</span>
       <h1>Cuadro total — Definitiva</h1>
-      <p class="header-desc">Definitiva = 40% Parcial 1 + 60% Parcial 2, más ajustes del docente (bonificaciones o rebajas) cuando aplica. Cada parcial se lleva a escala 0–5.</p>
+      <p class="header-desc">Definitiva = 40% Parcial 1 + 60% Parcial 2. Cada parcial se lleva a escala 0–5.</p>
     </div>
 
     <div class="table-container">
@@ -409,10 +407,6 @@
               <td class="col-scale">
                 {#if s.definitiva !== null}
                   <span class="def-badge {defClass(s.definitiva)}">{s.definitiva.toFixed(2)}</span>
-                  {#if s.adjustment !== 0}
-                    <span class="bonus-badge {s.adjustment < 0 ? 'negative' : ''}"
-                      >{s.adjustment > 0 ? '+' : ''}{s.adjustment.toFixed(1)}</span>
-                  {/if}
                 {:else}
                   <span class="pending-badge">⏳ Pendiente</span>
                 {/if}
@@ -618,24 +612,6 @@
     font-weight: 900;
     font-size: 1.02rem;
     letter-spacing: 0.01em;
-  }
-
-  .bonus-badge {
-    display: inline-block;
-    margin-left: 0.3rem;
-    padding: 0.12rem 0.45rem;
-    border-radius: 999px;
-    background: var(--color-success-bg);
-    color: var(--color-success-text);
-    font-size: 0.72rem;
-    font-weight: 800;
-    vertical-align: middle;
-    cursor: help;
-  }
-
-  .bonus-badge.negative {
-    background: var(--color-error-bg);
-    color: var(--color-error-text);
   }
 
   .pending-badge {

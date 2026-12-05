@@ -786,15 +786,15 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 **Definitivas Desarrollo Web 2**
 | Estudiante | P1 /5 | P2 /5 | Definitiva |
 |---|---|---|---|
-| Meza León | 4,50 | 4,04 | **4,22** |
 | Jairo Zambrano | 4,58 | 4,75 | **4,68** |
 | Jeison Martínez | 4,25 | 4,90 | **4,64** |
+| David García | 4,25 | 4,28 | **4,27** |
+| Meza León | 4,50 | 4,04 | **4,22** |
+| Diego Azain | 4,08 | 3,76 | **3,89** |
 | Harold Quiroz | 0,00 (intento incompleto) | 4,62 | **2,77** |
-| Diego Azain | 4,08 | pendiente | **Pendiente** |
-| David García | 4,25 | pendiente | **Pendiente** |
 
 - **Harold Quiroz:** su único P1 es un intento de «Preparación» del 04/12 (10/10 solo MC, 10 abiertas sin calificar). La ventana cerró el **04/12/2026 23:59:59**, así que para la definitiva se toma **P1 = 0** (decisión del docente).
-- **Sin P2:** Verónica (Algoritmos), Diego y David García (DW2) → se muestran como **pendientes**, sin total.
+- **Sin P2:** solo Verónica (Algoritmos) → se muestra como **pendiente**, sin total. DW2 ya tiene las 6 definitivas.
 
 **Estudiantes retirados de Algoritmos (descartados):** Jeferson Hair Hernández (`algo9`), Jefferson Orlando Toro (`jefferinxx@gmail.com`) y Andrés Felipe Mena Oviedo (`algo4`). Se eliminaron sus `Grade`, `Enrollment`, `DfdSubmission` y `ExamDraft`; se conservaron las cuentas `User`. Respaldo: `%TEMP%\opencode\retired-before-2026-12-05T16-19-51-292Z.json`.
 
@@ -807,3 +807,13 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 - `src/routes/desarrollo-web-2/notas/+page.svelte`: conserva P1; añade P2 y cuadro total con definitiva.
 - El roster combina matrículas (solo admin/teacher) con notas del curso; se filtran cuentas de prueba y retirados. William/Danilo ya no aparecen.
 - Verificación: `npm run build` OK; `svelte-check` sin errores nuevos en los archivos tocados (los 709 errores restantes son preexistentes de otros módulos).
+
+## Recuperación manual de DW2 P2 y limpieza de demos (05/12/2026)
+
+- **David García** (`d.garcia@cinar.edu.co`): su P2 no se guardó en el servidor. Se registró manualmente desde la pantalla de resultado: MC 22,2/24 + 6 abiertas × 4/5 = 24/30 → **46,2/54**. Definitiva: 0,4 × 4,25 + 0,6 × 4,28 = **4,27**.
+- **Diego Azain** (`d.azain@cinar.edu.co`): P2 registrado desde la pantalla de resultado: MC 16,6/24 + 6 abiertas × 4/5 = 24/30 → **40,6/54**. Definitiva: 0,4 × 4,08 + 0,6 × 3,76 = **3,89**.
+- Ambos se crearon como `Grade` manuales (`period` 2026-4, sin `examData` por pregunta) porque el detalle no quedó almacenado; el comentario de la nota deja constancia del registro recuperado.
+- **Limpieza de demos en Algoritmos:** se eliminaron **124 usuarios** de prueba (`teststudent_*@test.com`, `other_*@test.com` y `demo1@cinar.edu.co`) junto con sus 124 matrículas; no tenían notas, DFD ni borradores. Respaldo: `%TEMP%\opencode\demo-cleanup-2026-12-05T16-46-22-178Z.json`.
+- Las matrículas de los 3 retirados y de Danilo en `algoritmos` habían reaparecido (creadas 16:28–16:29); se eliminaron de nuevo. William Salas solo conserva DW1.
+- Algoritmos queda con **12 estudiantes reales** y **0 demos**; DW2 con 6 estudiantes reales (la cuenta `demo2@cinar.edu.co` sigue existiendo, pero el roster la filtra).
+- Estado final DW2: **6/6 con definitiva**, sin pendientes.

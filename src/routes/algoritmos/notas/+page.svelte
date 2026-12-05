@@ -1,9 +1,25 @@
 <script lang="ts">
-  import { isAuthenticated, isAdmin, currentUser } from '$lib/stores/auth';
-  import { gradesApi } from '$lib/api';
+  import { isAuthenticated, isAdmin } from '$lib/stores/auth';
+  import { gradesApi, enrollmentApi } from '$lib/api';
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
   import { TALLER1_META, getTaller1Rows, getTaller1Avg, getTaller1DfdStats } from '$lib/data/taller1_notas';
+  import {
+    buildRoster,
+    lastAttemptsByEmail,
+    examRow,
+    scale5,
+    pctClass,
+    scaleClass,
+    defClass
+  } from '$lib/data/notasCurso';
+  import {
+    PROYECTO_PERSONAL_META,
+    getProjectGrade
+  } from '$lib/data/proyectoPersonalAlgoritmos';
+
+  const P1_SUBJECT = 'Algoritmos - Parcial 1';
+  const P2_SUBJECT = 'Algoritmos - Parcial 2';
 
   let taller1 = $derived(getTaller1Rows());
   let taller1Avg = $derived(getTaller1Avg());
@@ -13,7 +29,8 @@
     if (!$isAuthenticated) goto('/login');
   });
 
-  interface StudentRow {
+  interface ExamRow {
+    email: string;
     name: string;
     score: number | null;
     max: number | null;
@@ -21,7 +38,26 @@
     scale5: number | null;
   }
 
-  let students = $state<StudentRow[]>([]);
+  interface TotalRow {
+    email: string;
+    name: string;
+    p1: number | null;
+    p2: number | null;
+    project: number | null;
+    definitiva: number | null;
+    missing: string;
+  }
+
+  interface ProjectRow {
+    email: string;
+    name: string;
+    grade: number;
+  }
+
+  let p1Rows = $state<ExamRow[]>([]);
+  let p2Rows = $state<ExamRow[]>([]);
+  let totalRows = $state<TotalRow[]>([]);
+  let projectRows = $state<ProjectRow[]>([]);
   let loading = $state(true);
   let error = $state('');
 
@@ -35,29 +71,57 @@
       } catch {
         all = await gradesApi.getMine();
       }
-      const examGrades = (all || []).filter((g: any) => g.subject === 'Algoritmos - Parcial 1');
 
-      const byStudent: Record<string, any[]> = {};
-      for (const g of examGrades) {
-        const name = g.student?.full_name || g.student?.username || 'Estudiante';
-        if (!byStudent[name]) byStudent[name] = [];
-        byStudent[name].push(g);
+      let enrollments: any[] = [];
+      if ($isAdmin) {
+        try {
+          enrollments = await enrollmentApi.getCourseEnrollments('algoritmos');
+        } catch {
+          enrollments = [];
+        }
       }
 
-      const rows: StudentRow[] = [];
-      for (const [name, entries] of Object.entries(byStudent)) {
-        entries.sort((a: any, b: any) => new Date(b.created_at || b.createdAt || 0).getTime() - new Date(a.created_at || a.createdAt || 0).getTime());
-        const last = entries[0];
-        const score = last.score;
-        const max = last.max_score;
-        const pct = max > 0 ? parseFloat(((score / max) * 100).toFixed(1)) : null;
-        const scale5 = max > 0 ? parseFloat(((score / max) * 5).toFixed(2)) : null;
-        rows.push({ name, score, max, pct, scale5 });
-      }
+      const courseGrades = (all || []).filter(
+        (g: any) => g.subject === P1_SUBJECT || g.subject === P2_SUBJECT
+      );
+      const roster = buildRoster(enrollments, courseGrades);
+      const p1Map = lastAttemptsByEmail(courseGrades, P1_SUBJECT);
+      const p2Map = lastAttemptsByEmail(courseGrades, P2_SUBJECT);
 
-      rows.sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1));
+      p1Rows = roster
+        .map((s) => examRow(s, p1Map.get(s.email)))
+        .sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1));
 
-      students = rows;
+      p2Rows = roster
+        .map((s) => examRow(s, p2Map.get(s.email)))
+        .sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1));
+
+      projectRows = roster
+        .filter((s) => getProjectGrade(s.email) !== null)
+        .map((s) => ({ email: s.email, name: s.name, grade: getProjectGrade(s.email) as number }))
+        .sort((a, b) => b.grade - a.grade);
+
+      totalRows = roster
+        .map((s) => {
+          const p1 = scale5(p1Map.get(s.email));
+          const p2 = scale5(p2Map.get(s.email));
+          const project = getProjectGrade(s.email);
+          let definitiva: number | null = null;
+          if (p1 !== null && p2 !== null) {
+            definitiva =
+              project !== null
+                ? 0.3 * p1 + 0.3 * p2 + 0.4 * project
+                : 0.4 * p1 + 0.6 * p2;
+          }
+          const missing = p1 === null ? 'Sin P1' : p2 === null ? 'Sin P2' : '—';
+          return { email: s.email, name: s.name, p1, p2, project, definitiva, missing };
+        })
+        .sort((a, b) => {
+          if (a.definitiva === null && b.definitiva === null) return a.name.localeCompare(b.name, 'es');
+          if (a.definitiva === null) return 1;
+          if (b.definitiva === null) return -1;
+          return b.definitiva - a.definitiva;
+        });
     } catch (err) {
       error = err instanceof Error ? err.message : 'Error al cargar datos';
     } finally {
@@ -67,20 +131,6 @@
 
   onMount(loadGrades);
 
-  function pctClass(pct: number | null): string {
-    if (pct === null) return '';
-    if (pct >= 90) return 'pct-high';
-    if (pct >= 70) return 'pct-mid';
-    return 'pct-low';
-  }
-
-  function scaleClass(val: number | null): string {
-    if (val === null) return '';
-    if (val >= 4.5) return 'scale-high';
-    if (val >= 3.5) return 'scale-mid';
-    return 'scale-low';
-  }
-
   function dfdClass(val: number | null): string {
     if (val === null) return '';
     if (val >= 4.5) return 'scale-high';
@@ -88,9 +138,20 @@
     return 'scale-low';
   }
 
-  let avgPct = $derived(students.length > 0 ? students.reduce((s, r) => s + (r.pct ?? 0), 0) / students.length : 0);
-  let avgScale = $derived(students.length > 0 ? students.reduce((s, r) => s + (r.scale5 ?? 0), 0) / students.length : 0);
-  let presented = $derived(students.filter(s => s.score !== null).length);
+  let p1Presented = $derived(p1Rows.filter((s) => s.score !== null).length);
+  let p2Presented = $derived(p2Rows.filter((s) => s.score !== null).length);
+  let p1AvgPct = $derived(p1Rows.length > 0 ? p1Rows.reduce((s, r) => s + (r.pct ?? 0), 0) / p1Rows.length : 0);
+  let p1AvgScale = $derived(p1Rows.length > 0 ? p1Rows.reduce((s, r) => s + (r.scale5 ?? 0), 0) / p1Rows.length : 0);
+  let p2AvgPct = $derived(p2Rows.length > 0 ? p2Rows.reduce((s, r) => s + (r.pct ?? 0), 0) / p2Rows.length : 0);
+  let p2AvgScale = $derived(p2Rows.length > 0 ? p2Rows.reduce((s, r) => s + (r.scale5 ?? 0), 0) / p2Rows.length : 0);
+  let projectAvg = $derived(projectRows.length > 0 ? projectRows.reduce((s, r) => s + r.grade, 0) / projectRows.length : 0);
+  let totalAprobados = $derived(totalRows.filter((r) => r.definitiva !== null && r.definitiva >= 3).length);
+  let totalReprobados = $derived(totalRows.filter((r) => r.definitiva !== null && r.definitiva < 3).length);
+  let totalPendientes = $derived(totalRows.filter((r) => r.definitiva === null).length);
+  let totalAvg = $derived.by(() => {
+    const valid = totalRows.filter((r) => r.definitiva !== null);
+    return valid.length > 0 ? valid.reduce((s, r) => s + (r.definitiva ?? 0), 0) / valid.length : 0;
+  });
 </script>
 
 <svelte:head>
@@ -226,22 +287,22 @@
     </div>
   </div>
 
-  <div class="header">
-    <span class="header-icon">📊</span>
-    <h1>Notas — Parcial 1</h1>
-    <p class="header-desc">Resultados finales del Parcial 1 de Algoritmos</p>
-    {#if $isAdmin}
-      <button onclick={loadGrades} class="refresh-btn" disabled={loading}>
-        {loading ? 'Cargando...' : '🔄 Actualizar'}
-      </button>
-    {/if}
-  </div>
-
   {#if loading}
     <p class="loading-text">Cargando calificaciones...</p>
   {:else if error}
     <div class="error-msg">⚠ {error}</div>
   {:else}
+    <div class="header">
+      <span class="header-icon">📊</span>
+      <h1>Notas — Parcial 1</h1>
+      <p class="header-desc">Resultados finales del Parcial 1 de Algoritmos (último intento disponible)</p>
+      {#if $isAdmin}
+        <button onclick={loadGrades} class="refresh-btn" disabled={loading}>
+          {loading ? 'Cargando...' : '🔄 Actualizar'}
+        </button>
+      {/if}
+    </div>
+
     <div class="table-container">
       <table>
         <thead>
@@ -254,7 +315,7 @@
           </tr>
         </thead>
         <tbody>
-          {#each students as s, i}
+          {#each p1Rows as s, i}
             <tr class="{s.score === null ? 'row-missing' : ''} {i % 2 === 0 ? 'row-even' : 'row-odd'}">
               <td class="col-num">{i + 1}</td>
               <td class="col-name">{s.name}</td>
@@ -269,7 +330,7 @@
               </td>
               <td class="col-pct">
                 {#if s.pct !== null}
-                  <span class="pct-badge {pctClass(s.pct)}">{s.pct}%</span>
+                  <span class="pct-badge {pctClass(s.pct)}">{s.pct.toFixed(1)}%</span>
                 {:else}
                   <span class="missing">No presentó</span>
                 {/if}
@@ -290,19 +351,215 @@
     <div class="summary-bar">
       <div class="summary-item">
         <span class="summary-label">Presentaron</span>
-        <span class="summary-value">{presented}</span>
+        <span class="summary-value">{p1Presented}</span>
       </div>
       <div class="summary-item">
         <span class="summary-label">No presentaron</span>
-        <span class="summary-value">{students.length - presented}</span>
+        <span class="summary-value">{p1Rows.length - p1Presented}</span>
       </div>
       <div class="summary-item">
         <span class="summary-label">Promedio grupo</span>
-        <span class="summary-value highlight">{avgPct.toFixed(1)}%</span>
+        <span class="summary-value highlight">{p1AvgPct.toFixed(1)}%</span>
       </div>
       <div class="summary-item">
         <span class="summary-label">Promedio escala</span>
-        <span class="summary-value highlight">{avgScale.toFixed(2)}</span>
+        <span class="summary-value highlight">{p1AvgScale.toFixed(2)}</span>
+      </div>
+    </div>
+
+    <div class="header section-gap">
+      <span class="header-icon">📝</span>
+      <h1>Notas — Parcial 2</h1>
+      <p class="header-desc">Teoría, preguntas abiertas y DFD (Hanoi opcional). Último intento disponible.</p>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-name">Estudiante</th>
+            <th class="col-score">Puntaje</th>
+            <th class="col-pct">Porcentaje</th>
+            <th class="col-scale">Escala 0-5</th>
+          </tr>
+        </thead>
+        <tbody>
+          {#each p2Rows as s, i}
+            <tr class="{s.score === null ? 'row-missing' : ''} {i % 2 === 0 ? 'row-even' : 'row-odd'}">
+              <td class="col-num">{i + 1}</td>
+              <td class="col-name">{s.name}</td>
+              <td class="col-score">
+                {#if s.score !== null}
+                  <span class="score-value">{s.score}</span>
+                  <span class="score-divider">/</span>
+                  <span class="score-max">{s.max}</span>
+                {:else}
+                  <span class="missing">—</span>
+                {/if}
+              </td>
+              <td class="col-pct">
+                {#if s.pct !== null}
+                  <span class="pct-badge {pctClass(s.pct)}">{s.pct.toFixed(1)}%</span>
+                {:else}
+                  <span class="missing">No presentó</span>
+                {/if}
+              </td>
+              <td class="col-scale">
+                {#if s.scale5 !== null}
+                  <span class="scale-badge {scaleClass(s.scale5)}">{s.scale5.toFixed(2)}</span>
+                {:else}
+                  <span class="missing">—</span>
+                {/if}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-bar">
+      <div class="summary-item">
+        <span class="summary-label">Presentaron</span>
+        <span class="summary-value">{p2Presented}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">No presentaron</span>
+        <span class="summary-value">{p2Rows.length - p2Presented}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Promedio grupo</span>
+        <span class="summary-value highlight">{p2AvgPct.toFixed(1)}%</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Promedio escala</span>
+        <span class="summary-value highlight">{p2AvgScale.toFixed(2)}</span>
+      </div>
+    </div>
+
+    <div class="header section-gap">
+      <span class="header-icon">💻</span>
+      <h1>Proyecto personal</h1>
+      <p class="header-desc">{PROYECTO_PERSONAL_META.note}</p>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-name">Estudiante</th>
+            <th class="col-scale">Nota / {PROYECTO_PERSONAL_META.max}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {#each projectRows as s, i}
+            <tr class="{i % 2 === 0 ? 'row-even' : 'row-odd'}">
+              <td class="col-num">{i + 1}</td>
+              <td class="col-name">{s.name}</td>
+              <td class="col-scale">
+                <span class="scale-badge {scaleClass(s.grade)}">{s.grade.toFixed(1)}</span>
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-bar">
+      <div class="summary-item">
+        <span class="summary-label">Con proyecto</span>
+        <span class="summary-value">{projectRows.length}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Promedio proyecto</span>
+        <span class="summary-value highlight">{projectAvg.toFixed(2)}</span>
+      </div>
+    </div>
+
+    <div class="header section-gap">
+      <span class="header-icon">🏁</span>
+      <h1>Cuadro total — Definitiva</h1>
+      <p class="header-desc">Con proyecto: 30% P1 + 30% P2 + 40% proyecto · Sin proyecto: 40% P1 + 60% P2. Cada parcial se lleva a escala 0–5.</p>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-name">Estudiante</th>
+            <th class="col-score">P1 /5</th>
+            <th class="col-score">P2 /5</th>
+            <th class="col-score">Proyecto /5</th>
+            <th class="col-scale">Definitiva</th>
+            <th class="col-pct">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          {#each totalRows as s, i}
+            <tr class="{s.definitiva === null ? 'row-missing' : ''} {i % 2 === 0 ? 'row-even' : 'row-odd'}">
+              <td class="col-num">{i + 1}</td>
+              <td class="col-name">{s.name}</td>
+              <td class="col-score">
+                {#if s.p1 !== null}
+                  <span class="scale-badge {scaleClass(s.p1)}">{s.p1.toFixed(2)}</span>
+                {:else}
+                  <span class="missing">—</span>
+                {/if}
+              </td>
+              <td class="col-score">
+                {#if s.p2 !== null}
+                  <span class="scale-badge {scaleClass(s.p2)}">{s.p2.toFixed(2)}</span>
+                {:else}
+                  <span class="missing">—</span>
+                {/if}
+              </td>
+              <td class="col-score">
+                {#if s.project !== null}
+                  <span class="scale-badge {scaleClass(s.project)}">{s.project.toFixed(1)}</span>
+                {:else}
+                  <span class="missing">—</span>
+                {/if}
+              </td>
+              <td class="col-scale">
+                {#if s.definitiva !== null}
+                  <span class="def-badge {defClass(s.definitiva)}">{s.definitiva.toFixed(2)}</span>
+                {:else}
+                  <span class="pending-badge">⏳ Pendiente</span>
+                {/if}
+              </td>
+              <td class="col-pct">
+                {#if s.definitiva === null}
+                  <span class="missing">{s.missing}</span>
+                {:else if s.definitiva >= 3}
+                  <span class="pct-badge pct-high">Aprobado</span>
+                {:else}
+                  <span class="pct-badge pct-low">Reprobado</span>
+                {/if}
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-bar">
+      <div class="summary-item">
+        <span class="summary-label">Aprobados</span>
+        <span class="summary-value">{totalAprobados}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Reprobados</span>
+        <span class="summary-value">{totalReprobados}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Pendientes</span>
+        <span class="summary-value">{totalPendientes}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Promedio definitiva</span>
+        <span class="summary-value highlight">{totalAvg.toFixed(2)}</span>
       </div>
     </div>
   {/if}
@@ -340,6 +597,10 @@
     text-align: center;
     margin-bottom: 2rem;
     position: relative;
+  }
+
+  .section-gap {
+    margin-top: 3rem;
   }
 
   .header-icon {
@@ -461,6 +722,27 @@
   .scale-high { background: var(--color-success-bg); color: var(--color-success-text); }
   .scale-mid { background: var(--color-warning-bg); color: var(--color-warning-text); }
   .scale-low { background: var(--color-error-bg); color: var(--color-error-text); }
+
+  .def-badge {
+    display: inline-block;
+    padding: 0.3rem 0.95rem;
+    border-radius: 20px;
+    font-weight: 900;
+    font-size: 1.02rem;
+    letter-spacing: 0.01em;
+  }
+
+  .pending-badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    background: var(--color-warning-bg);
+    color: var(--color-warning-text);
+    border: 1px dashed #f59e0b;
+    white-space: nowrap;
+  }
 
   .missing { color: var(--color-text-secondary); font-style: italic; font-size: 0.85rem; }
 

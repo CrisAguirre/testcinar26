@@ -755,3 +755,55 @@ Criterio: **un estudiante = una nota = su último intento disponible** (si solo 
 
 ### Cierre
 La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJQvgGBCmmT7gQ` desde `C:\Users\USUARIO\Desktop\exams\testcinar26`.
+
+## Cierre de notas finales — DW2 y Algoritmos (05/12/2026)
+
+**Criterio:** un estudiante = una nota por parcial = su último intento disponible (mayor `attemptNumber`; empate → más reciente). Cada parcial se lleva a escala 0–5 (`nota / máximo × 5`) antes de ponderar. Las definitivas se calculan en la página de notas, **no** se guardan como `Grade` nuevas.
+
+**Fórmulas aplicadas**
+- **Desarrollo Web 2:** `definitiva = 40% P1 + 60% P2`.
+- **Algoritmos sin proyecto personal:** `40% P1 + 60% P2`.
+- **Algoritmos con proyecto personal:** `30% P1 + 30% P2 + 40% proyecto` (proyecto en escala 0–5).
+
+**Proyecto personal Algoritmos (registro del docente):** Oscar 4,7; Iván 4,6; David Erazo 4,5; Juan Carlos 4,4; David Narváez 4,6; Julián 4,4; Jairo Granja 4,7. Fuente: `src/lib/data/proyectoPersonalAlgoritmos.ts`.
+
+**Definitivas Algoritmos**
+| Estudiante | P1 /5 | P2 /5 | Proyecto | Definitiva |
+|---|---|---|---|---|
+| Oscar Rodríguez | 5,00 | 2,71 | 4,7 | **4,19** |
+| David Narváez | 3,75 | 1,27 | 4,6 | **3,35** |
+| Juan Carlos Bastidas | 4,00 | 1,04 | 4,4 | **3,27** |
+| Iván Guancha | 4,75 | 1,13 | 4,6 | **3,60** |
+| Jairo Granja | 3,50 | 1,24 | 4,7 | **3,30** |
+| David Erazo | 4,25 | 2,43 | 4,5 | **3,80** |
+| Julián Reina | 3,50 | 2,23 | 4,4 | **3,48** |
+| Johan Rodríguez | 4,75 | 2,20 | — | **3,22** |
+| Brayan Buesaquillo | 4,50 | 2,24 | — | **3,15** |
+| Andrea Quiscualtud | 4,75 | 1,33 | — | **2,70** |
+| Andrés Ojeda | 4,13 | 1,36 | — | **2,46** |
+| Verónica Angulo | 4,50 | pendiente | — | **Pendiente** |
+
+**Definitivas Desarrollo Web 2**
+| Estudiante | P1 /5 | P2 /5 | Definitiva |
+|---|---|---|---|
+| Meza León | 4,50 | 4,04 | **4,22** |
+| Jairo Zambrano | 4,58 | 4,75 | **4,68** |
+| Jeison Martínez | 4,25 | 4,90 | **4,64** |
+| Harold Quiroz | 0,00 (intento incompleto) | 4,62 | **2,77** |
+| Diego Azain | 4,08 | pendiente | **Pendiente** |
+| David García | 4,25 | pendiente | **Pendiente** |
+
+- **Harold Quiroz:** su único P1 es un intento de «Preparación» del 04/12 (10/10 solo MC, 10 abiertas sin calificar). La ventana cerró el **04/12/2026 23:59:59**, así que para la definitiva se toma **P1 = 0** (decisión del docente).
+- **Sin P2:** Verónica (Algoritmos), Diego y David García (DW2) → se muestran como **pendientes**, sin total.
+
+**Estudiantes retirados de Algoritmos (descartados):** Jeferson Hair Hernández (`algo9`), Jefferson Orlando Toro (`jefferinxx@gmail.com`) y Andrés Felipe Mena Oviedo (`algo4`). Se eliminaron sus `Grade`, `Enrollment`, `DfdSubmission` y `ExamDraft`; se conservaron las cuentas `User`. Respaldo: `%TEMP%\opencode\retired-before-2026-12-05T16-19-51-292Z.json`.
+
+**Desmatriculados de DW2:** William David Salas Lasso y Danilo Andrés López Peñafiel (sin notas DW2) para que no aparezcan en el listado. Se eliminó solo su `Enrollment` de `desarrollo-web-2`; William conserva DW1. Respaldo: `%TEMP%\opencode\unenroll-before-2026-12-05T16-26-39-703Z.json`.
+
+**Cambios de frontend**
+- `src/lib/data/notasCurso.ts`: helpers de roster real (excluye `@test.com`, demo, admin y retirados), último intento por email, escala 0–5 y clases de color.
+- `src/lib/data/proyectoPersonalAlgoritmos.ts`: notas del proyecto personal.
+- `src/routes/algoritmos/notas/+page.svelte`: conserva Taller 1 y P1; añade P2, proyecto personal y cuadro total con definitiva.
+- `src/routes/desarrollo-web-2/notas/+page.svelte`: conserva P1; añade P2 y cuadro total con definitiva.
+- El roster combina matrículas (solo admin/teacher) con notas del curso; se filtran cuentas de prueba y retirados. William/Danilo ya no aparecen.
+- Verificación: `npm run build` OK; `svelte-check` sin errores nuevos en los archivos tocados (los 709 errores restantes son preexistentes de otros módulos).

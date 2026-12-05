@@ -172,44 +172,48 @@
     <div class="eval-breakdown">
       <div class="eval-block eval-block-40">
         <div class="eval-block-inner">
-          <div class="eval-block-badge">Corte 1</div>
+          <div class="eval-block-badge">Parcial 1</div>
           <div class="eval-block-value">
-            40<span class="eval-percent-sign">%</span>
+            30<span class="eval-percent-sign">%</span>
           </div>
-          <p class="eval-block-desc">Evaluación y taller en línea por medio de esta plataforma, sobre conceptos básicos claves de uso del framework Svelte y de ambientes reales de desarrollo de aplicaciones.</p>
+          <p class="eval-block-desc">Evaluación individual de fundamentos de algoritmos y estructuras de control.</p>
           <div class="eval-block-items">
             <div class="eval-item">
-              <span class="eval-item-pct">25%</span>
+              <span class="eval-item-pct">30%</span>
               <span class="eval-item-label">Parcial 1</span>
               <span class="eval-item-sub">Evaluación individual</span>
-            </div>
-            <span class="eval-plus">+</span>
-            <div class="eval-item">
-              <span class="eval-item-pct">15%</span>
-              <span class="eval-item-label">Taller 1</span>
-              <span class="eval-item-sub">Trabajo práctico</span>
             </div>
           </div>
         </div>
       </div>
       <div class="eval-block eval-block-60">
         <div class="eval-block-inner">
-          <div class="eval-block-badge">Corte 2</div>
+          <div class="eval-block-badge">Parcial 2</div>
           <div class="eval-block-value">
-            60<span class="eval-percent-sign">%</span>
+            30<span class="eval-percent-sign">%</span>
           </div>
-          <p class="eval-block-desc">Desarrollo de proyectos y evaluaciones integradoras que demuestran la capacidad de construir aplicaciones reales con el uso del framework Svelte.</p>
+          <p class="eval-block-desc">Evaluación individual de algoritmos, DFD y resolución de problemas.</p>
           <div class="eval-block-items">
             <div class="eval-item">
-              <span class="eval-item-pct">35%</span>
-              <span class="eval-item-label">Proyecto final</span>
-              <span class="eval-item-sub">Desarrollo completo</span>
-            </div>
-            <span class="eval-plus">+</span>
-            <div class="eval-item">
-              <span class="eval-item-pct">25%</span>
+              <span class="eval-item-pct">30%</span>
               <span class="eval-item-label">Parcial 2</span>
               <span class="eval-item-sub">Evaluación individual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="eval-block eval-block-proj">
+        <div class="eval-block-inner">
+          <div class="eval-block-badge">Proyecto</div>
+          <div class="eval-block-value">
+            40<span class="eval-percent-sign">%</span>
+          </div>
+          <p class="eval-block-desc">Proyecto personal de algoritmos: desarrollo completo y sustentación.</p>
+          <div class="eval-block-items">
+            <div class="eval-item">
+              <span class="eval-item-pct">40%</span>
+              <span class="eval-item-label">Proyecto final</span>
+              <span class="eval-item-sub">Desarrollo completo</span>
             </div>
           </div>
         </div>
@@ -217,7 +221,7 @@
     </div>
     <div class="eval-footer">
       <span class="eval-footer-icon">💡</span>
-      <span>Tu nota final será el promedio ponderado de acuerdo a estos porcentajes.</span>
+      <span>Con proyecto: 30% Parcial 1 + 30% Parcial 2 + 40% proyecto. Sin proyecto personal: 40% Parcial 1 + 60% Parcial 2.</span>
     </div>
   </div>
 
@@ -889,6 +893,16 @@
     background: linear-gradient(135deg, #8b5cf6, #6d28d9);
     color: white;
     box-shadow: 0 4px 16px rgba(139, 92, 246, 0.25);
+  }
+
+  .eval-block-proj {
+    background: linear-gradient(135deg, #10b981, #047857);
+    color: white;
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.25);
+  }
+
+  .eval-block-proj:hover {
+    box-shadow: 0 8px 28px rgba(16, 185, 129, 0.35);
   }
 
   .eval-block-badge {

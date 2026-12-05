@@ -117,22 +117,23 @@ export function scale5(grade: GradeLike | null | undefined): number | null {
   return (score / max) * 5;
 }
 
-export interface FinalBonus {
+export interface FinalAdjustment {
   points: number;
   reason: string;
 }
 
 /**
- * Bonificaciones manuales que se suman a la definitiva (no a P1/P2).
- * La definitiva final se limita a 5.00.
+ * Ajustes manuales que se suman (positivo) o restan (negativo) a la definitiva,
+ * sin tocar P1/P2. La definitiva final se limita al rango 0–5.
  */
-export const FINAL_BONUSES: Record<string, FinalBonus> = {
-  'jeison.martinez@cinar.edu.co': { points: 0.1, reason: 'Asistencia a evento' }
+export const FINAL_ADJUSTMENTS: Record<string, FinalAdjustment> = {
+  'jeison.martinez@cinar.edu.co': { points: 0.1, reason: 'Asistencia a evento' },
+  'h.quiroz@cinar.edu.co': { points: -0.3, reason: 'Ajuste del docente' }
 };
 
-export function getFinalBonus(email: string | null | undefined): FinalBonus | null {
+export function getFinalAdjustment(email: string | null | undefined): FinalAdjustment | null {
   const key = String(email || '').trim().toLowerCase();
-  return FINAL_BONUSES[key] ?? null;
+  return FINAL_ADJUSTMENTS[key] ?? null;
 }
 
 /**

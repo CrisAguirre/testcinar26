@@ -788,13 +788,13 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 |---|---|---|---|
 | Jeison Martínez | 4,25 | 4,90 | **4,74** (+0,1 evento) |
 | Jairo Zambrano | 4,58 | 4,75 | **4,68** |
-| Harold Quiroz | 4,17 | 4,62 | **4,44** |
+| Harold Quiroz | 4,17 | 4,62 | **4,14** (−0,3 ajuste) |
 | David García | 4,25 | 4,28 | **4,27** |
 | Meza León | 4,50 | 4,04 | **4,22** |
 | Diego Azain | 4,08 | 3,76 | **3,89** |
 
-- **Harold Quiroz:** su P1 se corrigió. El intento de «Preparación» del 04/12 sí tenía las 10 respuestas abiertas; se calificaron **4/5 cada una** (40/50) y el P1 quedó en **50/60** (MC 10/10). Definitiva: 0,4 × 4,17 + 0,6 × 4,62 = **4,44**.
-- **Jeison Martínez:** se le sumó **+0,1** a la definitiva por asistir a un evento (bonificación manual en `FINAL_BONUSES`), quedando **4,74**.
+- **Harold Quiroz:** su P1 se corrigió. El intento de «Preparación» del 04/12 sí tenía las 10 respuestas abiertas; se calificaron **4/5 cada una** (40/50) y el P1 quedó en **50/60** (MC 10/10). Base: 0,4 × 4,17 + 0,6 × 4,62 = 4,44. Luego el docente aplicó una **rebaja de 0,3** sobre la definitiva → **4,14**.
+- **Jeison Martínez:** se le sumó **+0,1** a la definitiva por asistir a un evento (ajuste manual en `FINAL_ADJUSTMENTS`), quedando **4,74**.
 - **Sin P2:** solo Verónica (Algoritmos) → se muestra como **pendiente**, sin total. DW2 ya tiene las 6 definitivas.
 
 **Estudiantes retirados de Algoritmos (descartados):** Jeferson Hair Hernández (`algo9`), Jefferson Orlando Toro (`jefferinxx@gmail.com`) y Andrés Felipe Mena Oviedo (`algo4`). Se eliminaron sus `Grade`, `Enrollment`, `DfdSubmission` y `ExamDraft`; se conservaron las cuentas `User`. Respaldo: `%TEMP%\opencode\retired-before-2026-12-05T16-19-51-292Z.json`.
@@ -802,10 +802,10 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 **Desmatriculados de DW2:** William David Salas Lasso y Danilo Andrés López Peñafiel (sin notas DW2) para que no aparezcan en el listado. Se eliminó solo su `Enrollment` de `desarrollo-web-2`; William conserva DW1. Respaldo: `%TEMP%\opencode\unenroll-before-2026-12-05T16-26-39-703Z.json`.
 
 **Cambios de frontend**
-- `src/lib/data/notasCurso.ts`: helpers de roster real (excluye `@test.com`, demo, admin y retirados), último intento por email, escala 0–5, clases de color y `FINAL_BONUSES` (bonificaciones sobre la definitiva).
+- `src/lib/data/notasCurso.ts`: helpers de roster real (excluye `@test.com`, demo, admin y retirados), último intento por email, escala 0–5, clases de color y `FINAL_ADJUSTMENTS` (bonificaciones o rebajas sobre la definitiva).
 - `src/lib/data/proyectoPersonalAlgoritmos.ts`: notas del proyecto personal.
 - `src/routes/algoritmos/notas/+page.svelte`: conserva Taller 1 y P1; añade P2, proyecto personal y cuadro total con definitiva.
-- `src/routes/desarrollo-web-2/notas/+page.svelte`: conserva P1; añade P2, cuadro total con definitiva y chip de bonificación por evento.
+- `src/routes/desarrollo-web-2/notas/+page.svelte`: conserva P1; añade P2, cuadro total con definitiva y chip de ajuste (bonificación o rebaja).
 - El roster combina matrículas (solo admin/teacher) con notas del curso; se filtran cuentas de prueba y retirados. William/Danilo ya no aparecen.
 - Verificación: `npm run build` OK; `svelte-check` sin errores nuevos en los archivos tocados (los 709 errores restantes son preexistentes de otros módulos).
 
@@ -822,4 +822,6 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 ### Corrección de Harold y bonificación de Jeison (05/12/2026)
 
 - **Harold Quiroz** (`h.quiroz@cinar.edu.co`): su P1 estaba registrado como 10/10 (solo MC) y las 10 abiertas sin calificar. El docente confirmó que sí había respuestas; se calificaron **4/5 cada una** (40/50), el P1 quedó **50/60** y su definitiva pasó de 2,77 a **4,44**. Respaldo del registro anterior: `%TEMP%\opencode\harold-p1-before-2026-12-05T16-54-00-243Z.json`.
-- **Jeison Martínez** (`jeison.martinez@cinar.edu.co`): bonificación de **+0,1** sobre la definitiva por asistencia a un evento. Base 4,64 → **4,74**. La bonificación vive en `FINAL_BONUSES` (`src/lib/data/notasCurso.ts`) y se muestra como chip `+0,1` en la tabla.
+- **Jeison Martínez** (`jeison.martinez@cinar.edu.co`): bonificación de **+0,1** sobre la definitiva por asistencia a un evento. Base 4,64 → **4,74**. La bonificación vive en `FINAL_ADJUSTMENTS` (`src/lib/data/notasCurso.ts`) y se muestra como chip `+0,1` en la tabla.
+- **Harold Quiroz** (`h.quiroz@cinar.edu.co`): el docente pidió rebajarle **3 décimas** a la definitiva. Base 4,44 → **4,14** (ajuste `-0,3` en `FINAL_ADJUSTMENTS`), mostrado como chip `-0,3`.
+- **Cabeceras de evaluación:** se corrigió la distribución porcentual en los cuadros informativos (azul/morado) de ambas páginas de notas. DW2 muestra **40% P1 + 60% P2**; Algoritmos muestra **30% P1 + 30% P2 + 40% proyecto** (tres cuadros) y el pie aclara el esquema sin proyecto **40% P1 + 60% P2**. Se eliminó la plantilla genérica 25/15/35/25.

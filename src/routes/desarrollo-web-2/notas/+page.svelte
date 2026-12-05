@@ -11,7 +11,7 @@
     pctClass,
     scaleClass,
     defClass,
-    getFinalBonus
+    getFinalAdjustment
   } from '$lib/data/notasCurso';
 
   const P1_SUBJECT = 'Desarrollo Web 2 - Parcial 1';
@@ -39,8 +39,8 @@
     p2: number | null;
     definitiva: number | null;
     base: number | null;
-    bonus: number;
-    bonusReason: string | null;
+    adjustment: number;
+    adjustmentReason: string | null;
     missing: string;
     p1Incomplete: boolean;
   }
@@ -98,13 +98,13 @@
           const p2 = scale5(p2Map.get(s.email));
           const p1Incomplete = !!p1Grade && Number(p1Grade.max_score) < P1_MAX;
           const p1 = p1Incomplete ? 0 : p1Raw;
-          const bonusInfo = getFinalBonus(s.email);
-          const bonus = bonusInfo?.points ?? 0;
+          const adjustmentInfo = getFinalAdjustment(s.email);
+          const adjustment = adjustmentInfo?.points ?? 0;
           let base: number | null = null;
           let definitiva: number | null = null;
           if (p1 !== null && p2 !== null) {
             base = 0.4 * p1 + 0.6 * p2;
-            definitiva = Math.min(5, base + bonus);
+            definitiva = Math.min(5, Math.max(0, base + adjustment));
           }
           const missing = p1Raw === null ? 'Sin P1' : p2 === null ? 'Sin P2' : '—';
           return {
@@ -113,8 +113,8 @@
             p1,
             p2,
             base,
-            bonus,
-            bonusReason: bonusInfo?.reason ?? null,
+            adjustment,
+            adjustmentReason: adjustmentInfo?.reason ?? null,
             definitiva,
             missing,
             p1Incomplete
@@ -173,18 +173,12 @@
           <div class="eval-block-value">
             40<span class="eval-percent-sign">%</span>
           </div>
-          <p class="eval-block-desc">Evaluación y taller en línea por medio de esta plataforma, sobre conceptos básicos claves de uso del framework Svelte y de ambientes reales de desarrollo de aplicaciones.</p>
+          <p class="eval-block-desc">Parcial 1: evaluación individual sobre los conceptos clave del framework Svelte y el desarrollo de aplicaciones reales.</p>
           <div class="eval-block-items">
             <div class="eval-item">
-              <span class="eval-item-pct">25%</span>
+              <span class="eval-item-pct">40%</span>
               <span class="eval-item-label">Parcial 1</span>
               <span class="eval-item-sub">Evaluación individual</span>
-            </div>
-            <span class="eval-plus">+</span>
-            <div class="eval-item">
-              <span class="eval-item-pct">15%</span>
-              <span class="eval-item-label">Taller 1</span>
-              <span class="eval-item-sub">Trabajo práctico</span>
             </div>
           </div>
         </div>
@@ -195,16 +189,10 @@
           <div class="eval-block-value">
             60<span class="eval-percent-sign">%</span>
           </div>
-          <p class="eval-block-desc">Desarrollo de proyectos y evaluaciones integradoras que demuestran la capacidad de construir aplicaciones reales con el uso del framework Svelte.</p>
+          <p class="eval-block-desc">Parcial 2: evaluación individual integradora sobre la construcción de aplicaciones con Svelte.</p>
           <div class="eval-block-items">
             <div class="eval-item">
-              <span class="eval-item-pct">35%</span>
-              <span class="eval-item-label">Proyecto final</span>
-              <span class="eval-item-sub">Desarrollo completo</span>
-            </div>
-            <span class="eval-plus">+</span>
-            <div class="eval-item">
-              <span class="eval-item-pct">25%</span>
+              <span class="eval-item-pct">60%</span>
               <span class="eval-item-label">Parcial 2</span>
               <span class="eval-item-sub">Evaluación individual</span>
             </div>
@@ -214,7 +202,7 @@
     </div>
     <div class="eval-footer">
       <span class="eval-footer-icon">💡</span>
-      <span>Tu nota final será el promedio ponderado de acuerdo a estos porcentajes.</span>
+      <span>Definitiva = 40% Parcial 1 + 60% Parcial 2. Las bonificaciones o rebajas del docente se aplican sobre el resultado final.</span>
     </div>
   </div>
 
@@ -381,7 +369,7 @@
     <div class="header section-gap">
       <span class="header-icon">🏁</span>
       <h1>Cuadro total — Definitiva</h1>
-      <p class="header-desc">Definitiva = 40% Parcial 1 + 60% Parcial 2, más bonificaciones por eventos cuando aplica. Cada parcial se lleva a escala 0–5.</p>
+      <p class="header-desc">Definitiva = 40% Parcial 1 + 60% Parcial 2, más ajustes del docente (bonificaciones o rebajas) cuando aplica. Cada parcial se lleva a escala 0–5.</p>
     </div>
 
     <div class="table-container">
@@ -423,8 +411,11 @@
               <td class="col-scale">
                 {#if s.definitiva !== null}
                   <span class="def-badge {defClass(s.definitiva)}">{s.definitiva.toFixed(2)}</span>
-                  {#if s.bonus > 0}
-                    <span class="bonus-badge" title={s.bonusReason ?? 'Bonificación'}>+{s.bonus.toFixed(1)}</span>
+                  {#if s.adjustment !== 0}
+                    <span
+                      class="bonus-badge {s.adjustment < 0 ? 'negative' : ''}"
+                      title={s.adjustmentReason ?? 'Ajuste sobre la definitiva'}
+                    >{s.adjustment > 0 ? '+' : ''}{s.adjustment.toFixed(1)}</span>
                   {/if}
                 {:else}
                   <span class="pending-badge">⏳ Pendiente</span>
@@ -445,12 +436,15 @@
       </table>
     </div>
 
-    {#if totalRows.some((s) => s.bonus > 0)}
+    {#if totalRows.some((s) => s.adjustment !== 0)}
       <p class="table-note">
-        🎁 Bonificación sobre la definitiva:
+        🎁 Ajustes sobre la definitiva:
         {totalRows
-          .filter((s) => s.bonus > 0)
-          .map((s) => `${s.name} +${s.bonus.toFixed(1)} (${s.bonusReason})`)
+          .filter((s) => s.adjustment !== 0)
+          .map(
+            (s) =>
+              `${s.name} ${s.adjustment > 0 ? '+' : ''}${s.adjustment.toFixed(1)} (${s.adjustmentReason})`
+          )
           .join(' · ')}.
       </p>
     {/if}
@@ -654,6 +648,11 @@
     font-weight: 800;
     vertical-align: middle;
     cursor: help;
+  }
+
+  .bonus-badge.negative {
+    background: var(--color-error-bg);
+    color: var(--color-error-text);
   }
 
   .pending-badge {

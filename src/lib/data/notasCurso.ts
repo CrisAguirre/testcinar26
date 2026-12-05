@@ -42,7 +42,8 @@ type EnrollmentLike = { user?: GradeStudent } & GradeStudent;
 export const RETIRED_EMAILS = new Set([
   'algo9@cinar.edu.co',
   'jefferinxx@gmail.com',
-  'algo4@cinar.edu.co'
+  'algo4@cinar.edu.co',
+  'da.lopez@cinar.edu.co'
 ]);
 
 /** Descarta cuentas de prueba/demo y estudiantes retirados. */

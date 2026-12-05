@@ -770,16 +770,16 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 **Definitivas Algoritmos**
 | Estudiante | P1 /5 | P2 /5 | Proyecto | Definitiva |
 |---|---|---|---|---|
-| Oscar Rodríguez | 5,00 | 2,71 | 4,7 | **4,19** |
-| David Narváez | 3,75 | 1,27 | 4,6 | **3,35** |
-| Juan Carlos Bastidas | 4,00 | 1,04 | 4,4 | **3,27** |
-| Iván Guancha | 4,75 | 1,13 | 4,6 | **3,60** |
-| Jairo Granja | 3,50 | 1,24 | 4,7 | **3,30** |
-| David Erazo | 4,25 | 2,43 | 4,5 | **3,80** |
-| Julián Reina | 3,50 | 2,23 | 4,4 | **3,48** |
-| Johan Rodríguez | 4,75 | 2,20 | — | **3,22** |
-| Brayan Buesaquillo | 4,50 | 2,24 | — | **3,15** |
-| Andrea Quiscualtud | 4,75 | 1,33 | — | **2,70** |
+| Oscar Rodríguez | 5,00 | 2,65 | 4,7 | **4,18** |
+| David Narváez | 3,75 | 1,24 | 4,6 | **3,34** |
+| Juan Carlos Bastidas | 4,00 | 1,12 | 4,4 | **3,29** |
+| Iván Guancha | 4,75 | 1,37 | 4,6 | **3,68** |
+| Jairo Granja | 3,50 | 1,35 | 4,7 | **3,33** |
+| David Erazo | 4,25 | 2,37 | 4,5 | **3,78** |
+| Julián Reina | 3,50 | 2,24 | 4,4 | **3,48** |
+| Johan Rodríguez | 4,75 | 2,23 | — | **3,24** |
+| Brayan Buesaquillo | 4,50 | 2,20 | — | **3,12** |
+| Andrea Quiscualtud | 4,75 | 1,37 | — | **2,72** |
 | Andrés Ojeda | 4,13 | 1,36 | — | **2,46** |
 | Verónica Angulo | 4,50 | pendiente | — | **Pendiente** |
 
@@ -825,3 +825,15 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 - **Jeison Martínez** (`jeison.martinez@cinar.edu.co`): bonificación de **+0,1** sobre la definitiva por asistencia a un evento. Base 4,64 → **4,74**. La bonificación vive en `FINAL_ADJUSTMENTS` (`src/lib/data/notasCurso.ts`) y se muestra como chip `+0,1` en la tabla.
 - **Harold Quiroz** (`h.quiroz@cinar.edu.co`): el docente pidió rebajarle **3 décimas** a la definitiva. Base 4,44 → **4,14** (ajuste `-0,3` en `FINAL_ADJUSTMENTS`), mostrado como chip `-0,3`.
 - **Cabeceras de evaluación:** se corrigió la distribución porcentual en los cuadros informativos (azul/morado) de ambas páginas de notas. DW2 muestra **40% P1 + 60% P2**; Algoritmos muestra **30% P1 + 30% P2 + 40% proyecto** (tres cuadros) y el pie aclara el esquema sin proyecto **40% P1 + 60% P2**. Se eliminó la plantilla genérica 25/15/35/25.
+- **Ajustes sin explicación en DW2:** se quitó la nota al pie que listaba los ajustes y sus motivos, y el tooltip con la razón. La tabla solo conserva el chip numérico `+0,1` / `-0,3`; el cálculo sigue aplicando `FINAL_ADJUSTMENTS`.
+
+### Calificación de abiertas de Algoritmos P2 (05/12/2026)
+
+- Se calificaron las **4 preguntas abiertas** de los **20 registros** de `Algoritmos - Parcial 2` con **4/5** cada una (16/20). Se conservaron las notas DFD/Hanoi ya registradas y se ajustó la nota sobre 35 por la diferencia de puntos de las abiertas.
+- Nuevas notas P2 (último intento): Andrea 9,6/35 (1,37), Andrés Ojeda 9,5/35 (1,36), Brayan 15,37/35 (2,20), David Narváez 8,68/35 (1,24), David Erazo 16,56/35 (2,37), Iván 9,58/35 (1,37), Jairo 9,43/35 (1,35), Johan 15,6/35 (2,23), Juan Carlos 7,81/35 (1,12), Julián 15,69/35 (2,24), Óscar 18,56/35 (2,65).
+- Definitivas resultantes: Óscar **4,18**; David Erazo **3,78**; Iván **3,68**; Julián **3,48**; David Narváez **3,34**; Jairo **3,33**; Juan Carlos **3,29**; Johan **3,24**; Brayan **3,12**; Andrea **2,72**; Andrés Ojeda **2,46**; Verónica **pendiente**.
+- Respaldo: `%TEMP%\opencode\algo-p2-open-before-2026-12-05T17-06-49-013Z.json`.
+
+### Filtro permanente de Danilo en notas (05/12/2026)
+
+- El seed del backend vuelve a inscribir en `algoritmos` a todo estudiante que no esté en DW2, incluido Danilo. Para que no aparezca en las tablas de notas, se añadió `da.lopez@cinar.edu.co` a `RETIRED_EMAILS` en `src/lib/data/notasCurso.ts`. Los demos/test siguen filtrados por correo y nombre.

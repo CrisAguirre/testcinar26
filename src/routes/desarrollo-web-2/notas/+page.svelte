@@ -40,7 +40,6 @@
     definitiva: number | null;
     base: number | null;
     adjustment: number;
-    adjustmentReason: string | null;
     missing: string;
     p1Incomplete: boolean;
   }
@@ -114,7 +113,6 @@
             p2,
             base,
             adjustment,
-            adjustmentReason: adjustmentInfo?.reason ?? null,
             definitiva,
             missing,
             p1Incomplete
@@ -412,10 +410,8 @@
                 {#if s.definitiva !== null}
                   <span class="def-badge {defClass(s.definitiva)}">{s.definitiva.toFixed(2)}</span>
                   {#if s.adjustment !== 0}
-                    <span
-                      class="bonus-badge {s.adjustment < 0 ? 'negative' : ''}"
-                      title={s.adjustmentReason ?? 'Ajuste sobre la definitiva'}
-                    >{s.adjustment > 0 ? '+' : ''}{s.adjustment.toFixed(1)}</span>
+                    <span class="bonus-badge {s.adjustment < 0 ? 'negative' : ''}"
+                      >{s.adjustment > 0 ? '+' : ''}{s.adjustment.toFixed(1)}</span>
                   {/if}
                 {:else}
                   <span class="pending-badge">⏳ Pendiente</span>
@@ -435,19 +431,6 @@
         </tbody>
       </table>
     </div>
-
-    {#if totalRows.some((s) => s.adjustment !== 0)}
-      <p class="table-note">
-        🎁 Ajustes sobre la definitiva:
-        {totalRows
-          .filter((s) => s.adjustment !== 0)
-          .map(
-            (s) =>
-              `${s.name} ${s.adjustment > 0 ? '+' : ''}${s.adjustment.toFixed(1)} (${s.adjustmentReason})`
-          )
-          .join(' · ')}.
-      </p>
-    {/if}
 
     <div class="summary-bar">
       <div class="summary-item">

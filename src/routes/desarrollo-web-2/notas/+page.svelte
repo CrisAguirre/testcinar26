@@ -423,6 +423,9 @@
               <td class="col-scale">
                 {#if s.definitiva !== null}
                   <span class="def-badge {defClass(s.definitiva)}">{s.definitiva.toFixed(2)}</span>
+                  {#if s.bonus > 0}
+                    <span class="bonus-badge" title={s.bonusReason ?? 'Bonificación'}>+{s.bonus.toFixed(1)}</span>
+                  {/if}
                 {:else}
                   <span class="pending-badge">⏳ Pendiente</span>
                 {/if}
@@ -441,6 +444,16 @@
         </tbody>
       </table>
     </div>
+
+    {#if totalRows.some((s) => s.bonus > 0)}
+      <p class="table-note">
+        🎁 Bonificación sobre la definitiva:
+        {totalRows
+          .filter((s) => s.bonus > 0)
+          .map((s) => `${s.name} +${s.bonus.toFixed(1)} (${s.bonusReason})`)
+          .join(' · ')}.
+      </p>
+    {/if}
 
     <div class="summary-bar">
       <div class="summary-item">
@@ -628,6 +641,19 @@
     font-weight: 900;
     font-size: 1.02rem;
     letter-spacing: 0.01em;
+  }
+
+  .bonus-badge {
+    display: inline-block;
+    margin-left: 0.3rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
+    font-size: 0.72rem;
+    font-weight: 800;
+    vertical-align: middle;
+    cursor: help;
   }
 
   .pending-badge {

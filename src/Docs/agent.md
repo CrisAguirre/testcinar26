@@ -883,12 +883,14 @@ Se recalificaron las **19 preguntas teóricas** de cada estudiante (6 MC + 5 mú
 | Estudiante | Auto (15) | Abiertas (20) | **Total /19** | P2 /5 | Definitiva |
 |---|---:|---:|---:|---:|---:|
 | **Iván Guancha** | 15,00 | 20,0 | **15,20** | **4,00** | **4,46** (proyecto 4,6) |
-| **Andrés Ojeda** | 14,80 | 13,5 | **17,50** | **4,61** | **4,41** (sin proyecto) |
+| **Andrés Ojeda** | 14,80 | 13,5 | **15,60** | **4,11** | **4,11** (sin proyecto) |
 | **Andrea Lisseth** | 15,00 | 9,0 | **16,80** | **4,42** | **4,55** (sin proyecto) |
 | **Julián Reina** | 14,07 | 6,5 | **15,37** | **4,04** | **4,12** (proyecto 4,4 + 0,1 ayudas) |
 
 - Notas abiertas aplicadas (rúbrica /5, convertidas a /1): Liseth `q41=1, q40=2, q44=4, q45=2`; Julián `q44=2,5, q45=2, q38=2, q37=0` (q37 en blanco); Andrés `q39=5, q37=3,5, q46=2, q47=3`; Iván `q47=5, q48=5, q42=5, q40=5`.
 - **Iván:** la recalificación daba **19,00/19 (5,00)**, pero el docente fijó la definitiva del P2 en **4,00/5 (15,20/19)**; la definitiva del curso queda **4,46**.
+- **Andrés:** la recalificación daba **17,50/19 (4,61)**, pero se le rebajaron **0,50** y quedó en **4,11/5 (15,60/19)**; la definitiva del curso queda **4,11**.
+- **Verónica:** la definitiva del P2 quedó en **4,00/5 (8,00/10)** por el mismo ajuste del docente; su definitiva del curso queda **4,20** (0,4 × 4,50 + 0,6 × 4,00).
 - Se actualizó el **último intento** de cada uno (`score` sobre 19, `max_score: 19`), se recalculó `openScore`/`points` por pregunta y se agregó `examData.teacherReview`; se eliminó `manualGrade`.
 - Ya no hay pendientes por chat (`PENDING_P2_EMAILS` vacío).
 - Respaldos: `%TEMP%\opencode\p2-regrade-before-2026-12-06T17-20-13-007Z.json` y `%TEMP%\opencode\p2-regrade-19-before-2026-12-06T17-25-26-020Z.json`.

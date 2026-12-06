@@ -137,7 +137,8 @@ export interface FinalAdjustment {
  */
 export const FINAL_ADJUSTMENTS: Record<string, FinalAdjustment> = {
   'jeison.martinez@cinar.edu.co': { points: 0.1, reason: 'Asistencia a evento' },
-  'h.quiroz@cinar.edu.co': { points: -0.3, reason: 'Ajuste del docente' }
+  'h.quiroz@cinar.edu.co': { points: -0.3, reason: 'Ajuste del docente' },
+  'jd.reina@cinar.edu.co': { points: 0.1, reason: 'Ayudas en clase' }
 };
 
 export function getFinalAdjustment(email: string | null | undefined): FinalAdjustment | null {

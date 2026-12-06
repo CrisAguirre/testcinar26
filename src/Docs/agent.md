@@ -869,3 +869,9 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 - Definitivas del curso (sin proyecto): **Andrés 3,75** (0,4 × 4,125 + 0,6 × 3,5) y **Liseth 4,00** (0,4 × 4,75 + 0,6 × 3,5).
 - Se eliminó la sección **«Notas — Taller 1»** de `src/routes/algoritmos/notas/+page.svelte` (encabezado, tabla y resumen) junto con sus imports y derivados. El Taller 1 no participa en la definitiva.
 - `npm run build` OK.
+
+### Ajuste de una décima a Julián Reina (06/12/2026)
+
+- **Julián David Reina Cabrera** (`jd.reina@cinar.edu.co`): **+0,1** en la definitiva por ayudas en clase. Se agregó a `FINAL_ADJUSTMENTS` (`points: 0.1`, `reason: 'Ayudas en clase'`) y la página de notas de Algoritmos ahora aplica `getFinalAdjustment` sobre la definitiva, sin chip ni marca visible en la tabla.
+- Cálculo: P1 3,50 (14/20), P2 3,50, proyecto 4,4 → `0,3×3,50 + 0,3×3,50 + 0,4×4,4 = 3,86`; con el ajuste queda **3,96**.
+- `npm run build` OK.

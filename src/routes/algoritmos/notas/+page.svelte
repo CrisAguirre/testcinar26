@@ -11,7 +11,8 @@
     pctClass,
     scaleClass,
     defClass,
-    isP2Pending
+    isP2Pending,
+    getFinalAdjustment
   } from '$lib/data/notasCurso';
   import {
     PROYECTO_PERSONAL_META,
@@ -114,6 +115,11 @@
               project !== null
                 ? 0.3 * p1 + 0.3 * p2 + 0.4 * project
                 : 0.4 * p1 + 0.6 * p2;
+            // Ajuste manual sobre la definitiva (invisible en la tabla).
+            const adj = getFinalAdjustment(s.email);
+            if (adj) {
+              definitiva = Math.min(5, Math.max(0, definitiva + adj.points));
+            }
           }
           const missing = p1 === null
             ? 'Sin P1'

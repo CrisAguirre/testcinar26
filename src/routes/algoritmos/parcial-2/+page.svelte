@@ -29,6 +29,7 @@
 
   let started = $state(false);
   let finished = $state(false);
+  let startNotice = $state('');
   let questions = $state<any[]>([]);
   let answers = $state<Record<number, any>>({});
   let currentIndex = $state(0);
@@ -188,6 +189,7 @@
   }
 
   async function startExam() {
+    startNotice = '';
     const healthy = await checkBackendHealth();
     if (!healthy) {
       const proceed = confirm('El servidor no responde. Puedes comenzar, pero las respuestas se guardarán localmente y se sincronizarán después. ¿Deseas continuar?');
@@ -197,7 +199,9 @@
     const saved = getSavedAnswersP2(cfg);
 
     if (saved && saved.questions && saved.answers && Object.keys(saved.answers).length > 0) {
-      const resume = confirm(`Tienes un examen en progreso guardado (${Object.keys(saved.answers).length} preguntas respondidas). ¿Deseas continuar?`);
+      const resume = confirm(
+        `Tienes un examen en progreso guardado (${Object.keys(saved.answers).length} preguntas respondidas).\n\nAceptar = continuar donde ibas.\nCancelar = no continuar ahora (tu progreso NO se borra).`
+      );
       if (resume) {
         questions = saved.questions;
         answers = saved.answers;
@@ -212,6 +216,13 @@
         currentAttemptNumber = getAttemptCount() + 1;
         timerInterval = setInterval(() => { timeLeft--; }, 1000);
         document.addEventListener('visibilitychange', handleVisibility);
+        return;
+      }
+      const discard = confirm(
+        '¿Quieres borrar ese progreso guardado y empezar un examen nuevo?\n\nAceptar = borrar y empezar de nuevo.\nCancelar = conservar el progreso.'
+      );
+      if (!discard) {
+        startNotice = 'Tu progreso sigue guardado en este navegador. No se borró nada; puedes cerrar y volver cuando quieras.';
         return;
       }
     }
@@ -714,8 +725,8 @@
                 <strong>📊 Progreso:</strong> Revisa la barra de progreso para saber cuántas preguntas has respondido.
               </li>
               <li>
-                <strong>💾 Auto-guardado:</strong> Tus respuestas se guardan automáticamente al responder cada pregunta.
-                Si cierras el examen sin terminar, podrás retomarlo.
+                <strong>💾 Auto-guardado:</strong> Tus respuestas se guardan automáticamente en <strong>este navegador</strong> al responder cada pregunta.
+                Si cierras el examen sin terminar, podrás retomarlo en el mismo equipo. No borres los datos del navegador.
               </li>
           </ul>
         </div>
@@ -736,6 +747,10 @@
                 {syncingInProgress ? 'Sincronizando...' : 'Sincronizar ahora'}
               </button>
             </div>
+          {/if}
+
+          {#if startNotice}
+            <p class="start-notice">{startNotice}</p>
           {/if}
 
           <button onclick={startExam} class="start-btn" disabled={checkingServer}>
@@ -1767,6 +1782,18 @@
 
   .server-check { background: var(--color-info-bg); color: var(--color-info-text); }
   .server-warning { background: var(--color-warning-bg); color: var(--color-warning-text); }
+
+  .start-notice {
+    text-align: center;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    background: var(--color-info-bg);
+    color: var(--color-info-text);
+    border: 1px solid var(--color-info-text);
+  }
 
   .sync-notice {
     display: flex;

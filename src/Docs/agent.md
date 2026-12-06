@@ -890,7 +890,7 @@ Se recalificaron las **19 preguntas teóricas** de cada estudiante (6 MC + 5 mú
 - Notas abiertas aplicadas (rúbrica /5, convertidas a /1): Liseth `q41=1, q40=2, q44=4, q45=2`; Julián `q44=2,5, q45=2, q38=2, q37=0` (q37 en blanco); Andrés `q39=5, q37=3,5, q46=2, q47=3`; Iván `q47=5, q48=5, q42=5, q40=5`.
 - **Iván:** la recalificación daba **19,00/19 (5,00)**, pero el docente fijó la definitiva del P2 en **4,00/5 (15,20/19)**; la definitiva del curso queda **4,46**.
 - **Andrés:** la recalificación daba **17,50/19 (4,61)**, pero se le rebajaron **0,50** y quedó en **4,11/5 (15,60/19)**; la definitiva del curso queda **4,11**.
-- **Verónica:** la definitiva del P2 quedó en **4,00/5 (15,20/19)** por el mismo ajuste del docente; su definitiva del curso queda **4,20** (0,4 × 4,50 + 0,6 × 4,00).
+- **Verónica:** la definitiva del P2 quedó en **4,00/5 (15,20/19)** por el mismo ajuste del docente; su definitiva del curso queda **4,20** (0,4 × 4,50 + 0,6 × 4,00) + **0,10 por compañerismo** = **4,30**. El ajuste vive en `FINAL_ADJUSTMENTS` (`algo1@cinar.edu.co`) y no se marca en la tabla.
 - **Andrea Lisseth:** la recalificación daba **16,80/19 (4,42)**, pero se le rebajaron **0,20** y quedó en **4,22/5 (16,04/19)**; la definitiva del curso queda **4,43**.
 - Se actualizó el **último intento** de cada uno (`score` sobre 19, `max_score: 19`), se recalculó `openScore`/`points` por pregunta y se agregó `examData.teacherReview`; se eliminó `manualGrade`.
 - Ya no hay pendientes por chat (`PENDING_P2_EMAILS` vacío).

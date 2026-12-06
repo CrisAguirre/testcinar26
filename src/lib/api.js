@@ -157,7 +157,15 @@ export const examDraftApi = {
 
   getDw2P1: () => api('GET', '/exams/dw2-p1/draft'),
   saveDw2P1: (data) => api('PUT', '/exams/dw2-p1/draft', data),
-  deleteDw2P1: () => api('DELETE', '/exams/dw2-p1/draft')
+  deleteDw2P1: () => api('DELETE', '/exams/dw2-p1/draft'),
+
+  getAlgoP2: () => api('GET', '/exams/algo-p2/draft'),
+  saveAlgoP2: (data) => api('PUT', '/exams/algo-p2/draft', data),
+  deleteAlgoP2: () => api('DELETE', '/exams/algo-p2/draft'),
+
+  getDw2P2: () => api('GET', '/exams/dw2-p2/draft'),
+  saveDw2P2: (data) => api('PUT', '/exams/dw2-p2/draft', data),
+  deleteDw2P2: () => api('DELETE', '/exams/dw2-p2/draft')
 };
 
 // Guardado final al cerrar/ocultar la pestaña. `keepalive` permite que el
@@ -179,6 +187,34 @@ export function saveAlgoP1DraftKeepalive(data) {
 export function saveDw2P1DraftKeepalive(data) {
   const token = getToken();
   return fetch(`${API_URL}/exams/dw2-p1/draft`, {
+    method: 'PUT',
+    credentials: 'include',
+    keepalive: true,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {})
+    },
+    body: JSON.stringify(data)
+  }).catch(() => null);
+}
+
+export function saveAlgoP2DraftKeepalive(data) {
+  const token = getToken();
+  return fetch(`${API_URL}/exams/algo-p2/draft`, {
+    method: 'PUT',
+    credentials: 'include',
+    keepalive: true,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {})
+    },
+    body: JSON.stringify(data)
+  }).catch(() => null);
+}
+
+export function saveDw2P2DraftKeepalive(data) {
+  const token = getToken();
+  return fetch(`${API_URL}/exams/dw2-p2/draft`, {
     method: 'PUT',
     credentials: 'include',
     keepalive: true,

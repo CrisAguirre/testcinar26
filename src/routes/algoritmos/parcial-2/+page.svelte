@@ -1,10 +1,11 @@
 <script lang="ts">
   import { selectRandomQuestions } from '$lib/data/parcial2_algo';
-  import { gradesApi, authApi, API_URL, scheduleApi, getHealthUrl, apiUploadFile } from '$lib/api';
+  import { gradesApi, authApi, API_URL, scheduleApi, getHealthUrl, apiUploadFile, examDraftApi, saveAlgoP2DraftKeepalive } from '$lib/api';
   import { currentUser } from '$lib/stores/auth';
   import { onMount, onDestroy } from 'svelte';
   import { goto } from '$app/navigation';
   import { isP2LockedFor, getP2Window, getStudentOverride } from '$lib/guards/examLock';
+  import { mergeDraftWithLocal, isResumableDraft } from '$lib/examDraft';
   import {
     P2_CONFIG, formatTimeP2, getAttemptLabelP2, getAttemptTypeP2, isAnsweredP2,
     scoreExamP2, buildP2ExamData, getLocalAttemptsP2, getSyncQueueP2,
@@ -30,6 +31,10 @@
   let started = $state(false);
   let finished = $state(false);
   let startNotice = $state('');
+  let serverDraftPromise: Promise<any> | null = null;
+  let draftSaveTimer: ReturnType<typeof setTimeout> | null = null;
+  let draftSaveInFlight = false;
+  let draftDirty = false;
   let questions = $state<any[]>([]);
   let answers = $state<Record<number, any>>({});
   let currentIndex = $state(0);
@@ -171,12 +176,75 @@
 
   let slots = $derived.by(() => getAvailableSlots());
 
+  function buildDraftPayload() {
+    const dfdKey = String(questions[currentIndex]?.id ?? 101);
+    return {
+      attemptNumber: currentAttemptNumber || (getAttemptCount() + 1),
+      questions,
+      answers,
+      currentIndex,
+      timeLeft,
+      timeUsed: totalTime - timeLeft,
+      tabSwitchCount,
+      uploadedFileNames: dfdFileName ? { [dfdKey]: dfdFileName } : {},
+      dfdSubmissions: {},
+      clientUpdatedAt: Date.now()
+    };
+  }
+
+  function loadServerDraft() {
+    if (!serverDraftPromise) {
+      serverDraftPromise = (async () => {
+        try {
+          const draft = await examDraftApi.getAlgoP2();
+          return isResumableDraft(draft) ? draft : null;
+        } catch {
+          return null;
+        }
+      })();
+    }
+    return serverDraftPromise;
+  }
+
+  async function saveDraftNow() {
+    if (!started || finished || annulled) return;
+    if (draftSaveInFlight) { draftDirty = true; return; }
+    draftSaveInFlight = true;
+    try {
+      await examDraftApi.saveAlgoP2(buildDraftPayload());
+      draftDirty = false;
+    } catch {
+      // Si falla la red, el snapshot local sigue disponible.
+    } finally {
+      draftSaveInFlight = false;
+      if (draftDirty) { draftDirty = false; queueDraftSave(900); }
+    }
+  }
+
+  function queueDraftSave(delay = 700) {
+    if (!started || finished) return;
+    draftDirty = true;
+    if (draftSaveTimer) clearTimeout(draftSaveTimer);
+    draftSaveTimer = setTimeout(() => { draftSaveTimer = null; void saveDraftNow(); }, delay);
+  }
+
+  function saveDraftKeepalive() {
+    if (!started || finished || annulled) return;
+    try { saveAlgoP2DraftKeepalive(buildDraftPayload()); } catch {}
+  }
+
+  function handleBeforeUnload() {
+    saveDraftKeepalive();
+  }
+
   // Sin límite de tiempo: los estudiantes tienen todo el tiempo disponible para terminar su evaluación
 
   onMount(() => {
+    void loadServerDraft();
     loadServerAttempts();
     loadServerSchedule();
     checkBackendHealth();
+    window.addEventListener('beforeunload', handleBeforeUnload);
   });
 
   $effect(() => {
@@ -196,7 +264,9 @@
       if (!proceed) return;
     }
 
-    const saved = getSavedAnswersP2(cfg);
+    const localSaved = getSavedAnswersP2(cfg);
+    const serverSaved = await loadServerDraft();
+    const saved = mergeDraftWithLocal(serverSaved, localSaved);
 
     if (saved && saved.questions && saved.answers && Object.keys(saved.answers).length > 0) {
       const resume = confirm(
@@ -206,14 +276,17 @@
         questions = saved.questions;
         answers = saved.answers;
         currentIndex = saved.currentIndex || 0;
-        timeLeft = saved.timeLeft || cfg.duration;
-        questionTimeLeft = saved.questionTimeLeft || timeForQuestion(saved.currentIndex || 0);
-        autoSkipped = saved.autoSkipped || 0;
+        timeLeft = Number.isFinite(saved.timeLeft) ? saved.timeLeft : cfg.duration;
+        questionTimeLeft = saved.questionTimeLeft || localSaved?.questionTimeLeft || timeForQuestion(saved.currentIndex || 0);
+        autoSkipped = saved.autoSkipped ?? localSaved?.autoSkipped ?? 0;
         tabSwitchCount = saved.tabSwitchCount || 0;
         totalTime = timeLeft;
         started = true;
         finished = false;
-        currentAttemptNumber = getAttemptCount() + 1;
+        currentAttemptNumber = Number(saved.attemptNumber) || (getAttemptCount() + 1);
+        const uploaded = Object.values(saved.uploadedFileNames || {});
+        dfdFileName = typeof uploaded[0] === 'string' ? uploaded[0] : '';
+        saveAnswersSnapshotP2(cfg, questions, answers, timeLeft, currentIndex, tabSwitchCount, { questionTimeLeft, autoSkipped });
         timerInterval = setInterval(() => { timeLeft--; }, 1000);
         document.addEventListener('visibilitychange', handleVisibility);
         return;
@@ -222,11 +295,12 @@
         '¿Quieres borrar ese progreso guardado y empezar un examen nuevo?\n\nAceptar = borrar y empezar de nuevo.\nCancelar = conservar el progreso.'
       );
       if (!discard) {
-        startNotice = 'Tu progreso sigue guardado en este navegador. No se borró nada; puedes cerrar y volver cuando quieras.';
+        startNotice = 'Tu progreso sigue guardado. No se borró nada; puedes cerrar y volver cuando quieras, incluso desde otro equipo.';
         return;
       }
     }
     clearSavedAnswersP2(cfg);
+    await examDraftApi.deleteAlgoP2().catch(() => {});
 
     // El ejercicio práctico (pregunta 20) se reparte por estudiante: mitad «Número mágico»,
     // mitad «Torres de Hanoi». El seed es estable para que un reintento no cambie el juego.
@@ -278,7 +352,9 @@
       annulReason = 'ANULADO por 3 cambios de pestaña';
       if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
       void handleSubmit(annulReason);
+      return;
     }
+    saveDraftKeepalive();
   }
 
   function goToQuestion(index: number) {
@@ -286,6 +362,7 @@
       if (index > currentIndex && !isAnsweredP2(questions[currentIndex], answers[questions[currentIndex]?.id])) return;
       currentIndex = index;
       questionTimeLeft = timeForQuestion(index);
+      queueDraftSave(400);
     }
   }
 
@@ -305,6 +382,7 @@
     if (annulled || finished) return;
     answers[questions[currentIndex].id] = value;
     autoSaveAnswers();
+    queueDraftSave();
   }
 
   function toggleMultiple(id: number, index: number) {
@@ -338,6 +416,7 @@
     const qId = questions[currentIndex]?.id;
     if (qId !== undefined) answers[qId] = 'file-selected';
     autoSaveAnswers();
+    queueDraftSave();
     void uploadDfd(file);
   }
 
@@ -555,10 +634,17 @@
     if (gradeId) await loadServerAttempts();
 
     clearSavedAnswersP2(cfg);
+    if (draftSaveTimer) { clearTimeout(draftSaveTimer); draftSaveTimer = null; }
+    void examDraftApi.deleteAlgoP2().catch(() => {});
     submitting = false;
   }
 
   onDestroy(() => {
+    if (draftSaveTimer) {
+      clearTimeout(draftSaveTimer);
+      draftSaveTimer = null;
+    }
+    saveDraftKeepalive();
     if (timerInterval) {
       clearInterval(timerInterval);
       timerInterval = null;
@@ -569,6 +655,9 @@
     }
     if (typeof document !== 'undefined') {
       document.removeEventListener('visibilitychange', handleVisibility);
+    }
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
     }
   });
 </script>

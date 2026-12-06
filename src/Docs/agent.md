@@ -849,3 +849,14 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 - **Andrés Ojeda** (`g.ojeda@cinar.edu.co`) y **Andrea Lisseth Quiscualtud** (`algo2@cinar.edu.co`): su **algoritmo está pendiente de revisión por chat**, así que su P2 se muestra como **pendiente** (no se usa la nota provisional con DFD en 0) y su definitiva queda pendiente.
 - **DFD de Julián revisado (05/12):** el archivo `nuevo (1).dfd` (331 bytes, guardado el 03/12 15:03) se analizó con el parser del curso. Resultado: **4/10** (ciclo vacío, sin `random`, sin contador de intentos, solo una rama «muy pequeño» y sin «muy grande»; las salidas están modeladas como lectura). Por decisión del docente se mantiene el **piso 3,5/5**, así que su P2 sigue en **3,50** y su definitiva en **3,86**. Se registraron `dfdReview` y `dfdScore` en el `examData` y quedó constancia en el comentario de la nota. Respaldo: `%TEMP%\opencode\julian-dfd-review-before-2026-12-05T19-01-07-062Z.json`.
 - Implementación: `PENDING_P2_EMAILS`/`isP2Pending` en `src/lib/data/notasCurso.ts`; la tabla P2 y el cuadro total de Algoritmos muestran «Algoritmo pendiente (chat)». Se revirtieron los accesos de Iván y Julián en backend (`src/config/schedule.js`) y frontend (`src/lib/guards/examLock.js`). Tests: backend **31/31**, frontend **11/11**.
+
+### Borrador en servidor para el P2 y pérdida de progreso (05/12/2026)
+
+- **Bug corregido:** en el P2, pulsar «Cancelar» en el aviso de reanudación ejecutaba `clearSavedAnswersP2()` y arrancaba un examen nuevo vacío. Ahora cancelar **conserva** el progreso; solo se borra si el estudiante confirma explícitamente que quiere descartarlo.
+- **Nuevo respaldo en servidor:** se registraron las rutas `GET/PUT/DELETE /exams/algo-p2/draft` y `/exams/dw2-p2/draft` en `src/routes/exams.js`, reutilizando `ExamDraft`. La página del P2 de Algoritmos ahora:
+  - carga el borrador del servidor y lo fusiona con el snapshot local (`mergeDraftWithLocal`);
+  - guarda con debounce al responder, navegar o subir el DFD;
+  - envía un keepalive al cerrar/ocultar la pestaña;
+  - elimina el borrador al enviar el examen.
+- **Efecto:** si se pierde el `localStorage` o cambia de equipo, el intento se puede retomar desde el servidor mientras la ventana siga abierta (Verónica hasta el domingo 06/12 23:59:59).
+- Tests: backend **31/31**; `npm run build` OK.

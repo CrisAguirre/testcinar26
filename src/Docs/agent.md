@@ -859,4 +859,5 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
   - envía un keepalive al cerrar/ocultar la pestaña;
   - elimina el borrador al enviar el examen.
 - **Efecto:** si se pierde el `localStorage` o cambia de equipo, el intento se puede retomar desde el servidor mientras la ventana siga abierta (Verónica hasta el domingo 06/12 23:59:59).
+- **Verificado en producción (06/12 03:27 UTC):** login de Verónica y `PUT`/`GET`/`DELETE /api/exams/algo-p2/draft` respondieron OK; el borrador de prueba se eliminó al final.
 - Tests: backend **31/31**; `npm run build` OK.

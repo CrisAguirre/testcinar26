@@ -58,13 +58,9 @@ export function isRealStudent(person: GradeStudent | null | undefined): boolean 
   return true;
 }
 
-// Algoritmos P2: estudiantes cuyo componente práctico (DFD/algoritmo) se
-// revisa por chat. Su P2 se muestra como pendiente hasta que el docente
-// registre la nota definitiva.
-export const PENDING_P2_EMAILS = new Set([
-  'g.ojeda@cinar.edu.co',
-  'algo2@cinar.edu.co'
-]);
+// Algoritmos P2: ya no hay estudiantes pendientes por chat. Andrés Ojeda y
+// Andrea Lisseth quedaron calificados manualmente con 3,5/5 el 06/12/2026.
+export const PENDING_P2_EMAILS = new Set<string>([]);
 
 export function isP2Pending(email: string | null | undefined): boolean {
   return PENDING_P2_EMAILS.has(String(email || '').trim().toLowerCase());

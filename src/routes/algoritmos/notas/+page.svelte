@@ -3,7 +3,6 @@
   import { gradesApi, enrollmentApi } from '$lib/api';
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
-  import { TALLER1_META, getTaller1Rows, getTaller1Avg, getTaller1DfdStats } from '$lib/data/taller1_notas';
   import {
     buildRoster,
     lastAttemptsByEmail,
@@ -22,9 +21,6 @@
   const P1_SUBJECT = 'Algoritmos - Parcial 1';
   const P2_SUBJECT = 'Algoritmos - Parcial 2';
 
-  let taller1 = $derived(getTaller1Rows());
-  let taller1Avg = $derived(getTaller1Avg());
-  let dfdStats = $derived(getTaller1DfdStats());
 
   $effect(() => {
     if (!$isAuthenticated) goto('/login');
@@ -143,13 +139,6 @@
 
   onMount(loadGrades);
 
-  function dfdClass(val: number | null): string {
-    if (val === null) return '';
-    if (val >= 4.5) return 'scale-high';
-    if (val >= 3) return 'scale-mid';
-    return 'scale-low';
-  }
-
   let p1Presented = $derived(p1Rows.filter((s) => s.score !== null).length);
   let p2Graded = $derived(p2Rows.filter((s) => s.score !== null));
   let p2Presented = $derived(p2Graded.length);
@@ -236,72 +225,6 @@
     <div class="eval-footer">
       <span class="eval-footer-icon">💡</span>
       <span>Con proyecto: 30% Parcial 1 + 30% Parcial 2 + 40% proyecto. Sin proyecto personal: 40% Parcial 1 + 60% Parcial 2.</span>
-    </div>
-  </div>
-
-  <div class="header">
-    <span class="header-icon">📐</span>
-    <h1>Notas — Taller 1 (06/10/2026)</h1>
-    <p class="header-desc">P1–P5 selección múltiple · Ej. 6 y 7 DFD calificados sobre {TALLER1_META.dfdMax} (registro manual del docente)</p>
-  </div>
-
-  <div class="table-container">
-    <table>
-      <thead>
-        <tr>
-          <th class="col-num">#</th>
-          <th class="col-name">Estudiante</th>
-          <th class="col-score">P1–P5</th>
-          <th class="col-pct">Ej. 6 · Monedas</th>
-          <th class="col-scale">Ej. 7 · Zapatería</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#each taller1 as s, i}
-          <tr class="{i % 2 === 0 ? 'row-even' : 'row-odd'}">
-            <td class="col-num">{i + 1}</td>
-            <td class="col-name">{s.displayName}</td>
-            <td class="col-score">
-              <span class="score-value">{s.mc}</span>
-              <span class="score-divider">/</span>
-              <span class="score-max">{TALLER1_META.mcMax}</span>
-            </td>
-            <td class="col-pct">
-              {#if s.dfd6 !== null}
-                <span class="scale-badge {dfdClass(s.dfd6)}">{s.dfd6} / {TALLER1_META.dfdMax}</span>
-              {:else}
-                <span class="review-badge">🔍 En revisión</span>
-              {/if}
-            </td>
-            <td class="col-scale">
-              {#if s.dfd7 !== null}
-                <span class="scale-badge {dfdClass(s.dfd7)}">{s.dfd7} / {TALLER1_META.dfdMax}</span>
-              {:else}
-                <span class="review-badge">🔍 En revisión</span>
-              {/if}
-            </td>
-          </tr>
-        {/each}
-      </tbody>
-    </table>
-  </div>
-
-  <div class="summary-bar" style="margin-bottom: 2.5rem">
-    <div class="summary-item">
-      <span class="summary-label">Presentaron taller</span>
-      <span class="summary-value">{taller1.length}</span>
-    </div>
-    <div class="summary-item">
-      <span class="summary-label">Promedio P1–P5</span>
-      <span class="summary-value highlight">{taller1Avg.toFixed(2)} / {TALLER1_META.mcMax}</span>
-    </div>
-    <div class="summary-item">
-      <span class="summary-label">DFDs calificados</span>
-      <span class="summary-value">{dfdStats.graded} / {dfdStats.total}</span>
-    </div>
-    <div class="summary-item">
-      <span class="summary-label">DFD por calificar</span>
-      <span class="summary-value">{dfdStats.pending}</span>
     </div>
   </div>
 

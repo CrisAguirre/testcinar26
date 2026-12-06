@@ -861,3 +861,11 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 - **Efecto:** si se pierde el `localStorage` o cambia de equipo, el intento se puede retomar desde el servidor mientras la ventana siga abierta (Verónica hasta el domingo 06/12 23:59:59).
 - **Verificado en producción (06/12 03:27 UTC):** login de Verónica y `PUT`/`GET`/`DELETE /api/exams/algo-p2/draft` respondieron OK; el borrador de prueba se eliminó al final.
 - Tests: backend **31/31**; `npm run build` OK.
+
+### Andrés y Liseth: P2 3,5/5 manual; Taller 1 fuera de la página de notas (06/12/2026)
+
+- **Andrés Ojeda** (`g.ojeda@cinar.edu.co`) y **Andrea Lisseth Quiscualtud** (`algo2@cinar.edu.co`) quedaron con **P2 = 3,5/5** asignado por el docente, sin presentación (punto 20 / DFD), igual que Iván y Julián. Se actualizó el último intento de cada uno (`9.48/20` y `9.58/20` → `3.5/5`) con `examData.manualGrade` y comentario de nota manual. Respaldos: `%TEMP%\opencode\g.ojeda-p2-grade-before-2026-12-06T16-59-05-781Z.json` y `%TEMP%\opencode\algo2-p2-grade-before-2026-12-06T16-59-05-781Z.json`.
+- `PENDING_P2_EMAILS` quedó vacío: ya no se muestra «Algoritmo pendiente (chat)».
+- Definitivas del curso (sin proyecto): **Andrés 3,75** (0,4 × 4,125 + 0,6 × 3,5) y **Liseth 4,00** (0,4 × 4,75 + 0,6 × 3,5).
+- Se eliminó la sección **«Notas — Taller 1»** de `src/routes/algoritmos/notas/+page.svelte` (encabezado, tabla y resumen) junto con sus imports y derivados. El Taller 1 no participa en la definitiva.
+- `npm run build` OK.

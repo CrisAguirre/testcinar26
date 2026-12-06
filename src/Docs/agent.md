@@ -875,3 +875,19 @@ La sesión se da por finalizada. Para retomarla: `opencode -s ses_dd787afb4ffejJ
 - **Julián David Reina Cabrera** (`jd.reina@cinar.edu.co`): **+0,1** en la definitiva por ayudas en clase. Se agregó a `FINAL_ADJUSTMENTS` (`points: 0.1`, `reason: 'Ayudas en clase'`) y la página de notas de Algoritmos ahora aplica `getFinalAdjustment` sobre la definitiva, sin chip ni marca visible en la tabla.
 - Cálculo: P1 3,50 (14/20), P2 3,50, proyecto 4,4 → `0,3×3,50 + 0,3×3,50 + 0,4×4,4 = 3,86`; con el ajuste queda **3,96**.
 - `npm run build` OK.
+
+### Recalificación completa del P2 (19 preguntas, sin DFD) — Julián, Liseth, Andrés e Iván (06/12/2026)
+
+Se recalificaron las **19 preguntas teóricas** de cada estudiante (6 MC + 5 múltiple + 4 abiertas + 4 asociaciones), excluyendo el algoritmo/DFD y el Hanoi. El bloque teórico vale **10 puntos** (cada pregunta 10/19); la nota del P2 en escala 0–5 es `teoría / 10 × 5`.
+
+| Estudiante | Auto (15) | Abiertas (20) | Teoría /10 | P2 /5 | Definitiva |
+|---|---:|---:|---:|---:|---:|
+| **Iván Guancha** | 15,00 | 20,0 | 10,00 | **5,00** | **4,76** (proyecto 4,6) |
+| **Andrés Ojeda** | 14,80 | 13,5 | 9,21 | **4,61** | **4,41** (sin proyecto) |
+| **Andrea Lisseth** | 15,00 | 9,0 | 8,84 | **4,42** | **4,55** (sin proyecto) |
+| **Julián Reina** | 14,07 | 6,5 | 8,09 | **4,04** | **4,12** (proyecto 4,4 + 0,1 ayudas) |
+
+- Notas abiertas aplicadas: Liseth `q41=1, q40=2, q44=4, q45=2`; Julián `q44=2,5, q45=2, q38=2, q37=0` (q37 en blanco); Andrés `q39=5, q37=3,5, q46=2, q47=3`; Iván `q47=5, q48=5, q42=5, q40=5`.
+- Se actualizó el **último intento** de cada uno (`score` sobre 10, `max_score: 10`), se recalculó `openScore`/`points` por pregunta y se agregó `examData.teacherReview`; se eliminó `manualGrade`.
+- Ya no hay pendientes por chat (`PENDING_P2_EMAILS` vacío).
+- Respaldo de los registros previos: `%TEMP%\opencode\p2-regrade-before-2026-12-06T17-20-13-007Z.json`.

@@ -58,8 +58,9 @@ export function isRealStudent(person: GradeStudent | null | undefined): boolean 
   return true;
 }
 
-// Algoritmos P2: ya no hay estudiantes pendientes por chat. Andrés Ojeda y
-// Andrea Lisseth quedaron calificados manualmente con 3,5/5 el 06/12/2026.
+// Algoritmos P2: no hay estudiantes pendientes por chat. El 06/12/2026 se
+// recalificaron las 19 preguntas teóricas (sin DFD) de Julián, Liseth,
+// Andrés e Iván.
 export const PENDING_P2_EMAILS = new Set<string>([]);
 
 export function isP2Pending(email: string | null | undefined): boolean {

@@ -591,10 +591,10 @@
     activeDropIndex = -1;
     const type = e.dataTransfer?.getData('dfd-type') || e.dataTransfer?.getData('text/plain');
     if (!type || !['input', 'output', 'process', 'decision', 'while', 'newline'].includes(type)) return;
-    if (!ast) {
-      ensureAst();
-      return;
-    }
+    // Si el lienzo está vacío, crear el algoritmo y colocar el componente que
+    // se soltó (antes solo se creaba el lienzo y se perdía el arrastre).
+    if (!ast) ensureAst();
+    if (!ast) return;
     insertNodeAt(ast.nodes, Math.max(0, ast.nodes.length - 1), type);
   }
 

@@ -895,3 +895,15 @@ Se recalificaron las **19 preguntas teóricas** de cada estudiante (6 MC + 5 mú
 - Se actualizó el **último intento** de cada uno (`score` sobre 19, `max_score: 19`), se recalculó `openScore`/`points` por pregunta y se agregó `examData.teacherReview`; se eliminó `manualGrade`.
 - Ya no hay pendientes por chat (`PENDING_P2_EMAILS` vacío).
 - Respaldos: `%TEMP%\opencode\p2-regrade-before-2026-12-06T17-20-13-007Z.json` y `%TEMP%\opencode\p2-regrade-19-before-2026-12-06T17-25-26-020Z.json`.
+
+### Fix: la Asignación como primer paso ya no desaparece en el editor DFD (07/12/2026)
+
+**Síntoma:** al crear un algoritmo desde cero (`Nuevo`) y tocar **Asignación** como primer componente, la figura no aparecía. También fallaba al insertar una Asignación al inicio de un algoritmo que ya tenía variables. Reportado por Liseth, Iván y Verónica.
+
+**Causa:** el formato `.dfd` usa el mismo código `6` para el bloque de variables y para los nodos de Asignación. El parser consumía **todos** los bloques `6` consecutivos como declaraciones de variables, así que una Asignación que quedaba justo después del bloque de variables (o al inicio cuando no había variables) se absorbía como variable y desaparecía del flujo.
+
+**Solución (`src/lib/dfd/parser.js`):**
+- `serializeDfd` ahora **siempre** escribe el bloque de variables, incluso vacío (`6` / `0`). Así el primer `6` siempre es el bloque de variables y cualquier `6` posterior es una Asignación.
+- `parseDfd` lee **un solo** bloque de variables (el que sigue al header/descripción) en vez de encadenar bloques `6`.
+
+**Pruebas:** nuevo `src/lib/dfd/__tests__/parser.roundtrip.test.js` (asignación inicial con/sin variables, varias asignaciones, bloque vacío, lectura + asignación + salida). Los 8 archivos de pruebas DFD pasan (43/43) y `npm run build` queda OK. Los archivos `.dfd` reales del curso siguen parseando igual.

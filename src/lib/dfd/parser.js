@@ -54,26 +54,26 @@ export function parseDfd(text) {
     }
   }
 
-  // Parse variable declarations
+  // Parse variable declarations.
+  //
+  // The .dfd format uses the same code (6) for the variable block and for
+  // assignment nodes, so only the block right after the header/description can
+  // be a variable declaration. Reading exactly one block prevents a leading
+  // "Asignación" node from being swallowed as if it were a variable.
   const variables = [];
-  while (state.pos < lines.length && lines[state.pos] === '6') {
+  if (state.pos < lines.length && lines[state.pos] === '6') {
     state.pos++; // skip '6'
-    if (state.pos >= lines.length) break;
-    const count = parseInt(lines[state.pos++]);
-    if (isNaN(count)) break;
-    for (let i = 0; i < count && state.pos + 3 < lines.length; i++) {
-      state.pos++; // skip name width
-      const name = lines[state.pos++];
-      state.pos++; // skip value width
-      const initValue = lines[state.pos++];
-      variables.push({ name, initValue: initValue === '0' ? 0 : initValue });
-    }
-    // Check if the next token is another '6' (more var declarations)
-    // or something else (start of flow)
-    if (state.pos < lines.length && lines[state.pos] !== '6') {
-      // Might be the start of flow, but could also be a flow '6' assignment
-      // We stop parsing vars when we see a non-6 code
-      break;
+    if (state.pos < lines.length) {
+      const count = parseInt(lines[state.pos++]);
+      if (!isNaN(count)) {
+        for (let i = 0; i < count && state.pos + 3 < lines.length; i++) {
+          state.pos++; // skip name width
+          const name = lines[state.pos++];
+          state.pos++; // skip value width
+          const initValue = lines[state.pos++];
+          variables.push({ name, initValue: initValue === '0' ? 0 : initValue });
+        }
+      }
     }
   }
 
@@ -212,14 +212,15 @@ export function serializeDfd(ast) {
   lines.push('\x04 Dfd \x02\x08(c)');
   lines.push('1', '1', '1', '0', '0');
 
-  // Variables
-  if (ast.variables.length > 0) {
-    lines.push('6');
-    lines.push(String(ast.variables.length));
-    for (const v of ast.variables) {
-      const initStr = String(v.initValue || 0);
-      lines.push(String(v.name.length), v.name, String(initStr.length), initStr);
-    }
+  // Variables: se emite siempre el bloque, incluso vacío. El formato usa el
+  // mismo código (6) para declaraciones y asignaciones; el bloque vacío deja
+  // claro al parser que lo que viene después es flujo (puede empezar por una
+  // asignación) y no otra declaración de variables.
+  lines.push('6');
+  lines.push(String(ast.variables.length));
+  for (const v of ast.variables) {
+    const initStr = String(v.initValue ?? 0);
+    lines.push(String(v.name.length), v.name, String(initStr.length), initStr);
   }
 
   // Nodes

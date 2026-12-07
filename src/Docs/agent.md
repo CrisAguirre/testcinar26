@@ -906,4 +906,11 @@ Se recalificaron las **19 preguntas teóricas** de cada estudiante (6 MC + 5 mú
 - `serializeDfd` ahora **siempre** escribe el bloque de variables, incluso vacío (`6` / `0`). Así el primer `6` siempre es el bloque de variables y cualquier `6` posterior es una Asignación.
 - `parseDfd` lee **un solo** bloque de variables (el que sigue al header/descripción) en vez de encadenar bloques `6`.
 
-**Pruebas:** nuevo `src/lib/dfd/__tests__/parser.roundtrip.test.js` (asignación inicial con/sin variables, varias asignaciones, bloque vacío, lectura + asignación + salida). Los 8 archivos de pruebas DFD pasan (43/43) y `npm run build` queda OK. Los archivos `.dfd` reales del curso siguen parseando igual.
+**Solución adicional (`src/routes/algoritmos/dfd/+page.svelte`):**
+- El **primer arrastre sobre un lienzo vacío** ya no se pierde. Antes solo se creaba el algoritmo vacío y se descartaba el componente soltado; ahora se crea el lienzo y se coloca la figura en el mismo gesto.
+
+**Pruebas:** nuevo `src/lib/dfd/__tests__/parser.roundtrip.test.js` (asignación inicial con/sin variables, varias asignaciones, bloque vacío, lectura + asignación + salida). Los 8 archivos de pruebas DFD pasan (43/43) y `npm run build` queda OK. Los archivos `.dfd` reales del curso siguen parseando igual (81/84 con roundtrip exacto; las 3 diferencias son el quirk preexistente de ramas de decisión vacías, ajeno a este fix).
+
+**Commits:** `57f89ae` (parser/serializador) y `03fbe93` (primer arrastre en lienzo vacío), subidos a `main`. Vercel despliega automáticamente.
+
+> **Nota de entorno:** durante la sesión desapareció la carpeta `Desktop\exams`. Se restauraron `testcinar26` y `testcinar26bknd` desde GitHub y el fix se aplicó sobre `testcinar26`.
